@@ -29,10 +29,10 @@ export const Route = createFileRoute("/")({
 });
 
 const services = [
-  { n: "01", title: "Residential", desc: "Sanctuaries composed for the way you live — apartments, villas, penthouses." },
-  { n: "02", title: "Commercial", desc: "Workspaces, retail and hospitality shaped for brand and behaviour." },
-  { n: "03", title: "Turnkey", desc: "One studio, one contract, one signature — from concept to keys." },
-  { n: "04", title: "Architecture", desc: "Structural refinement, façade language, spatial choreography." },
+  { n: "01", title: "Residential", desc: "Sanctuaries composed for the way you live — apartments, villas, penthouses.", img: p1 },
+  { n: "02", title: "Commercial", desc: "Workspaces, retail and hospitality shaped for brand and behaviour.", img: p6 },
+  { n: "03", title: "Turnkey", desc: "One studio, one contract, one signature — from concept to keys.", img: p3 },
+  { n: "04", title: "Architecture", desc: "Structural refinement, façade language, spatial choreography.", img: p5 },
 ];
 
 const projects = [
@@ -206,13 +206,20 @@ function Home() {
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.7, delay: i * 0.05 }}
                 whileHover={{ y: -6 }}
-                className="group relative flex flex-col justify-between bg-ink p-10 transition md:p-14"
+                className="group relative flex flex-col justify-between overflow-hidden bg-ink p-10 transition md:p-14"
               >
-                <div className="flex items-start justify-between">
+                <img
+                  src={s.img}
+                  alt={s.title}
+                  loading="lazy"
+                  className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-0 transition-all duration-[1200ms] ease-out group-hover:scale-100 group-hover:opacity-40"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/20 opacity-100 transition-opacity duration-700 group-hover:opacity-80" />
+                <div className="relative flex items-start justify-between">
                   <span className="text-xs uppercase tracking-[0.4em] text-accent">{s.n}</span>
                   <span className="text-xl transition group-hover:rotate-45 group-hover:text-accent">↗</span>
                 </div>
-                <div className="mt-24">
+                <div className="relative mt-24">
                   <h3 className="font-display text-4xl text-bone md:text-6xl">{s.title}</h3>
                   <p className="mt-6 max-w-md text-sm leading-relaxed text-bone/70">{s.desc}</p>
                 </div>
