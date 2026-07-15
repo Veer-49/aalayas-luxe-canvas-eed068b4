@@ -29,10 +29,10 @@ export const Route = createFileRoute("/")({
 });
 
 const services = [
-  { n: "01", title: "Residential", desc: "Sanctuaries composed for the way you live — apartments, villas, penthouses." },
-  { n: "02", title: "Commercial", desc: "Workspaces, retail and hospitality shaped for brand and behaviour." },
-  { n: "03", title: "Turnkey", desc: "One studio, one contract, one signature — from concept to keys." },
-  { n: "04", title: "Architecture", desc: "Structural refinement, façade language, spatial choreography." },
+  { n: "01", title: "Residential", desc: "Sanctuaries composed for the way you live — apartments, villas, penthouses.", img: p1 },
+  { n: "02", title: "Commercial", desc: "Workspaces, retail and hospitality shaped for brand and behaviour.", img: p6 },
+  { n: "03", title: "Turnkey", desc: "One studio, one contract, one signature — from concept to keys.", img: p3 },
+  { n: "04", title: "Architecture", desc: "Structural refinement, façade language, spatial choreography.", img: p5 },
 ];
 
 const projects = [
