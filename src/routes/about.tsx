@@ -1,0 +1,136 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { Reveal, SplitWords } from "@/components/site/Reveal";
+import studio from "@/assets/studio.jpg";
+import p1 from "@/assets/project-1.jpg";
+
+export const Route = createFileRoute("/about")({
+  head: () => ({
+    meta: [
+      { title: "The Studio — Aalayas" },
+      { name: "description", content: "A design studio for people who believe rooms should feel like something. Meet Aalayas — our story, philosophy and team." },
+      { property: "og:title", content: "The Studio — Aalayas" },
+      { property: "og:description", content: "Our story, values and the hands behind Aalayas." },
+      { property: "og:image", content: "/og-about.jpg" },
+    ],
+  }),
+  component: AboutPage,
+});
+
+const values = [
+  { t: "Restraint", d: "We remove more than we add. Every element earns its place." },
+  { t: "Craft", d: "We commission — never assemble. Materials meet makers by name." },
+  { t: "Longevity", d: "Interiors made to outlast trend cycles and second glances." },
+  { t: "Care", d: "A single project manager. A studio that answers the phone." },
+];
+
+const timeline = [
+  ["2013", "Aalayas is founded in a two-room studio in Mumbai."],
+  ["2016", "First hospitality commission — Maison Noir, Udaipur."],
+  ["2019", "Feature in Elle Decor's Studios to Watch."],
+  ["2022", "Turnkey division launches; 100th project delivered."],
+  ["2025", "40-strong practice across residential, workplace, hospitality."],
+];
+
+const team = [
+  { n: "Aanya Kapoor", r: "Principal · Founder" },
+  { n: "Rohan Iyer", r: "Design Director" },
+  { n: "Meera Shah", r: "Head of Turnkey" },
+  { n: "Vikram Sen", r: "Materials & Craft" },
+];
+
+function AboutPage() {
+  return (
+    <div>
+      <section className="relative overflow-hidden pt-40 md:pt-56">
+        <div className="mx-auto max-w-[1600px] px-6 md:px-10">
+          <p className="text-xs uppercase tracking-[0.4em] text-accent">The Studio</p>
+          <h1 className="mt-8 max-w-[18ch] font-display text-[clamp(3rem,9vw,9rem)] leading-[0.92] text-ink">
+            <SplitWords text="A quiet studio," />
+            <br />
+            <em className="not-italic text-accent">
+              <SplitWords text="loud on detail." />
+            </em>
+          </h1>
+        </div>
+      </section>
+
+      <section className="mx-auto mt-32 grid max-w-[1600px] gap-16 px-6 md:grid-cols-12 md:px-10">
+        <Reveal className="md:col-span-6">
+          <img src={studio} alt="Aalayas studio" loading="lazy" width={1600} height={1000} className="h-full w-full rounded-3xl object-cover" />
+        </Reveal>
+        <div className="md:col-span-6 md:pt-8">
+          <Reveal>
+            <p className="font-display text-3xl leading-snug text-ink text-balance md:text-4xl">
+              We started with one belief: that great interiors are not decorated —
+              they are composed. A dozen years on, we still design like it's the
+              only project we'll ever do.
+            </p>
+          </Reveal>
+          <Reveal delay={0.1} className="mt-10 grid grid-cols-2 gap-8">
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.4em] text-accent">Mission</p>
+              <p className="mt-3 text-sm text-muted-foreground">To build spaces that quietly change how people feel inside them.</p>
+            </div>
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.4em] text-accent">Vision</p>
+              <p className="mt-3 text-sm text-muted-foreground">India's most trusted studio for considered, timeless interiors.</p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="mx-auto mt-40 max-w-[1600px] px-6 md:px-10">
+        <Reveal>
+          <p className="text-xs uppercase tracking-[0.4em] text-accent">Values</p>
+        </Reveal>
+        <div className="mt-10 grid gap-px overflow-hidden rounded-3xl border border-ink/10 md:grid-cols-4">
+          {values.map((v) => (
+            <div key={v.t} className="group bg-cream p-10 transition hover:bg-ink hover:text-cream">
+              <p className="font-display text-2xl">{v.t}</p>
+              <p className="mt-6 text-sm text-muted-foreground group-hover:text-cream/70">{v.d}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto mt-40 max-w-[1600px] px-6 md:px-10">
+        <div className="grid gap-16 md:grid-cols-12">
+          <Reveal className="md:col-span-4">
+            <p className="text-xs uppercase tracking-[0.4em] text-accent">Timeline</p>
+            <h2 className="mt-6 font-display text-4xl text-ink md:text-5xl">A dozen years of practice.</h2>
+          </Reveal>
+          <ol className="md:col-span-8">
+            {timeline.map(([year, note], i) => (
+              <Reveal key={year} delay={i * 0.05}>
+                <li className="grid grid-cols-[auto_1fr] items-baseline gap-8 border-t border-ink/15 py-8">
+                  <span className="font-display text-3xl text-accent">{year}</span>
+                  <p className="text-lg text-ink">{note}</p>
+                </li>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="mx-auto mt-40 max-w-[1600px] px-6 pb-40 md:px-10">
+        <Reveal>
+          <p className="text-xs uppercase tracking-[0.4em] text-accent">Team</p>
+          <h2 className="mt-6 font-display text-4xl text-ink md:text-6xl">Fewer hands, closer attention.</h2>
+        </Reveal>
+        <div className="mt-16 grid gap-8 md:grid-cols-4">
+          {team.map((m, i) => (
+            <Reveal key={m.n} delay={i * 0.06}>
+              <div className="group">
+                <div className="aspect-[4/5] overflow-hidden rounded-2xl bg-muted">
+                  <img src={p1} alt={m.n} loading="lazy" className="h-full w-full object-cover grayscale transition duration-700 group-hover:grayscale-0 group-hover:scale-105" />
+                </div>
+                <p className="mt-5 font-display text-2xl text-ink">{m.n}</p>
+                <p className="mt-1 text-xs uppercase tracking-[0.3em] text-muted-foreground">{m.r}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
