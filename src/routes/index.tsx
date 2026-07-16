@@ -42,14 +42,6 @@ const projects = [
   { img: p4, title: "The Sky Suite", tag: "Residential · Bedroom", loc: "Mumbai", area: "1,800 sqft", span: "md:col-span-6" },
 ];
 
-const process = [
-  { n: "01", t: "Consultation", d: "Listening — to the brief, the site, and the way you live." },
-  { n: "02", t: "Planning", d: "Site strategy, budget architecture, programme mapping." },
-  { n: "03", t: "Concept", d: "Mood, material and light explored in tactile studies." },
-  { n: "04", t: "Design", d: "Drawings, 3D walkthroughs, specifications, samples." },
-  { n: "05", t: "Execution", d: "Managed craft with vendors, contractors and artisans." },
-  { n: "06", t: "Delivery", d: "Styled, dressed and handed over — down to the last stem." },
-];
 
 const testimonials = [
   { q: "They didn't decorate a house — they distilled who we are into stone and light.", a: "Rhea & Kabir Malhotra", r: "Villa Owners" },
