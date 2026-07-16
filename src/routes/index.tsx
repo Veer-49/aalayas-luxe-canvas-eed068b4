@@ -12,6 +12,7 @@ import cta from "@/assets/cta-bg.jpg";
 import studio from "@/assets/studio.jpg";
 import { Reveal, SplitWords } from "@/components/site/Reveal";
 import { Counter } from "@/components/site/Counter";
+import { ProcessHorizontal } from "@/components/site/ProcessHorizontal";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -41,14 +42,6 @@ const projects = [
   { img: p4, title: "The Sky Suite", tag: "Residential · Bedroom", loc: "Mumbai", area: "1,800 sqft", span: "md:col-span-6" },
 ];
 
-const process = [
-  { n: "01", t: "Consultation", d: "Listening — to the brief, the site, and the way you live." },
-  { n: "02", t: "Planning", d: "Site strategy, budget architecture, programme mapping." },
-  { n: "03", t: "Concept", d: "Mood, material and light explored in tactile studies." },
-  { n: "04", t: "Design", d: "Drawings, 3D walkthroughs, specifications, samples." },
-  { n: "05", t: "Execution", d: "Managed craft with vendors, contractors and artisans." },
-  { n: "06", t: "Delivery", d: "Styled, dressed and handed over — down to the last stem." },
-];
 
 const testimonials = [
   { q: "They didn't decorate a house — they distilled who we are into stone and light.", a: "Rhea & Kabir Malhotra", r: "Villa Owners" },
@@ -275,38 +268,7 @@ function Home() {
       </section>
 
       {/* PROCESS */}
-      <section className="bg-cream border-y border-ink/10">
-        <div className="mx-auto max-w-[1600px] px-6 py-32 md:px-10 md:py-48">
-          <Reveal>
-            <p className="text-xs uppercase tracking-[0.4em] text-accent">Design Process</p>
-            <h2 className="mt-6 max-w-3xl font-display text-[clamp(2.5rem,6vw,5rem)] leading-[0.95] text-ink">
-              Six deliberate<br /><em className="not-italic text-accent">movements.</em>
-            </h2>
-          </Reveal>
-
-          <div className="relative mt-24">
-            <div className="pointer-events-none absolute left-0 right-0 top-8 hidden h-px bg-gradient-to-r from-transparent via-ink/20 to-transparent md:block" />
-            <ol className="grid gap-12 md:grid-cols-6 md:gap-0">
-              {process.map((s, i) => (
-                <motion.li
-                  key={s.n}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-80px" }}
-                  transition={{ duration: 0.7, delay: i * 0.1 }}
-                  className="relative md:px-4"
-                >
-                  <span className="relative z-10 inline-flex h-16 w-16 items-center justify-center rounded-full border border-ink/20 bg-cream font-display text-xl text-ink">
-                    {s.n}
-                  </span>
-                  <h3 className="mt-6 font-display text-2xl text-ink">{s.t}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.d}</p>
-                </motion.li>
-              ))}
-            </ol>
-          </div>
-        </div>
-      </section>
+      <ProcessHorizontal />
 
       {/* STATS */}
       <section className="mx-auto max-w-[1600px] px-6 py-32 md:px-10 md:py-48">
