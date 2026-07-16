@@ -19,8 +19,8 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: "Aalayas — Luxury Interior Design Studio" },
       { name: "description", content: "Aalayas designs residences, villas, offices and hospitality interiors. Where vision meets timeless design." },
-      { property: "og:title", content: "Aalayas — Where Vision Meets Timeless Design" },
-      { property: "og:description", content: "Luxury interior design & turnkey solutions for homes, offices, hotels and retail." },
+      { property: "og:title", content: "Aalayas — Luxury Interior Design Studio" },
+      { property: "og:description", content: "Aalayas designs residences, villas, offices and hospitality interiors. Where vision meets timeless design." },
     ],
   }),
   component: Home,
