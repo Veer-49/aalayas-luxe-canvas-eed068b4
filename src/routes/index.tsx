@@ -116,12 +116,11 @@ function Home() {
               </Link>
             </div>
           </div>
-          </div>
 
-          <div className="mt-14 flex items-center gap-4 text-[10px] uppercase tracking-[0.4em] text-ink/60">
-            <span className="inline-flex h-8 w-5 items-start justify-center rounded-full border border-ink/30 pt-1.5">
+          <div className="mt-14 flex items-center gap-4 text-[10px] uppercase tracking-[0.4em] text-bone/70">
+            <span className="inline-flex h-8 w-5 items-start justify-center rounded-full border border-bone/40 pt-1.5">
               <motion.span
-                className="block h-1.5 w-px bg-ink"
+                className="block h-1.5 w-px bg-bone"
                 animate={{ y: [0, 8, 0] }}
                 transition={{ duration: 1.8, repeat: Infinity }}
               />
