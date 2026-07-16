@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { lazy, Suspense } from "react";
 import { motion } from "framer-motion";
 import hero from "@/assets/hero-interior.jpg";
+import heroVideo from "@/assets/hero-video.mp4.asset.json";
 import p1 from "@/assets/project-1.jpg";
 import p2 from "@/assets/project-2.jpg";
 import p3 from "@/assets/project-3.jpg";
@@ -12,10 +12,6 @@ import cta from "@/assets/cta-bg.jpg";
 import studio from "@/assets/studio.jpg";
 import { Reveal, SplitWords } from "@/components/site/Reveal";
 import { Counter } from "@/components/site/Counter";
-
-const HeroScene = lazy(() =>
-  import("@/components/site/HeroScene").then((m) => ({ default: m.HeroScene })),
-);
 
 export const Route = createFileRoute("/")({
   head: () => ({
