@@ -9,6 +9,7 @@ import p4 from "@/assets/project-4.jpg";
 import p5 from "@/assets/project-5.jpg";
 import p6 from "@/assets/project-6.jpg";
 import cta from "@/assets/cta-bg.jpg";
+import studio from "@/assets/studio.jpg";
 import { Reveal, SplitWords } from "@/components/site/Reveal";
 import { Counter } from "@/components/site/Counter";
 
@@ -155,6 +156,7 @@ function Home() {
           <Reveal className="md:col-span-4">
             <p className="text-xs uppercase tracking-[0.4em] text-accent">The Studio</p>
             <div className="mt-4 h-px w-16 bg-ink/30" />
+            <img src={studio} alt="Studio" className="mt-6 w-full rounded-lg object-cover" />
           </Reveal>
           <div className="md:col-span-8">
             <Reveal>

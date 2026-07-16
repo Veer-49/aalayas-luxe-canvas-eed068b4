@@ -15,22 +15,27 @@ export const Route = createFileRoute("/services")({
   component: ServicesPage,
 });
 
-const services = [
-  { n: "01", t: "Residential Interior", d: "Homes composed room by room around how you actually live." },
-  { n: "02", t: "Commercial Interior", d: "Retail and workplace shaped for brand, revenue and behaviour." },
-  { n: "03", t: "Office Design", d: "Focused, humane workplaces from 2,000 to 100,000 sqft." },
-  { n: "04", t: "Villa Design", d: "Grounds-up villas — architecture, interiors, landscape as one." },
-  { n: "05", t: "Apartment Design", d: "High-rise living optimised for light, storage and stillness." },
-  { n: "06", t: "Luxury Bedroom", d: "Suite planning, joinery, drapery and lighting choreography." },
-  { n: "07", t: "Living Room", d: "The room your home orbits — set-piece composition and comfort." },
-  { n: "08", t: "Kitchen Design", d: "Ergonomic, quiet-luxury kitchens engineered for daily ritual." },
-  { n: "09", t: "False Ceiling", d: "Ceilings as a design surface — coves, reveals, integrated light." },
-  { n: "10", t: "Furniture Design", d: "Bespoke pieces built with named workshops across India." },
-  { n: "11", t: "Lighting Design", d: "Layered ambient, task and accent light with dimming scenes." },
-  { n: "12", t: "Space Planning", d: "Programming, flow and adjacency studies before a wall moves." },
-  { n: "13", t: "Turnkey Projects", d: "Single contract, single point of contact — concept to handover." },
-  { n: "14", t: "Renovation", d: "Sensitive updates to existing homes without losing their soul." },
-  { n: "15", t: "3D Visualisation", d: "Photoreal walkthroughs and material studies before we build." },
+const serviceCategories = [
+  {
+    title: "Residential Interiors",
+    services: ["Apartments", "Villas", "Bedrooms", "Living Rooms", "Modular Kitchens"]
+  },
+  {
+    title: "Commercial Interiors",
+    services: ["Offices", "Corporate Spaces", "Co-working Spaces"]
+  },
+  {
+    title: "Retail Interiors",
+    services: ["Shops", "Showrooms", "Brand Experience Stores"]
+  },
+  {
+    title: "Healthcare Interiors",
+    services: ["Clinics", "Diagnostic Centres", "Hospitals", "MRI Facilities"]
+  },
+  {
+    title: "Turnkey Execution",
+    services: ["Civil Work", "Carpentry", "Electrical", "Plumbing", "False Ceiling", "Painting", "Custom Furniture"]
+  }
 ];
 
 function ServicesPage() {
@@ -52,23 +57,22 @@ function ServicesPage() {
 
       <section className="mx-auto mt-24 max-w-[1600px] px-6 pb-32 md:px-10 md:pb-48">
         <div className="border-t border-ink/15">
-          {services.map((s, i) => {
-            const isOpen = open === s.n;
+          {serviceCategories.map((category, i) => {
+            const isOpen = open === category.title;
             return (
               <motion.div
-                key={s.n}
+                key={category.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.5, delay: (i % 8) * 0.03 }}
+                transition={{ duration: 0.5, delay: i * 0.05 }}
                 className="border-b border-ink/15"
               >
                 <button
-                  onClick={() => setOpen(isOpen ? null : s.n)}
-                  className="group grid w-full grid-cols-[auto_1fr_auto] items-center gap-6 py-8 text-left transition hover:pl-4 md:py-10"
+                  onClick={() => setOpen(isOpen ? null : category.title)}
+                  className="group grid w-full grid-cols-[1fr_auto] items-center gap-6 py-8 text-left transition hover:pl-4 md:py-10"
                 >
-                  <span className="w-10 text-xs uppercase tracking-[0.3em] text-accent">{s.n}</span>
-                  <span className="font-display text-3xl text-ink md:text-5xl">{s.t}</span>
+                  <span className="font-display text-2xl text-ink md:text-4xl">{category.title}</span>
                   <span className={`inline-flex h-12 w-12 items-center justify-center rounded-full border border-ink/25 text-lg transition ${isOpen ? "rotate-45 bg-ink text-cream" : "group-hover:bg-ink group-hover:text-cream"}`}>+</span>
                 </button>
                 <motion.div
@@ -77,7 +81,16 @@ function ServicesPage() {
                   transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
-                  <p className="max-w-2xl pb-10 pl-16 text-lg text-muted-foreground">{s.d}</p>
+                  <div className="max-w-2xl pb-10 pl-4 md:pl-16">
+                    <ul className="space-y-3">
+                      {category.services.map((service) => (
+                        <li key={service} className="flex items-center gap-3 text-lg text-muted-foreground">
+                          <span className="h-1 w-1 rounded-full bg-accent" />
+                          {service}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </motion.div>
               </motion.div>
             );
