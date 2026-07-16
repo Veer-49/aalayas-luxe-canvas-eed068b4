@@ -276,38 +276,7 @@ function Home() {
       </section>
 
       {/* PROCESS */}
-      <section className="bg-cream border-y border-ink/10">
-        <div className="mx-auto max-w-[1600px] px-6 py-32 md:px-10 md:py-48">
-          <Reveal>
-            <p className="text-xs uppercase tracking-[0.4em] text-accent">Design Process</p>
-            <h2 className="mt-6 max-w-3xl font-display text-[clamp(2.5rem,6vw,5rem)] leading-[0.95] text-ink">
-              Six deliberate<br /><em className="not-italic text-accent">movements.</em>
-            </h2>
-          </Reveal>
-
-          <div className="relative mt-24">
-            <div className="pointer-events-none absolute left-0 right-0 top-8 hidden h-px bg-gradient-to-r from-transparent via-ink/20 to-transparent md:block" />
-            <ol className="grid gap-12 md:grid-cols-6 md:gap-0">
-              {process.map((s, i) => (
-                <motion.li
-                  key={s.n}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-80px" }}
-                  transition={{ duration: 0.7, delay: i * 0.1 }}
-                  className="relative md:px-4"
-                >
-                  <span className="relative z-10 inline-flex h-16 w-16 items-center justify-center rounded-full border border-ink/20 bg-cream font-display text-xl text-ink">
-                    {s.n}
-                  </span>
-                  <h3 className="mt-6 font-display text-2xl text-ink">{s.t}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.d}</p>
-                </motion.li>
-              ))}
-            </ol>
-          </div>
-        </div>
-      </section>
+      <ProcessHorizontal />
 
       {/* STATS */}
       <section className="mx-auto max-w-[1600px] px-6 py-32 md:px-10 md:py-48">
