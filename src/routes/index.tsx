@@ -60,61 +60,62 @@ function Home() {
   return (
     <div className="relative">
       {/* HERO */}
-      <section className="relative min-h-[100svh] w-full overflow-hidden">
-        <img
-          src={hero}
-          alt="Luxury sunlit interior with sheer curtains and marble floor"
-          width={1920}
-          height={1280}
+      <section className="relative min-h-[100svh] w-full overflow-hidden bg-ink">
+        <video
+          src={heroVideo.url}
+          poster={hero}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
           className="absolute inset-0 h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-bone/60 via-bone/20 to-bone/90" />
-        <div className="absolute inset-0 grain" />
-
-        <div className="absolute inset-0 hidden md:block">
-          <Suspense fallback={null}>
-            <HeroScene />
-          </Suspense>
-        </div>
+        {/* Dark cinematic overlay for text legibility */}
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/50 via-ink/30 to-ink/80" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/60 via-transparent to-transparent" />
+        <div className="absolute inset-0 grain opacity-40" />
 
         <div className="relative mx-auto flex min-h-[100svh] max-w-[1600px] flex-col justify-end px-6 pb-16 pt-40 md:px-10 md:pb-24">
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.8 }}
-            className="text-[10px] uppercase tracking-[0.5em] text-ink/70"
+            className="text-[10px] uppercase tracking-[0.5em] text-accent"
           >
-            Aalayas — Est. 2013 · Mumbai
+            Aalayas Interiors — Est. 2013 · Mumbai
           </motion.p>
 
-          <h1 className="mt-8 max-w-[16ch] font-display text-[clamp(3rem,10vw,10.5rem)] leading-[0.9] text-ink text-balance">
-            <SplitWords text="Where vision meets" />
+          <h1 className="mt-8 max-w-[18ch] font-display text-[clamp(2.75rem,9vw,9.5rem)] leading-[0.95] text-bone text-balance">
+            <SplitWords text="Designing spaces" />
             <br />
             <em className="not-italic text-accent">
-              <SplitWords text="timeless design." />
+              <SplitWords text="that inspire living." />
             </em>
           </h1>
 
           <div className="mt-12 flex flex-col items-start justify-between gap-10 md:flex-row md:items-end">
-            <p className="max-w-md text-lg leading-relaxed text-ink/80">
-              We craft exceptional interiors that transform spaces into experiences —
-              for homes, villas, offices and hospitality across India.
+            <p className="max-w-xl text-base leading-relaxed text-bone/85 md:text-lg">
+              From timeless residences to sophisticated commercial spaces, we transform
+              ideas into extraordinary interiors through thoughtful design, premium
+              craftsmanship and uncompromising attention to detail.
             </p>
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 to="/portfolio"
-                className="group inline-flex items-center gap-3 rounded-full bg-ink px-7 py-4 text-xs uppercase tracking-[0.3em] text-cream transition hover:bg-accent hover:text-ink"
+                className="group inline-flex items-center gap-3 rounded-full bg-accent px-7 py-4 text-xs uppercase tracking-[0.3em] text-ink transition hover:bg-bone"
               >
-                Explore projects
+                Explore our portfolio
                 <span className="transition group-hover:translate-x-1">→</span>
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-3 rounded-full border border-ink/25 px-7 py-4 text-xs uppercase tracking-[0.3em] text-ink transition hover:border-ink hover:bg-ink hover:text-cream"
+                className="inline-flex items-center gap-3 rounded-full border border-bone/40 px-7 py-4 text-xs uppercase tracking-[0.3em] text-bone transition hover:border-bone hover:bg-bone hover:text-ink"
               >
-                Book consultation
+                Book a free consultation
               </Link>
             </div>
+          </div>
           </div>
 
           <div className="mt-14 flex items-center gap-4 text-[10px] uppercase tracking-[0.4em] text-ink/60">
