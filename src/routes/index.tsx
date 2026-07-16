@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import hero from "@/assets/hero-interior.jpg";
-import heroVideo from "@/assets/hero-video.mp4.asset.json";
+import heroVideo from "@/assets/hero-video.mp4";
 import p1 from "@/assets/project-1.jpg";
 import p2 from "@/assets/project-2.jpg";
 import p3 from "@/assets/project-3.jpg";
@@ -55,7 +55,7 @@ function Home() {
       {/* HERO */}
       <section className="relative min-h-[100svh] w-full overflow-hidden bg-ink">
         <video
-          src={heroVideo.url}
+          src={heroVideo}
           poster={hero}
           autoPlay
           muted
