@@ -148,6 +148,7 @@ export function ProcessHorizontal() {
             <article
               key={s.n}
               className="process-card relative mr-[2vw] flex h-[62vh] w-[86vw] shrink-0 overflow-hidden rounded-3xl bg-ink text-bone shadow-[0_40px_120px_-40px_rgba(0,0,0,0.45)] md:w-[70vw]"
+            >
               {/* Media */}
               <div className="absolute inset-0">
                 <img
