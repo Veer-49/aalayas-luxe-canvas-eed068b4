@@ -119,7 +119,7 @@ export function ProcessHorizontal() {
       <div className="pointer-events-none absolute inset-x-0 top-0 z-20 mx-auto flex max-w-[1600px] items-end justify-between px-6 pt-16 md:px-10 md:pt-20">
         <div>
           <p className="text-xs uppercase tracking-[0.4em] text-accent">Design Process</p>
-          <h2 className="mt-4 max-w-3xl font-display text-[clamp(2rem,5vw,4rem)] leading-[0.95]">
+          <h2 className="mt-4 max-w-3xl font-display text-[clamp(2rem,4vw,3.5rem)] leading-[0.95]">
             Six deliberate <em className="not-italic text-accent">movements.</em>
           </h2>
         </div>
@@ -138,16 +138,16 @@ export function ProcessHorizontal() {
       </div>
 
       {/* Horizontal track */}
-      <div className="h-screen w-full">
+      <div className="h-screen w-full pt-28 md:pt-40">
         <div
           ref={trackRef}
-          className="flex h-full items-center will-change-transform"
+          className="flex h-full items-start will-change-transform"
           style={{ paddingLeft: "5vw", paddingRight: "5vw" }}
         >
           {steps.map((s) => (
             <article
               key={s.n}
-              className="process-card relative mr-[2vw] flex h-[72vh] w-[86vw] shrink-0 overflow-hidden rounded-3xl bg-ink text-bone shadow-[0_40px_120px_-40px_rgba(0,0,0,0.45)] md:w-[70vw]"
+              className="process-card relative mr-[2vw] flex h-[62vh] w-[86vw] shrink-0 overflow-hidden rounded-3xl bg-ink text-bone shadow-[0_40px_120px_-40px_rgba(0,0,0,0.45)] md:w-[70vw]"
             >
               {/* Media */}
               <div className="absolute inset-0">
