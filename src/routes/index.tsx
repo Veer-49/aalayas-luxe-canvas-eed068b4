@@ -52,6 +52,8 @@ const testimonials = [
 function Home() {
   return (
     <div className="relative">
+      {/* Terrific Widget */}
+      <div className="fixed bottom-4 left-4 z-50" data-source="terrific" embedding-id="3jhcZqrg270Y0VoWnFlR"></div>
       {/* HERO */}
       <section className="relative min-h-[100svh] w-full overflow-hidden bg-ink">
         <video
