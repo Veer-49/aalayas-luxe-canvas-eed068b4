@@ -35,9 +35,9 @@ const services = [
 
 const projects = [
   { img: p1, title: "Villa Auran", tag: "Residential · Villa", loc: "Alibaug", area: "9,800 sqft", span: "md:col-span-7 md:row-span-2" },
-  { img: p3, title: "Maison Noir", tag: "Hospitality · Hotel", loc: "Udaipur", area: "22,000 sqft", span: "md:col-span-5" },
-  { img: p2, title: "Ivory Kitchen", tag: "Residential · Kitchen", loc: "Mumbai", area: "1,400 sqft", span: "md:col-span-5" },
-  { img: p6, title: "Atlas Headquarters", tag: "Commercial · Office", loc: "Bengaluru", area: "38,000 sqft", span: "md:col-span-7" },
+  { img: p3, title: "Maison Noir", tag: "Hospitality · Hotel", loc: "Udaipur", area: "22,000 sqft", span: "md:col-span-5 md:row-span-2" },
+  { img: p2, title: "Ivory Kitchen", tag: "Residential · Kitchen", loc: "Mumbai", area: "1,400 sqft", span: "md:col-span-4" },
+  { img: p6, title: "Atlas Headquarters", tag: "Commercial · Office", loc: "Bengaluru", area: "38,000 sqft", span: "md:col-span-8" },
   { img: p5, title: "Chanterelle", tag: "Hospitality · Restaurant", loc: "New Delhi", area: "6,200 sqft", span: "md:col-span-6" },
   { img: p4, title: "The Sky Suite", tag: "Residential · Bedroom", loc: "Mumbai", area: "1,800 sqft", span: "md:col-span-6" },
 ];
