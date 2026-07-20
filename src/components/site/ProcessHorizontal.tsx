@@ -34,7 +34,17 @@ export function ProcessHorizontal() {
       const cards = gsap.utils.toArray<HTMLElement>(".process-card");
       const total = cards.length;
 
-      const getShift = () => track.scrollWidth - window.innerWidth;
+      const getShift = () => {
+        const trackWidth = track.scrollWidth;
+        const viewportWidth = window.innerWidth;
+        const lastCard = cards[cards.length - 1] as HTMLElement;
+        const lastCardWidth = lastCard.offsetWidth;
+        const padding = parseFloat(getComputedStyle(track).paddingLeft) + parseFloat(getComputedStyle(track).paddingRight);
+        const margin = parseFloat(getComputedStyle(lastCard).marginRight);
+        
+        // Calculate shift to ensure last card is centered when scroll ends
+        return trackWidth - viewportWidth + (viewportWidth - lastCardWidth) / 2 - padding / 2;
+      };
 
       const tween = gsap.to(track, {
         x: () => -getShift(),

@@ -16,7 +16,6 @@ import { Footer } from "../components/site/Footer";
 import { CustomCursor } from "../components/site/CustomCursor";
 import { SmoothScroll } from "../components/site/SmoothScroll";
 import { FixedContactButtons } from "../components/site/FixedContactButtons";
-import { PasswordGate } from "../components/site/PasswordGate";
 
 function NotFoundComponent() {
   return (
@@ -107,19 +106,17 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   return (
-    <PasswordGate>
-      <QueryClientProvider client={queryClient}>
-        <SmoothScroll />
-        <CustomCursor />
-        <div className="relative min-h-screen bg-background text-foreground">
-          <Nav />
-          <main className="relative">
-            <Outlet />
-          </main>
-          <Footer />
-          <FixedContactButtons />
-        </div>
-      </QueryClientProvider>
-    </PasswordGate>
+    <QueryClientProvider client={queryClient}>
+      <SmoothScroll />
+      <CustomCursor />
+      <div className="relative min-h-screen bg-background text-foreground">
+        <Nav />
+        <main className="relative">
+          <Outlet />
+        </main>
+        <Footer />
+        <FixedContactButtons />
+      </div>
+    </QueryClientProvider>
   );
 }
