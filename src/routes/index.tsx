@@ -13,6 +13,7 @@ import studio from "@/assets/studio.jpg";
 import { Reveal, SplitWords } from "@/components/site/Reveal";
 import { Counter } from "@/components/site/Counter";
 import { ProcessHorizontal } from "@/components/site/ProcessHorizontal";
+import { ProjectsSlider } from "@/components/site/ProjectsSlider";
 
 export const Route = createFileRoute("/")({
   head: () => ({
