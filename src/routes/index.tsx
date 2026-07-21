@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect } from "react";
 import hero from "@/assets/hero-interior.jpg";
 import heroVideo from "@/assets/hero-video.mp4";
 import p1 from "@/assets/project-1.jpg";
@@ -10,6 +11,11 @@ import p5 from "@/assets/project-5.jpg";
 import p6 from "@/assets/project-6.jpg";
 import cta from "@/assets/cta-bg.jpg";
 import studio from "@/assets/studio.jpg";
+import aboutHome from "@/assets/home/about.png";
+import residential from "@/assets/home/residential.png";
+import commercial from "@/assets/home/commercial.png";
+import retail from "@/assets/home/retail.png";
+import healthcare from "@/assets/home/healthcare.png";
 import { Reveal, SplitWords } from "@/components/site/Reveal";
 import { Counter } from "@/components/site/Counter";
 import { ProcessHorizontal } from "@/components/site/ProcessHorizontal";
@@ -28,10 +34,10 @@ export const Route = createFileRoute("/")({
 });
 
 const services = [
-  { n: "01", title: "Residential", desc: "Sanctuaries composed for the way you live — apartments, villas, penthouses.", img: p1 },
-  { n: "02", title: "Commercial", desc: "Workspaces, retail and hospitality shaped for brand and behaviour.", img: p6 },
-  { n: "03", title: "Turnkey", desc: "One studio, one contract, one signature — from concept to keys.", img: p3 },
-  { n: "04", title: "Healthcare", desc: "Structural refinement, façade language, spatial choreography.", img: p5 },
+  { n: "01", title: "Residential", desc: "Sanctuaries composed for the way you live — apartments, villas, penthouses.", img: residential },
+  { n: "02", title: "Commercial", desc: "Workspaces, retail and hospitality shaped for brand and behaviour.", img: commercial },
+  { n: "03", title: "Retail", desc: "Immersive brand experiences — boutiques, showrooms, and flagship stores.", img: retail },
+  { n: "04", title: "Healthcare", desc: "Structural refinement, façade language, spatial choreography.", img: healthcare },
 ];
 
 const projects = [
@@ -45,12 +51,39 @@ const projects = [
 
 
 const testimonials = [
-  { q: "They didn't decorate a house — they distilled who we are into stone and light.", a: "Rhea & Kabir Malhotra", r: "Villa Owners" },
-  { q: "The kind of studio that treats every corner as a composition. Rare craftsmanship.", a: "Anaïs Verma", r: "Founder, Maison Noir" },
-  { q: "Aalayas turned our office into the strongest recruiting tool we have.", a: "Devan Rao", r: "CEO, Atlas Labs" },
+  { q: "We had a wonderful experience with Aalaya Interiors. She designed and completed our physiotherapy clinic in London, UK, and the results were excellent. The entire process was smooth and professional. She understood our requirements perfectly and delivered the project with great attention to detail. We are very happy with her work and highly recommend her services.", a: "Palak Vyas", r: "Clinic Owner" },
+  { q: "Aalaya Design and Interiors is the one stop solution for any requirements to beautify your home or business. Especially their attention to detail, on-site support before, during, and after the project is unmatched. Their innovative ideas are incomparable. I sincerely wish Aalaya and the team all the success.", a: "Manish Thakkar", r: "Business Owner" },
+  { q: "Aalaya is a very professional agency which understood my needs and cost budgets and strived to achieve these objectives. Their quality of work and the finishing of the interiors is above average. From visualisation to final delivery, they are with you the whole way. Extremely happy with their team including the masons, plumbing, electrical and carpenters team.", a: "Ketan Dhamanshar", r: "Homeowner" },
+  { q: "It has been an amazing journey with team Aalaya. Right from understanding the sensibility of the family to executing every detail and delivering our dream home well in time- we can't fault them in any way. What is even more remarkable is the gentle, patient and thoughtful hearing they gave us every step of the way. Highly recommended.", a: "Aditi Charabarti", r: "Homeowner" },
+  { q: "Thank you Manali for converting my house into such a beautiful place. Your designs, ideas, visualization are simply superb. It was indeed fun spending time with you. I have seen very few people who work with this kind of dedication and passion. One of the best decision of our life is to give our house in your hands to renovate and we are overwhelmed by the outcome.", a: "Vandana Mirji", r: "Homeowner" },
+  { q: "Earlier this year, Aalaya and Veda's came together with different visions and dreams to create a masterpiece that stands as Veda's Studio today. Manali had to work within a given time frame and budget and despite all the constraints, her team and her executed my vision of Veda's perfectly. I thank Aalaya Designs for making me and my Veda's family very happy with our new studio.", a: "Vedanta Yadav", r: "Studio Owner" },
 ];
 
 function Home() {
+  const [testimonialIndex, setTestimonialIndex] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      const itemsPerSlide = isMobile ? 1 : 2;
+      setTestimonialIndex((prev) => (prev + 1) % Math.ceil(testimonials.length / itemsPerSlide));
+    }, 3000);
+    return () => clearInterval(interval);
+  }, [isMobile]);
+
+  const getCurrentTestimonials = () => {
+    const itemsPerSlide = isMobile ? 1 : 2;
+    const start = testimonialIndex * itemsPerSlide;
+    return testimonials.slice(start, start + itemsPerSlide);
+  };
+
   return (
     <div className="relative">
       {/* HERO */}
@@ -147,8 +180,8 @@ function Home() {
             <p className="text-xs uppercase tracking-[0.4em] text-accent">The Studio</p>
             <div className="mt-4 h-px w-16 bg-ink/30" />
             <div className="mt-6 relative">
-              <img src={studio} alt="Studio" className="relative z-10 w-full rounded-lg object-cover" />
-              <img src={p6} alt="Project" className="absolute -bottom-4 -right-4 z-20 w-1/2 rounded-lg object-cover shadow-xl" />
+              <img src={aboutHome} alt="Project" className="relative z-10 w-full h-72 rounded-lg object-cover" />
+              <img src={studio} alt="Studio" className="absolute -bottom-4 -right-4 z-20 w-3/5 rounded-lg object-cover shadow-xl" />
             </div>
           </Reveal>
           <div className="md:col-span-8">
@@ -227,7 +260,7 @@ function Home() {
                   src={s.img}
                   alt={s.title}
                   loading="lazy"
-                  className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-0 transition-all duration-[1200ms] ease-out group-hover:scale-100 group-hover:opacity-40"
+                  className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-40 md:opacity-0 transition-all duration-[1200ms] ease-out group-hover:scale-100 group-hover:opacity-40"
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/20 opacity-100 transition-opacity duration-700 group-hover:opacity-80" />
                 <div className="relative flex items-start justify-between">
@@ -294,29 +327,43 @@ function Home() {
           <Reveal>
             <p className="text-xs uppercase tracking-[0.4em] text-accent">Client voice</p>
           </Reveal>
-          <div className="mt-12 grid gap-8 md:grid-cols-3">
-            {testimonials.map((t, i) => (
-              <motion.blockquote
-                key={t.a}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.8, delay: i * 0.1 }}
-                whileHover={{ y: -6, rotateX: 2 }}
-                style={{ transformPerspective: 1000 }}
-                className="glass-dark rounded-3xl p-10"
-              >
-                <p className="font-display text-2xl leading-snug text-bone">"{t.q}"</p>
-                <footer className="mt-8 flex items-center gap-4">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent/20 text-sm text-accent">
-                    {t.a.split(" ").map(x => x[0]).slice(0, 2).join("")}
-                  </span>
-                  <div>
-                    <p className="text-sm text-bone">{t.a}</p>
-                    <p className="text-[10px] uppercase tracking-[0.3em] text-bone/50">{t.r}</p>
-                  </div>
-                </footer>
-              </motion.blockquote>
+          <div className="mt-12 grid gap-8 md:grid-cols-2">
+            <AnimatePresence mode="wait">
+              {getCurrentTestimonials().map((t, i) => (
+                <motion.blockquote
+                  key={`${testimonialIndex}-${t.a}`}
+                  initial={{ opacity: 0, x: 50 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -50 }}
+                  transition={{ duration: 0.5, delay: i * 0.1 }}
+                  whileHover={{ y: -6, rotateX: 2 }}
+                  style={{ transformPerspective: 1000 }}
+                  className="glass-dark rounded-3xl p-10"
+                >
+                  <p className="font-display text-2xl leading-snug text-bone">"{t.q}"</p>
+                  <footer className="mt-8 flex items-center gap-4">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent/20 text-sm text-accent">
+                      {t.a.split(" ").map(x => x[0]).slice(0, 2).join("")}
+                    </span>
+                    <div>
+                      <p className="text-sm text-bone">{t.a}</p>
+                      <p className="text-[10px] uppercase tracking-[0.3em] text-bone/50">{t.r}</p>
+                    </div>
+                  </footer>
+                </motion.blockquote>
+              ))}
+            </AnimatePresence>
+          </div>
+          <div className="mt-8 flex justify-center gap-3">
+            {Array.from({ length: Math.ceil(testimonials.length / (isMobile ? 1 : 2)) }).map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setTestimonialIndex(i)}
+                className={`h-2 w-2 rounded-full transition-all duration-300 ${
+                  testimonialIndex === i ? "bg-accent w-6" : "bg-bone/30 hover:bg-bone/50"
+                }`}
+                aria-label={`Go to testimonial set ${i + 1}`}
+              />
             ))}
           </div>
         </div>

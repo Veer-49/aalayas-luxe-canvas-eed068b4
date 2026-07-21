@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Reveal, SplitWords } from "@/components/site/Reveal";
-import studio from "@/assets/studio.jpg";
+import about from "@/assets/about.png";
 import p1 from "@/assets/project-1.jpg";
 
 export const Route = createFileRoute("/about")({
@@ -56,7 +56,7 @@ function AboutPage() {
 
       <section className="mx-auto mt-32 grid max-w-[1600px] gap-16 px-6 md:grid-cols-12 md:px-10">
         <Reveal className="md:col-span-6">
-          <img src={studio} alt="Aalayas studio" loading="lazy" width={1600} height={1000} className="h-full w-full rounded-3xl object-cover" />
+          <img src={about} alt="Aalayas studio" loading="lazy" width={1600} height={1000} className="h-full w-full rounded-3xl object-cover" />
         </Reveal>
         <div className="md:col-span-6 md:pt-8">
           <Reveal>
