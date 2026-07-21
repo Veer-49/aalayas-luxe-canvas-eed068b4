@@ -13,6 +13,7 @@ import studio from "@/assets/studio.jpg";
 import { Reveal, SplitWords } from "@/components/site/Reveal";
 import { Counter } from "@/components/site/Counter";
 import { ProcessHorizontal } from "@/components/site/ProcessHorizontal";
+import { ProjectsSlider } from "@/components/site/ProjectsSlider";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -257,34 +258,8 @@ function Home() {
           </Reveal>
         </div>
 
-        <div className="mt-16 grid auto-rows-[minmax(320px,auto)] gap-4 md:grid-cols-12 md:gap-6">
-          {projects.map((p, i) => (
-            <motion.article
-              key={p.title}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.9, delay: (i % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className={`group relative overflow-hidden rounded-2xl bg-muted ${p.span}`}
-            >
-              <img
-                src={p.img}
-                alt={p.title}
-                loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent opacity-70 transition group-hover:opacity-90" />
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6 md:p-8">
-                <div>
-                  <p className="text-[10px] uppercase tracking-[0.35em] text-accent">{p.tag}</p>
-                  <h3 className="mt-2 font-display text-3xl text-bone md:text-4xl">{p.title}</h3>
-                  <p className="mt-2 text-xs uppercase tracking-[0.3em] text-bone/70">{p.loc} · {p.area}</p>
-                </div>
-                <span className="glass inline-flex h-12 w-12 items-center justify-center rounded-full text-ink transition group-hover:bg-accent group-hover:text-ink">→</span>
-              </div>
-            </motion.article>
-          ))}
-        </div>
+        <ProjectsSlider projects={projects} />
+
       </section>
 
       {/* PROCESS */}
