@@ -2,7 +2,7 @@ export function FixedContactButtons() {
   return (
     <div className="fixed right-6 top-1/2 -translate-y-1/2 z-50 flex flex-col gap-3">
       <a
-        href="https://wa.me/919876543210"
+        href="https://wa.me/918108746640"
         target="_blank"
         rel="noopener noreferrer"
         className="group flex h-14 w-14 items-center justify-center rounded-full border border-ink/25 bg-cream text-ink transition hover:border-accent hover:bg-accent hover:text-ink hover:shadow-lg"
@@ -13,7 +13,7 @@ export function FixedContactButtons() {
         </svg>
       </a>
       <a
-        href="tel:+919876543210"
+        href="tel:+919920057794"
         className="group flex h-14 w-14 items-center justify-center rounded-full border border-ink/25 bg-cream text-ink transition hover:border-accent hover:bg-accent hover:text-ink hover:shadow-lg"
         title="Call"
       >

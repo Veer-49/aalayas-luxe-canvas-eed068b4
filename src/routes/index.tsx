@@ -149,17 +149,37 @@ function Home() {
           </Reveal>
           <div className="md:col-span-8">
             <Reveal>
-              <p className="font-display text-[clamp(1.75rem,3.4vw,3rem)] leading-[1.15] text-ink text-balance">
-                Aalayas is a design studio for people who believe rooms should feel
-                like something. We work slowly, and only on projects where craft,
-                material and intent can be pushed together.
+              <h2 className="font-display text-[clamp(2rem,4vw,3.5rem)] leading-[1.1] text-ink text-balance">
+                About Aalaya Designs & Interiors
+              </h2>
+              <p className="mt-6 text-base leading-relaxed text-ink/80 md:text-lg">
+                We are a Mumbai-based interior design and turnkey execution firm with 16 years of expertise, specializing in creating exceptional spaces that inspire.
+              </p>
+              <p className="mt-4 text-base leading-relaxed text-ink/80 md:text-lg">
+                With a commitment to excellence and a deep understanding of design principles, we transform visions into reality. From concept to handover, we manage every detail with precision and creativity, ensuring your space reflects your unique identity and aspirations.
               </p>
             </Reveal>
-            <Reveal delay={0.15} className="mt-10 grid gap-8 md:grid-cols-3">
+            <Reveal delay={0.1} className="mt-8 grid gap-3 md:grid-cols-2">
               {[
-                ["150+", "Realised projects"],
-                ["12", "Years of practice"],
-                ["40+", "Artisans on call"],
+                "Customized design solutions",
+                "End-to-end project execution",
+                "Attention to detail",
+                "Functional and timeless designs",
+                "Dedicated project management",
+                "Client-focused approach",
+              ].map((item) => (
+                <div key={item} className="flex items-center gap-3">
+                  <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                  <p className="text-sm text-ink/80">{item}</p>
+                </div>
+              ))}
+            </Reveal>
+            <Reveal delay={0.15} className="mt-10 grid gap-8 md:grid-cols-4">
+              {[
+                ["189+", "Projects Completed"],
+                ["100%", "Client Satisfaction"],
+                ["16+", "Years Experience"],
+                ["100%", "Turnkey Solutions"],
               ].map(([k, v]) => (
                 <div key={k}>
                   <p className="font-display text-4xl text-ink">{k}</p>

@@ -32,19 +32,17 @@ export function Footer() {
             <div>
               <p className="text-[10px] uppercase tracking-[0.35em] text-bone/50">Studio</p>
               <ul className="mt-5 space-y-2 text-sm text-bone/80">
-                <li>27 Marble Row</li>
-                <li>Design District</li>
-                <li>Mumbai 400001</li>
+                <li>Borivali West</li>
+                <li>Mumbai</li>
                 <li>Mon — Sat · 10:00 — 19:00</li>
               </ul>
             </div>
             <div>
               <p className="text-[10px] uppercase tracking-[0.35em] text-bone/50">Contact</p>
               <ul className="mt-5 space-y-2 text-sm text-bone/80">
-                <li><a className="hover:text-accent" href="mailto:studio@aalayas.design">studio@aalayas.design</a></li>
-                <li><a className="hover:text-accent" href="tel:+912200000000">+91 22 0000 0000</a></li>
-                <li><a className="hover:text-accent" href="#">Instagram</a></li>
-                <li><a className="hover:text-accent" href="#">LinkedIn</a></li>
+                <li><a className="hover:text-accent" href="mailto:aalayainteriors@gmail.com">aalayainteriors@gmail.com</a></li>
+                <li><a className="hover:text-accent" href="tel:+919920057794">+91 99200 57794</a></li>
+                <li><a className="hover:text-accent" href="https://wa.me/918108746640">WhatsApp</a></li>
               </ul>
             </div>
           </div>

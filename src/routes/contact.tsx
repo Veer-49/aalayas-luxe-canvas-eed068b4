@@ -33,14 +33,14 @@ function ContactPage() {
         <div className="md:col-span-5 space-y-12">
           <Reveal>
             <p className="text-[10px] uppercase tracking-[0.4em] text-accent">Studio</p>
-            <p className="mt-4 font-display text-3xl text-ink leading-tight">27 Marble Row,<br />Design District,<br />Mumbai 400001</p>
+            <p className="mt-4 font-display text-3xl text-ink leading-tight">Borivali West,<br />Mumbai</p>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="text-[10px] uppercase tracking-[0.4em] text-accent">Direct</p>
             <ul className="mt-4 space-y-2 font-display text-2xl text-ink">
-              <li><a className="hover:text-accent" href="mailto:studio@aalayas.design">studio@aalayas.design</a></li>
-              <li><a className="hover:text-accent" href="tel:+912200000000">+91 22 0000 0000</a></li>
-              <li><a className="hover:text-accent" href="https://wa.me/912200000000">WhatsApp</a></li>
+              <li><a className="hover:text-accent" href="mailto:aalayainteriors@gmail.com">aalayainteriors@gmail.com</a></li>
+              <li><a className="hover:text-accent" href="tel:+919920057794">+91 99200 57794</a></li>
+              <li><a className="hover:text-accent" href="https://wa.me/918108746640">WhatsApp</a></li>
             </ul>
           </Reveal>
           <Reveal delay={0.15}>
