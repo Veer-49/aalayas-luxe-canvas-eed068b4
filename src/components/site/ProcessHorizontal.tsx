@@ -1,6 +1,18 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import consultation from "@/assets/home/consultation.png";
+import consultation1 from "@/assets/home/consultation1.png";
+import planning from "@/assets/home/planning.png";
+import planning1 from "@/assets/home/planning1.png";
+import concept from "@/assets/home/concept.png";
+import concept1 from "@/assets/home/concept1.png";
+import design from "@/assets/home/design.png";
+import design1 from "@/assets/home/design1.png";
+import execution from "@/assets/home/execution.png";
+import execution1 from "@/assets/home/execution1.png";
+import delivery from "@/assets/home/delivering.png";
+import delivery1 from "@/assets/home/delivering1.png";
 import p1 from "@/assets/project-1.jpg";
 import p2 from "@/assets/project-2.jpg";
 import p3 from "@/assets/project-3.jpg";
@@ -11,12 +23,12 @@ import p6 from "@/assets/project-6.jpg";
 gsap.registerPlugin(ScrollTrigger);
 
 const steps = [
-  { n: "01", t: "Consultation", d: "Listening — to the brief, the site, and the way you live.", img: p1 },
-  { n: "02", t: "Planning", d: "Site strategy, budget architecture, programme mapping.", img: p2 },
-  { n: "03", t: "Concept", d: "Mood, material and light explored in tactile studies.", img: p3 },
-  { n: "04", t: "Design", d: "Drawings, 3D walkthroughs, specifications, samples.", img: p4 },
-  { n: "05", t: "Execution", d: "Managed craft with vendors, contractors and artisans.", img: p5 },
-  { n: "06", t: "Delivery", d: "Styled, dressed and handed over — down to the last stem.", img: p6 },
+  { n: "01", t: "Consultation", d: "Listening — to the brief, the site, and the way you live.", img: consultation, imgMobile: consultation1 },
+  { n: "02", t: "Planning", d: "Site strategy, budget architecture, programme mapping.", img: planning, imgMobile: planning1 },
+  { n: "03", t: "Concept", d: "Mood, material and light explored in tactile studies.", img: concept, imgMobile: concept1 },
+  { n: "04", t: "Design", d: "Drawings, 3D walkthroughs, specifications, samples.", img: design, imgMobile: design1 },
+  { n: "05", t: "Execution", d: "Managed craft with vendors, contractors and artisans.", img: execution, imgMobile: execution1 },
+  { n: "06", t: "Delivery", d: "Styled, dressed and handed over — down to the last stem.", img: delivery, imgMobile: delivery1 },
 ];
 
 export function ProcessHorizontal() {
@@ -130,7 +142,7 @@ export function ProcessHorizontal() {
         <div>
           <p className="text-xs uppercase tracking-[0.4em] text-accent">Design Process</p>
           <h2 className="mt-4 max-w-3xl font-display text-[clamp(2rem,4vw,3.5rem)] leading-[0.95]">
-            Six deliberate <em className="not-italic text-accent">movements.</em>
+            Six deliberate <em className="not-italic text-accent">process.</em>
           </h2>
         </div>
         <p className="hidden text-[10px] uppercase tracking-[0.4em] text-ink/50 md:block">
@@ -161,23 +173,26 @@ export function ProcessHorizontal() {
             >
               {/* Media */}
               <div className="absolute inset-0">
-                <img
-                  src={s.img}
-                  alt={s.t}
-                  className="process-media h-full w-full object-cover"
-                  loading="lazy"
-                />
+                <picture>
+                  <source media="(max-width: 1023px)" srcSet={s.imgMobile || s.img} />
+                  <img
+                    src={s.img}
+                    alt={s.t}
+                    className="process-media h-full w-full object-cover"
+                    loading="lazy"
+                  />
+                </picture>
                 <div className="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/40 to-transparent" />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
               </div>
 
               {/* Giant number */}
-              <span className="pointer-events-none absolute -right-4 -bottom-10 select-none font-display text-[38vh] leading-none text-bone/10 md:text-[46vh]">
+              <span className="pointer-events-none absolute -right-4 -bottom-4 select-none font-display text-[28vh] leading-none text-bone/10 md:-right-4 md:-bottom-10 md:text-[46vh]">
                 {s.n}
               </span>
 
               {/* Content */}
-              <div className="process-content relative z-10 flex max-w-xl flex-col justify-end p-10 md:p-16">
+              <div className="process-content relative z-10 flex max-w-xl flex-col justify-end p-10 pb-16 md:p-16">
                 <p className="text-xs uppercase tracking-[0.4em] text-accent">Movement {s.n}</p>
                 <h3 className="mt-6 font-display text-[clamp(2.5rem,5vw,4.5rem)] leading-[1] text-bone">
                   {s.t}

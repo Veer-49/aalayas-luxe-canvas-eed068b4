@@ -31,7 +31,7 @@ const services = [
   { n: "01", title: "Residential", desc: "Sanctuaries composed for the way you live — apartments, villas, penthouses.", img: p1 },
   { n: "02", title: "Commercial", desc: "Workspaces, retail and hospitality shaped for brand and behaviour.", img: p6 },
   { n: "03", title: "Turnkey", desc: "One studio, one contract, one signature — from concept to keys.", img: p3 },
-  { n: "04", title: "Architecture", desc: "Structural refinement, façade language, spatial choreography.", img: p5 },
+  { n: "04", title: "Healthcare", desc: "Structural refinement, façade language, spatial choreography.", img: p5 },
 ];
 
 const projects = [
@@ -146,7 +146,10 @@ function Home() {
           <Reveal className="md:col-span-4">
             <p className="text-xs uppercase tracking-[0.4em] text-accent">The Studio</p>
             <div className="mt-4 h-px w-16 bg-ink/30" />
-            <img src={studio} alt="Studio" className="mt-6 w-full rounded-lg object-cover" />
+            <div className="mt-6 relative">
+              <img src={studio} alt="Studio" className="relative z-10 w-full rounded-lg object-cover" />
+              <img src={p6} alt="Project" className="absolute -bottom-4 -right-4 z-20 w-1/2 rounded-lg object-cover shadow-xl" />
+            </div>
           </Reveal>
           <div className="md:col-span-8">
             <Reveal>

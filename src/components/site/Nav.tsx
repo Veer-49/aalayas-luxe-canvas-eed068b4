@@ -1,5 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import logo from "@/assets/aalaya-logo.png";
 
 const links = [
   { to: "/", label: "Home" },
@@ -36,10 +37,7 @@ export function Nav() {
         }`}
       >
         <Link to="/" className="group flex items-center gap-3">
-          <span className="relative inline-flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-ink/20">
-            <span className="font-display text-lg text-ink transition-transform duration-500 group-hover:-translate-y-full">A</span>
-            <span className="absolute font-display text-lg text-accent translate-y-full transition-transform duration-500 group-hover:translate-y-0">A</span>
-          </span>
+          <img src={logo} alt="Aalaya Designs" className="h-10 w-auto" />
           <div className="leading-tight">
             <p className="font-display text-lg text-ink">Aalayas</p>
             <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Design Studio</p>
