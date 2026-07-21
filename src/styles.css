@@ -207,3 +207,9 @@
 @media (pointer: coarse) {
   .cursor-dot, .cursor-ring { display: none; }
 }
+
+@utility hide-scrollbar {
+  &::-webkit-scrollbar { display: none; }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
