@@ -110,7 +110,7 @@ function Home() {
             transition={{ delay: 0.3, duration: 0.8 }}
             className="text-[10px] uppercase tracking-[0.5em] text-accent"
           >
-            Aalayas Interiors — Est. 2013 · Mumbai
+            Aalayas Interiors — Est. 2010 · Mumbai
           </motion.p>
 
           <h1 className="mt-8 max-w-[18ch] font-display text-[clamp(2.75rem,9vw,9.5rem)] leading-[0.95] text-bone text-balance">

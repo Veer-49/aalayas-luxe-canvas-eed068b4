@@ -23,13 +23,17 @@ const values = [
   { t: "Dedicated Client Care", d: "From the first conversation to the final handover, every project is guided by a dedicated project manager, transparent communication, and a commitment to delivering a seamless, stress-free experience." },
 ];
 
-const timeline = [
-  ["2010", "Aalaya Designs & Interiors was founded in Mumbai with a vision to create timeless, functional, and thoughtfully designed spaces."],
-  ["2013", "Expanded into complete residential interior design services, delivering customized homes tailored to each client's lifestyle."],
-  ["2016", "Began offering end-to-end turnkey interior solutions, managing projects from concept and design to execution and final handover."],
-  ["2020", "Successfully completed a growing portfolio of residential and commercial projects, earning a reputation for quality craftsmanship and client satisfaction."],
-  ["2026", "With 16+ years of experience, Aalaya Designs & Interiors continues to transform homes, offices, retail, and commercial spaces through bespoke design, meticulous execution, and a client-first approach."],
-];
+const getTimeline = () => {
+  const currentYear = new Date().getFullYear();
+  const yearsOfExperience = currentYear - 2010;
+  return [
+    ["2010", "Aalaya Designs & Interiors was founded in Mumbai with a vision to create timeless, functional, and thoughtfully designed spaces."],
+    ["2013", "Expanded into complete residential interior design services, delivering customized homes tailored to each client's lifestyle."],
+    ["2016", "Began offering end-to-end turnkey interior solutions, managing projects from concept and design to execution and final handover."],
+    ["2020", "Successfully completed a growing portfolio of residential and commercial projects, earning a reputation for quality craftsmanship and client satisfaction."],
+    [currentYear.toString(), `With ${yearsOfExperience}+ years of experience, Aalaya Designs & Interiors continues to transform homes, offices, retail, and commercial spaces through bespoke design, meticulous execution, and a client-first approach.`],
+  ];
+};
 
 const team = [
   { n: "Aanya Kapoor", r: "Principal · Founder" },
@@ -39,6 +43,8 @@ const team = [
 ];
 
 function AboutPage() {
+  const timeline = getTimeline();
+
   return (
     <div>
       <section className="relative overflow-hidden pt-40 md:pt-56">

@@ -2,12 +2,33 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Reveal, SplitWords } from "@/components/site/Reveal";
 import { motion } from "framer-motion";
 import { useState } from "react";
-import p1 from "@/assets/project-1.jpg";
-import p2 from "@/assets/project-2.jpg";
-import p3 from "@/assets/project-3.jpg";
-import p4 from "@/assets/project-4.jpg";
-import p5 from "@/assets/project-5.jpg";
-import p6 from "@/assets/project-6.jpg";
+import r1 from "@/assets/residential/1.jpeg";
+import r2 from "@/assets/residential/2.jpeg";
+import r3 from "@/assets/residential/3.jpeg";
+import r4 from "@/assets/residential/4.jpeg";
+import r5 from "@/assets/residential/5.jpeg";
+import r6 from "@/assets/residential/6.jpeg";
+import r7 from "@/assets/residential/7.jpeg";
+import r8 from "@/assets/residential/8.jpeg";
+import r9 from "@/assets/residential/9.jpeg";
+import r10 from "@/assets/residential/10.jpeg";
+import r11 from "@/assets/residential/11.jpeg";
+import r13 from "@/assets/residential/13.jpeg";
+import r14 from "@/assets/residential/14.jpeg";
+import r15 from "@/assets/residential/15.jpeg";
+import c1 from "@/assets/commercial/1.jpeg";
+import c2 from "@/assets/commercial/2.jpeg";
+import c3 from "@/assets/commercial/3.jpeg";
+import c4 from "@/assets/commercial/4.jpeg";
+import c5 from "@/assets/commercial/5.jpeg";
+import c6 from "@/assets/commercial/6.jpeg";
+import c7 from "@/assets/commercial/7.jpeg";
+import c8 from "@/assets/commercial/8.jpeg";
+import c9 from "@/assets/commercial/9.jpeg";
+import c10 from "@/assets/commercial/10.jpeg";
+import c11 from "@/assets/commercial/11.jpeg";
+import c12 from "@/assets/commercial/12.jpeg";
+import c13 from "@/assets/commercial/13.jpeg";
 
 export const Route = createFileRoute("/portfolio")({
   head: () => ({
@@ -21,23 +42,65 @@ export const Route = createFileRoute("/portfolio")({
   component: PortfolioPage,
 });
 
-type Cat = "All" | "Residential" | "Villa" | "Kitchen" | "Bedroom" | "Hotel" | "Restaurant" | "Office";
-const categories: Cat[] = ["All", "Residential", "Villa", "Kitchen", "Bedroom", "Hotel", "Restaurant", "Office"];
+type Cat = "All" | "Residential" | "Commercial" | "Retail" | "Turnkey" | "Healthcare";
+const categories: Cat[] = ["All", "Residential", "Commercial", "Retail", "Turnkey", "Healthcare"];
 
-const works = [
-  { img: p1, title: "Villa Auran", cat: "Villa", loc: "Alibaug", year: "2024" },
-  { img: p2, title: "Ivory Kitchen", cat: "Kitchen", loc: "Mumbai", year: "2024" },
-  { img: p3, title: "Maison Noir", cat: "Hotel", loc: "Udaipur", year: "2023" },
-  { img: p4, title: "The Sky Suite", cat: "Bedroom", loc: "Mumbai", year: "2024" },
-  { img: p5, title: "Chanterelle", cat: "Restaurant", loc: "New Delhi", year: "2023" },
-  { img: p6, title: "Atlas Headquarters", cat: "Office", loc: "Bengaluru", year: "2025" },
-  { img: p1, title: "Sea Rose Apartment", cat: "Residential", loc: "Mumbai", year: "2022" },
-  { img: p4, title: "Alcove Residence", cat: "Residential", loc: "Pune", year: "2023" },
-] as const;
+type Work = {
+  img: string;
+  title: string;
+  cat: Cat;
+  loc: string;
+  year: string;
+};
+
+const works: readonly Work[] = [
+  { img: r1, title: "Residential Project 1", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: r2, title: "Residential Project 2", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: r3, title: "Residential Project 3", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: r4, title: "Residential Project 4", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: r5, title: "Residential Project 5", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: r6, title: "Residential Project 6", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: r7, title: "Residential Project 7", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: r8, title: "Residential Project 8", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: r9, title: "Residential Project 9", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: r10, title: "Residential Project 10", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: r11, title: "Residential Project 11", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: r13, title: "Residential Project 13", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: r14, title: "Residential Project 14", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: r15, title: "Residential Project 15", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: c1, title: "Commercial Project 1", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c2, title: "Commercial Project 2", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c3, title: "Commercial Project 3", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c4, title: "Commercial Project 4", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c5, title: "Commercial Project 5", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c6, title: "Commercial Project 6", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c7, title: "Commercial Project 7", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c8, title: "Commercial Project 8", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c9, title: "Commercial Project 9", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c10, title: "Commercial Project 10", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c11, title: "Commercial Project 11", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c12, title: "Commercial Project 12", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c13, title: "Commercial Project 13", cat: "Commercial", loc: "Mumbai", year: "2024" },
+];
 
 function PortfolioPage() {
   const [active, setActive] = useState<Cat>("All");
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const list = works.filter((w) => active === "All" || w.cat === active);
+  const currentIndex = selectedImage ? list.findIndex((w) => w.img === selectedImage) : -1;
+
+  const goToPrevious = () => {
+    if (currentIndex > 0) {
+      setSelectedImage(list[currentIndex - 1].img);
+    }
+  };
+
+  const goToNext = () => {
+    if (currentIndex < list.length - 1) {
+      setSelectedImage(list[currentIndex + 1].img);
+    }
+  };
+
   return (
     <div>
       <section className="mx-auto max-w-[1600px] px-6 pt-40 md:px-10 md:pt-56">
@@ -64,36 +127,86 @@ function PortfolioPage() {
       </section>
 
       <section className="mx-auto mt-16 max-w-[1600px] px-6 pb-40 md:px-10">
-        <div className="grid gap-6 md:grid-cols-12">
-          {list.map((w, i) => {
-            const span = i % 5 === 0 ? "md:col-span-8" : i % 5 === 1 ? "md:col-span-4" : i % 5 === 2 ? "md:col-span-4" : i % 5 === 3 ? "md:col-span-4" : "md:col-span-4";
-            return (
-              <motion.article
-                key={w.title + i}
-                layout
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.9, delay: (i % 4) * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                className={`group relative overflow-hidden rounded-3xl bg-muted ${span}`}
-              >
-                <div className="aspect-[4/5] md:aspect-[4/5]">
-                  <img src={w.img} alt={w.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1400ms] group-hover:scale-[1.06]" />
-                </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent opacity-70 transition group-hover:opacity-90" />
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6 md:p-8">
-                  <div>
-                    <p className="text-[10px] uppercase tracking-[0.35em] text-accent">{w.cat} · {w.year}</p>
-                    <h3 className="mt-2 font-display text-3xl text-bone md:text-4xl">{w.title}</h3>
-                    <p className="mt-1 text-xs uppercase tracking-[0.3em] text-bone/70">{w.loc}</p>
-                  </div>
-                  <span className="glass inline-flex h-12 w-12 items-center justify-center rounded-full text-ink transition group-hover:bg-accent">→</span>
-                </div>
-              </motion.article>
-            );
-          })}
+        <div className="grid gap-6 md:grid-cols-3 lg:grid-cols-4">
+          {list.map((w, i) => (
+            <motion.article
+              key={w.title + i}
+              layout
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.9, delay: (i % 4) * 0.06, ease: [0.22, 1, 0.36, 1] }}
+              className="group relative overflow-hidden rounded-3xl bg-muted"
+            >
+              <div className="aspect-[4/5] relative">
+                <img src={w.img} alt={w.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1400ms] group-hover:scale-[1.06]" />
+                <button
+                  onClick={() => setSelectedImage(w.img)}
+                  className="absolute right-2 top-2 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-ink opacity-0 transition group-hover:opacity-100 hover:bg-white"
+                  aria-label="View full size"
+                >
+                  <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                  </svg>
+                </button>
+              </div>
+            </motion.article>
+          ))}
         </div>
       </section>
+
+      {selectedImage && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={() => setSelectedImage(null)}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4"
+        >
+          <motion.button
+            onClick={() => setSelectedImage(null)}
+            className="absolute right-4 top-4 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
+            aria-label="Close"
+          >
+            <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </motion.button>
+
+          {currentIndex > 0 && (
+            <motion.button
+              onClick={(e) => { e.stopPropagation(); goToPrevious(); }}
+              className="absolute left-4 top-1/2 -translate-y-1/2 z-10 flex h-14 w-14 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
+              aria-label="Previous image"
+            >
+              <svg className="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              </svg>
+            </motion.button>
+          )}
+
+          <motion.img
+            initial={{ scale: 0.9 }}
+            animate={{ scale: 1 }}
+            src={selectedImage}
+            alt="Full size"
+            className="max-h-[90vh] max-w-[90vw] object-contain"
+            onClick={(e) => e.stopPropagation()}
+          />
+
+          {currentIndex < list.length - 1 && (
+            <motion.button
+              onClick={(e) => { e.stopPropagation(); goToNext(); }}
+              className="absolute right-4 top-1/2 -translate-y-1/2 z-10 flex h-14 w-14 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
+              aria-label="Next image"
+            >
+              <svg className="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </motion.button>
+          )}
+        </motion.div>
+      )}
     </div>
   );
 }
