@@ -16,6 +16,7 @@ import { Footer } from "../components/site/Footer";
 import { CustomCursor } from "../components/site/CustomCursor";
 import { SmoothScroll } from "../components/site/SmoothScroll";
 import { FixedContactButtons } from "../components/site/FixedContactButtons";
+import { ConsultationDialog } from "../components/site/ConsultationDialog";
 
 function NotFoundComponent() {
   return (
@@ -118,6 +119,7 @@ function RootComponent() {
         </main>
         <Footer />
         <FixedContactButtons />
+        <ConsultationDialog />
       </div>
     </QueryClientProvider>
   );
