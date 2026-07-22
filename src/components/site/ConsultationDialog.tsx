@@ -40,11 +40,13 @@ export function ConsultationDialog() {
           <motion.div
             role="dialog"
             aria-modal="true"
-            className="hide-scrollbar relative z-10 h-full max-h-screen w-full overflow-y-auto bg-cream shadow-2xl md:h-auto md:max-h-[92vh] md:w-full md:max-w-2xl md:rounded-3xl"
+            className="relative z-10 h-full max-h-screen w-full overflow-y-auto overscroll-contain bg-cream shadow-2xl md:h-auto md:max-h-[92vh] md:w-full md:max-w-2xl md:rounded-3xl"
             initial={{ opacity: 0, y: 30, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.98 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            onWheel={(e) => e.stopPropagation()}
+            onTouchMove={(e) => e.stopPropagation()}
           >
             <button
               onClick={closeConsultation}

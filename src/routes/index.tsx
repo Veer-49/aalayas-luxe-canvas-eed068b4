@@ -137,6 +137,7 @@ function Home() {
               </Link>
               <Link
                 to="/contact"
+                search={{ scrollTo: "form" }}
                 className="inline-flex items-center gap-3 rounded-full border border-bone/40 px-7 py-4 text-xs uppercase tracking-[0.3em] text-bone transition hover:border-bone hover:bg-bone hover:text-ink"
               >
                 Book a free consultation
@@ -385,6 +386,7 @@ function Home() {
           <Reveal delay={0.2}>
             <Link
               to="/contact"
+              search={{ scrollTo: "form" }}
               className="group inline-flex items-center gap-4 rounded-full bg-bone px-8 py-5 text-xs uppercase tracking-[0.3em] text-ink transition hover:bg-accent"
             >
               Start a consultation

@@ -1,5 +1,4 @@
 import { useRef, useState } from "react";
-import emailjs from "@emailjs/browser";
 
 const services = ["Residential", "Villa", "Apartment", "Office", "Hospitality", "Retail", "Turnkey", "Other"];
 const budgets = ["Under ₹25L", "₹25L – ₹1Cr", "₹1Cr – ₹5Cr", "₹5Cr +"];
@@ -7,7 +6,7 @@ const budgets = ["Under ₹25L", "₹25L – ₹1Cr", "₹1Cr – ₹5Cr", "₹5
 const EMAILJS_SERVICE_ID = "service_4350cep";
 const EMAILJS_PUBLIC_KEY = "vKOZOWtPD8KNYvH4G";
 const EMAILJS_TEMPLATE_CONTACT = "template_6x2eqpp"; // studio notification
-const EMAILJS_TEMPLATE_AUTOREPLY = "template_b38oc3i"; // reply to user
+const EMAILJS_TEMPLATE_AUTOREPLY = "template_937j3uv"; // reply to user
 const STUDIO_EMAIL = "aalayainteriors@gmail.com";
 
 export type ConsultationFormProps = {
@@ -65,6 +64,7 @@ export function ConsultationForm({ variant = "page", onSubmitted }: Consultation
     setErrorMsg("");
 
     try {
+      const emailjs = (await import("@emailjs/browser")).default;
       await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_CONTACT, params, {
         publicKey: EMAILJS_PUBLIC_KEY,
       });

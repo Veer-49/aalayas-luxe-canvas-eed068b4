@@ -1,8 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect } from "react";
 import { Reveal, SplitWords } from "@/components/site/Reveal";
 import { ConsultationForm } from "@/components/site/ConsultationForm";
 
 export const Route = createFileRoute("/contact")({
+  validateSearch: (search: Record<string, unknown>) => {
+    return {
+      scrollTo: typeof search.scrollTo === "string" ? search.scrollTo : undefined,
+    };
+  },
   head: () => ({
     meta: [
       { title: "Contact — Aalayas Design Studio" },
@@ -15,6 +21,19 @@ export const Route = createFileRoute("/contact")({
 });
 
 function ContactPage() {
+  const search = Route.useSearch();
+
+  useEffect(() => {
+    if (search.scrollTo === "form") {
+      const element = document.getElementById("consultation-form");
+      if (element) {
+        setTimeout(() => {
+          element.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 100);
+      }
+    }
+  }, [search.scrollTo]);
+
   return (
     <div>
       <section className="mx-auto max-w-[1600px] px-6 pt-40 md:px-10 md:pt-56">
@@ -58,7 +77,7 @@ function ContactPage() {
           </Reveal>
         </div>
 
-        <div className="md:col-span-7">
+        <div id="consultation-form" className="md:col-span-7">
           <Reveal>
             <ConsultationForm variant="page" />
           </Reveal>
