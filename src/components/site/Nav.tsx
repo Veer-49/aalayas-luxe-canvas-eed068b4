@@ -1,6 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import logo from "@/assets/aalaya-logo.png";
+import { openConsultation } from "@/components/site/consultationStore";
 
 const links = [
   { to: "/", label: "Home" },
@@ -60,13 +61,14 @@ export function Nav() {
           })}
         </nav>
 
-        <Link
-          to="/contact"
+        <button
+          type="button"
+          onClick={openConsultation}
           className="hidden md:inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-xs uppercase tracking-[0.28em] text-cream transition hover:bg-accent hover:text-ink"
         >
           Get free consultation
           <span aria-hidden>→</span>
-        </Link>
+        </button>
 
         <button
           onClick={() => setOpen((v) => !v)}
