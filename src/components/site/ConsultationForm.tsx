@@ -1,23 +1,95 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import emailjs from "@emailjs/browser";
 
 const services = ["Residential", "Villa", "Apartment", "Office", "Hospitality", "Retail", "Turnkey", "Other"];
 const budgets = ["Under ₹25L", "₹25L – ₹1Cr", "₹1Cr – ₹5Cr", "₹5Cr +"];
+
+const EMAILJS_SERVICE_ID = "service_4350cep";
+const EMAILJS_PUBLIC_KEY = "vKOZOWtPD8KNYvH4G";
+const EMAILJS_TEMPLATE_CONTACT = "template_6x2eqpp"; // studio notification
+const EMAILJS_TEMPLATE_AUTOREPLY = "template_b38oc3i"; // reply to user
+const STUDIO_EMAIL = "aalayainteriors@gmail.com";
 
 export type ConsultationFormProps = {
   variant?: "page" | "dialog";
   onSubmitted?: () => void;
 };
 
+type Status = "idle" | "sending" | "sent" | "error";
+
 export function ConsultationForm({ variant = "page", onSubmitted }: ConsultationFormProps) {
-  const [sent, setSent] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  const [status, setStatus] = useState<Status>("idle");
+  const [errorMsg, setErrorMsg] = useState<string>("");
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (status === "sending") return;
+
+    const form = formRef.current;
+    if (!form) return;
+
+    const fd = new FormData(form);
+    const name = String(fd.get("name") || "").trim();
+    const email = String(fd.get("email") || "").trim();
+    const phone = String(fd.get("phone") || "").trim();
+    const city = String(fd.get("city") || "").trim();
+    const service = String(fd.get("service") || "").trim();
+    const budget = String(fd.get("budget") || "").trim();
+    const message = String(fd.get("message") || "").trim();
+
+    if (!name || !email) {
+      setStatus("error");
+      setErrorMsg("Please share your name and email.");
+      return;
+    }
+
+    const params = {
+      name,
+      from_name: name,
+      to_name: name,
+      email,
+      from_email: email,
+      reply_to: email,
+      user_email: email,
+      to_email: STUDIO_EMAIL,
+      phone: phone || "—",
+      city: city || "—",
+      service: service || "—",
+      budget: budget || "—",
+      message: message || "—",
+      time: new Date().toLocaleString(),
+    };
+
+    setStatus("sending");
+    setErrorMsg("");
+
+    try {
+      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_CONTACT, params, {
+        publicKey: EMAILJS_PUBLIC_KEY,
+      });
+      // Autoreply — do not block success on this
+      try {
+        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_AUTOREPLY, params, {
+          publicKey: EMAILJS_PUBLIC_KEY,
+        });
+      } catch (autoErr) {
+        console.warn("Autoreply failed", autoErr);
+      }
+      setStatus("sent");
+      form.reset();
+      onSubmitted?.();
+    } catch (err) {
+      console.error("EmailJS send failed", err);
+      setStatus("error");
+      setErrorMsg("Something went wrong. Please try again or email us directly.");
+    }
+  };
 
   return (
     <form
-      onSubmit={(e) => {
-        e.preventDefault();
-        setSent(true);
-        onSubmitted?.();
-      }}
+      ref={formRef}
+      onSubmit={handleSubmit}
       className={
         variant === "page"
           ? "glass rounded-3xl p-8 md:p-12"
@@ -78,13 +150,28 @@ export function ConsultationForm({ variant = "page", onSubmitted }: Consultation
         </label>
       </div>
 
-      <button
-        type="submit"
-        className="group mt-10 inline-flex items-center gap-4 rounded-full bg-ink px-8 py-4 text-xs uppercase tracking-[0.3em] text-cream transition hover:bg-accent hover:text-ink"
-      >
-        {sent ? "Thank you — we'll be in touch" : "Send enquiry"}
-        <span className="transition group-hover:translate-x-1">→</span>
-      </button>
+      <div className="mt-10 flex flex-wrap items-center gap-6">
+        <button
+          type="submit"
+          disabled={status === "sending"}
+          className="group inline-flex items-center gap-4 rounded-full bg-ink px-8 py-4 text-xs uppercase tracking-[0.3em] text-cream transition hover:bg-accent hover:text-ink disabled:opacity-60"
+        >
+          {status === "sending"
+            ? "Sending…"
+            : status === "sent"
+            ? "Thank you — we'll be in touch"
+            : "Send enquiry"}
+          <span className="transition group-hover:translate-x-1">→</span>
+        </button>
+        {status === "sent" && (
+          <p className="text-xs uppercase tracking-[0.28em] text-accent">
+            A confirmation is on its way to your inbox.
+          </p>
+        )}
+        {status === "error" && (
+          <p className="text-xs uppercase tracking-[0.28em] text-destructive">{errorMsg}</p>
+        )}
+      </div>
     </form>
   );
 }
