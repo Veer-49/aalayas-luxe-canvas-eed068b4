@@ -17,18 +17,18 @@ export const Route = createFileRoute("/about")({
 });
 
 const values = [
-  { t: "Restraint", d: "We remove more than we add. Every element earns its place." },
-  { t: "Craft", d: "We commission — never assemble. Materials meet makers by name." },
-  { t: "Longevity", d: "Interiors made to outlast trend cycles and second glances." },
-  { t: "Care", d: "A single project manager. A studio that answers the phone." },
+  { t: "Thoughtful Simplicity", d: "We believe exceptional design is defined by intention, not excess. Every element is purposefully selected, creating spaces that feel calm, balanced, and effortlessly elegant." },
+  { t: "Exceptional Craftsmanship", d: "Every detail reflects skilled craftsmanship and uncompromising quality. We collaborate with trusted artisans and premium materials to create interiors that are beautifully built and meticulously finished." },
+  { t: "Timeless Design", d: "We create interiors that transcend changing trends. Our spaces are designed to remain relevant, functional, and visually enduring for years to come." },
+  { t: "Dedicated Client Care", d: "From the first conversation to the final handover, every project is guided by a dedicated project manager, transparent communication, and a commitment to delivering a seamless, stress-free experience." },
 ];
 
 const timeline = [
-  ["2013", "Aalayas is founded in a two-room studio in Mumbai."],
-  ["2016", "First hospitality commission — Maison Noir, Udaipur."],
-  ["2019", "Feature in Elle Decor's Studios to Watch."],
-  ["2022", "Turnkey division launches; 100th project delivered."],
-  ["2025", "40-strong practice across residential, workplace, hospitality."],
+  ["2010", "Aalaya Designs & Interiors was founded in Mumbai with a vision to create timeless, functional, and thoughtfully designed spaces."],
+  ["2013", "Expanded into complete residential interior design services, delivering customized homes tailored to each client's lifestyle."],
+  ["2016", "Began offering end-to-end turnkey interior solutions, managing projects from concept and design to execution and final handover."],
+  ["2020", "Successfully completed a growing portfolio of residential and commercial projects, earning a reputation for quality craftsmanship and client satisfaction."],
+  ["2026", "With 16+ years of experience, Aalaya Designs & Interiors continues to transform homes, offices, retail, and commercial spaces through bespoke design, meticulous execution, and a client-first approach."],
 ];
 
 const team = [
@@ -45,10 +45,10 @@ function AboutPage() {
         <div className="mx-auto max-w-[1600px] px-6 md:px-10">
           <p className="text-xs uppercase tracking-[0.4em] text-accent">The Studio</p>
           <h1 className="mt-8 max-w-[18ch] font-display text-[clamp(3rem,9vw,9rem)] leading-[0.92] text-ink">
-            <SplitWords text="A quiet studio," />
+            <span className="whitespace-nowrap">Designed with Intention.</span>
             <br />
-            <em className="not-italic text-accent">
-              <SplitWords text="loud on detail." />
+            <em className="not-italic text-accent whitespace-nowrap">
+              Built to Endure.
             </em>
           </h1>
         </div>
@@ -84,10 +84,10 @@ function AboutPage() {
           <p className="text-xs uppercase tracking-[0.4em] text-accent">Values</p>
         </Reveal>
         <div className="mt-10 grid gap-px overflow-hidden rounded-3xl border border-ink/10 md:grid-cols-4">
-          {values.map((v) => (
-            <div key={v.t} className="group bg-cream p-10 transition hover:bg-ink hover:text-cream">
+          {values.map((v, i) => (
+            <div key={v.t} className={`group p-10 transition md:bg-cream md:hover:bg-ink md:hover:text-cream ${i % 2 === 0 ? 'bg-ink text-cream' : 'bg-cream text-ink'} md:text-ink`}>
               <p className="font-display text-2xl">{v.t}</p>
-              <p className="mt-6 text-sm text-muted-foreground group-hover:text-cream/70">{v.d}</p>
+              <p className={`mt-6 text-sm ${i % 2 === 0 ? 'text-cream/70' : 'text-muted-foreground'} md:text-muted-foreground group-hover:text-cream/70`}>{v.d}</p>
             </div>
           ))}
         </div>

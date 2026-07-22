@@ -45,26 +45,20 @@ function ServicesPage() {
       <section className="mx-auto max-w-[1600px] px-6 pt-40 md:px-10 md:pt-56">
         <p className="text-xs uppercase tracking-[0.4em] text-accent">Services</p>
         <h1 className="mt-8 max-w-[16ch] font-display text-[clamp(3rem,9vw,9rem)] leading-[0.92] text-ink">
-          <SplitWords text="Every discipline," />
+          <SplitWords text="Every Space." />
           <br />
-          <em className="not-italic text-accent"><SplitWords text="one signature." /></em>
+          <em className="not-italic text-accent"><SplitWords text="One Standard of Excellence." /></em>
         </h1>
-        <p className="mt-10 max-w-2xl text-lg text-muted-foreground">
-          A single studio for interiors, architecture and turnkey delivery — so
-          the intent survives from mood board to move-in day.
-        </p>
       </section>
 
       <section className="mx-auto mt-24 max-w-[1600px] px-6 pb-32 md:px-10 md:pb-48">
-        <Reveal className="mb-16 flex items-end justify-between gap-8 border-b border-ink/15 pb-8">
-          <div>
-            <p className="text-xs uppercase tracking-[0.4em] text-accent">Expertise</p>
-            <h2 className="mt-4 font-display text-[clamp(2.25rem,5vw,4.5rem)] leading-[0.95] text-ink">
-              Our design <em className="not-italic text-accent">spheres</em>
-            </h2>
-          </div>
-          <p className="hidden max-w-sm text-sm text-muted-foreground md:block">
-            Hover a slab to open it — each category expands with its full scope of work.
+        <Reveal className="mb-16 border-b border-ink/15 pb-8">
+          <p className="text-xs uppercase tracking-[0.4em] text-accent">Services We Offer</p>
+          <h2 className="mt-4 font-display text-[clamp(2.25rem,5vw,4.5rem)] leading-[0.95] text-ink">
+            Complete <em className="not-italic text-accent">Design Solutions</em>
+          </h2>
+          <p className="mt-6 max-w-2xl text-sm text-muted-foreground md:text-base">
+            From concept development and interior design to architecture, project management, and turnkey execution, we deliver complete design solutions tailored to every space and every client.
           </p>
         </Reveal>
 

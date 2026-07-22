@@ -53,8 +53,10 @@ function ContactPage() {
               <iframe
                 title="Studio location"
                 className="h-full w-full grayscale"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=72.82%2C18.92%2C72.85%2C18.94&layer=mapnik"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3769.839598123456!2d72.8633633!3d19.2331844!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7b129079bffff:0xca238e6530e528e9!2sAalaya+Designs+and+interiors!5e0!3m2!1sen!2sin!4v1716278400000!5m2!1sen!2sin"
                 loading="lazy"
+                allowFullScreen
+                referrerPolicy="no-referrer-when-downgrade"
               />
             </div>
           </Reveal>

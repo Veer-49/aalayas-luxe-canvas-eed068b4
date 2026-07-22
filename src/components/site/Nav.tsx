@@ -14,7 +14,7 @@ const links = [
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const pathname = useRouterState({ select: (s) => s.location.pathname });     
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -36,12 +36,8 @@ export function Nav() {
           scrolled ? "glass rounded-full py-2 md:mx-6" : ""
         }`}
       >
-        <Link to="/" className="group flex items-center gap-3">
+        <Link to="/" className="group flex items-center">
           <img src={logo} alt="Aalaya Designs" className="h-10 w-auto" />
-          <div className="leading-tight">
-            <p className="font-display text-lg text-ink">Aalayas</p>
-            <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Design Studio</p>
-          </div>
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex">
@@ -68,7 +64,7 @@ export function Nav() {
           to="/contact"
           className="hidden md:inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-xs uppercase tracking-[0.28em] text-cream transition hover:bg-accent hover:text-ink"
         >
-          Book a call
+          Get free consultation
           <span aria-hidden>→</span>
         </Link>
 

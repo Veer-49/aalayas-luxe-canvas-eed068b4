@@ -8,7 +8,7 @@ export const Route = createFileRoute("/why-us")({
   head: () => ({
     meta: [
       { title: "Why Aalayas — A Different Standard of Interior" },
-      { name: "description", content: "Eight pillars that shape every Aalayas project — from principal-led design and vetted material sourcing to transparent costings, programme discipline and a two-year care programme." },
+      { name: "description", content: "Six pillars that shape every Aalayas project — customized designs, premium quality execution, transparent communication, timely delivery, turnkey solutions, and experienced team." },
       { property: "og:title", content: "Why Aalayas" },
       { property: "og:description", content: "The pillars our clients trust with their most personal spaces." },
     ],
@@ -26,60 +26,46 @@ type Pillar = {
 
 const pillars: Pillar[] = [
   {
-    kicker: "Authorship",
-    title: "Principal-led, always.",
-    lede: "Every project is drawn by a principal — never delegated to a junior sketch.",
-    body: "Our founders sit in every client meeting, sign every drawing set, and walk every site. You are not handed to a rotating team; you are held by the people whose names are on the door.",
-    proof: "100% of projects reviewed personally by a principal at each milestone.",
+    kicker: "Customized Designs",
+    title: "Tailored to your vision.",
+    lede: "Every space is designed around your lifestyle, preferences, and aspirations.",
+    body: "We believe your space should reflect who you are. Our design process begins with understanding your needs, tastes, and the way you live. Each element is carefully curated to create a space that is uniquely yours.",
+    proof: "Personalized design consultations for every project.",
   },
   {
-    kicker: "Restraint",
-    title: "A design language, not a trend.",
-    lede: "We work in a considered, timeless vocabulary — light, proportion, material, silence.",
-    body: "Trends age poorly in the rooms you live in. We design interiors that feel inevitable a decade from now: quiet architecture, generous negative space, and a palette drawn from stone, plaster, oak and linen.",
-    proof: "Portfolio drawn from residences we still return to service — some over 12 years old.",
+    kicker: "Premium Quality Execution",
+    title: "Craftsmanship that lasts.",
+    lede: "Impeccable attention to detail in every aspect of execution.",
+    body: "From foundation to finishing touches, we maintain the highest standards of quality. Our skilled artisans and trusted partners ensure that every detail meets our exacting standards, delivering interiors that stand the test of time.",
+    proof: "16 years of delivering exceptional quality across all projects.",
   },
   {
-    kicker: "Provenance",
-    title: "Materials with a paper trail.",
-    lede: "Every stone, veneer, textile and fitting is specified from a vetted source.",
-    body: "We travel to the quarries in Rajasthan and Carrara, the mills in Kerala, the ateliers in Jaipur and Milan. Nothing is substituted on site. If a slab is promised, that slab is delivered.",
-    proof: "Sample dossier and origin certificate issued with every specification.",
+    kicker: "Transparent Communication",
+    title: "Clear, honest updates.",
+    lede: "Stay informed at every stage of your project journey.",
+    body: "We believe in complete transparency. Regular updates, clear documentation, and open communication ensure you're always in the loop. No surprises, no hidden costs — just honest partnership throughout the process.",
+    proof: "Weekly progress reports and dedicated project managers.",
   },
   {
-    kicker: "Programme",
-    title: "On time, on the day promised.",
-    lede: "A programme-first practice with weekly reporting and site-critical path tracking.",
-    body: "Design is only half the discipline. We run every project against a Gantt built in week one, with cladding, joinery and MEP sequenced to the day. You receive a Friday report — always.",
-    proof: "0% missed handovers across residential deliveries in 2024.",
+    kicker: "Timely Project Delivery",
+    title: "On schedule, every time.",
+    lede: "Respecting your time with efficient project management.",
+    body: "We understand the importance of deadlines. Our systematic approach ensures projects progress smoothly and are delivered within the promised timeframe. Careful planning and execution mean you can move in when you expect to.",
+    proof: "Consistent track record of on-time project completions.",
   },
   {
-    kicker: "Transparency",
-    title: "Costed to the line item.",
-    lede: "No lump sums, no hidden margins, no last-minute substitutions.",
-    body: "Our BOQs are itemised down to the ironmongery. You see what each element costs, where it is sourced, and what our fee is against it. Variations are approved in writing before they enter the site.",
-    proof: "Fixed-fee design engagement with open-book procurement.",
+    kicker: "Turnkey Solutions",
+    title: "From concept to completion.",
+    lede: "One team, one contract, seamless execution.",
+    body: "We handle everything — design, procurement, execution, and final handover. Our turnkey approach means you don't need to coordinate multiple vendors. We take full responsibility, delivering a ready-to-use space.",
+    proof: "End-to-end project management under one roof.",
   },
   {
-    kicker: "Visualisation",
-    title: "See it before it is built.",
-    lede: "Photoreal 3D walkthroughs of every room, at every material iteration.",
-    body: "Renders are not marketing polish — they are decision tools. We iterate lighting, finish and furniture in the visualisation before a single wall is dry-lined, so the built room matches the promised one.",
-    proof: "Unlimited render revisions within the design phase.",
-  },
-  {
-    kicker: "Craft",
-    title: "Bespoke, never off-the-shelf.",
-    lede: "Every joinery run, light and hardware detail is drawn for the room it lives in.",
-    body: "We do not shop catalogues. Wardrobes, vanities, beds, dining tables, wall panelling — all drawn in-house and fabricated by our long-standing workshop partners to a tolerance you can feel.",
-    proof: "In-house detailing team; 40+ shop drawings per average residence.",
-  },
-  {
-    kicker: "Aftercare",
-    title: "A two-year care programme.",
-    lede: "Handover is not the end of the relationship — it is the start of the warranty.",
-    body: "Every completed project enters our care programme: scheduled inspections at 90 days, 6 months, one year and two years, with any snag, timber movement or hardware wear addressed at no cost.",
-    proof: "Two-year care programme included as standard — not sold as an add-on.",
+    kicker: "Experienced Team",
+    title: "Expertise you can trust.",
+    lede: "Skilled professionals passionate about exceptional design.",
+    body: "Our team brings together years of experience across residential, commercial, and healthcare projects. From designers to craftsmen, every team member is committed to excellence and dedicated to bringing your vision to life.",
+    proof: "40+ skilled artisans and professionals on our team.",
   },
 ];
 
@@ -93,17 +79,15 @@ function WhyUsPage() {
       <section className="mx-auto max-w-[1600px] px-6 pt-40 md:px-10 md:pt-56">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-7">
-            <p className="text-xs uppercase tracking-[0.4em] text-accent">Why Aalayas</p>
-            <h1 className="mt-8 font-display text-[clamp(3rem,9vw,9rem)] leading-[0.9] text-ink">
-              <SplitWords text="A different" />
+            <p className="text-xs uppercase tracking-[0.4em] text-accent">Why Aalaya</p>
+            <h1 className="mt-8 font-display text-[clamp(2.5rem,6vw,5rem)] leading-[0.9] text-ink">
+              <span className="whitespace-nowrap">Where Excellence</span>
               <br />
-              <em className="not-italic text-accent"><SplitWords text="standard." /></em>
+              <em className="not-italic text-accent whitespace-nowrap">Becomes Standard.</em>
             </h1>
-          </div>
-          <div className="md:col-span-5 md:pt-6">
             <Reveal delay={0.2}>
-              <p className="max-w-md text-base leading-relaxed text-muted-foreground md:text-lg">
-                Eight pillars shape every Aalayas project. They are not marketing promises — they are the operating principles our studio is measured against, on every site, in every week.
+              <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
+                Every space we create is guided by a clear set of principles that define how we design, collaborate, and deliver. They're not just values—they're the standards behind every successful project.
               </p>
             </Reveal>
           </div>
@@ -193,10 +177,10 @@ function WhyUsPage() {
       {/* STATS */}
       <section className="mx-auto mt-40 grid max-w-[1600px] gap-16 px-6 pb-40 md:grid-cols-4 md:px-10">
         {[
-          { n: 26, s: "+", l: "Design awards" },
-          { n: 4, s: ".9/5", l: "Client satisfaction" },
-          { n: 12, s: "yr", l: "Median team tenure" },
-          { n: 0, s: "%", l: "Missed handovers, 2024" },
+          { n: 189, s: "+", l: "Projects Completed" },
+          { n: 100, s: "%", l: "Client Satisfaction" },
+          { n: 16, s: "+", l: "Years Experience" },
+          { n: 100, s: "%", l: "Turnkey Solutions" },
         ].map((it, i) => (
           <Reveal key={it.l} delay={i * 0.08}>
             <p className="font-display text-[clamp(3.5rem,8vw,7rem)] leading-none text-ink">
