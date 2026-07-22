@@ -24,7 +24,7 @@ export function ConsultationDialog() {
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8"
+          className="fixed inset-0 z-[100] flex items-stretch justify-center p-0 md:items-center md:p-6"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -40,7 +40,7 @@ export function ConsultationDialog() {
           <motion.div
             role="dialog"
             aria-modal="true"
-            className="relative z-10 max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-3xl bg-cream shadow-2xl"
+            className="hide-scrollbar relative z-10 h-full max-h-screen w-full overflow-y-auto bg-cream shadow-2xl md:h-auto md:max-h-[92vh] md:w-full md:max-w-2xl md:rounded-3xl"
             initial={{ opacity: 0, y: 30, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.98 }}
@@ -48,7 +48,7 @@ export function ConsultationDialog() {
           >
             <button
               onClick={closeConsultation}
-              className="absolute right-5 top-5 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-ink/20 bg-cream text-ink transition hover:border-ink hover:bg-ink hover:text-cream"
+              className="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-ink/20 bg-cream text-ink transition hover:border-ink hover:bg-ink hover:text-cream"
               aria-label="Close consultation form"
             >
               <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
