@@ -93,13 +93,15 @@ export function ConsultationForm({ variant = "page", onSubmitted }: Consultation
       className={
         variant === "page"
           ? "glass rounded-3xl p-8 md:p-12"
-          : "p-8 md:p-10"
+          : "px-6 py-8 md:px-10 md:py-8"
       }
     >
       <p className="text-[10px] uppercase tracking-[0.4em] text-accent">Book a consultation</p>
-      <h2 className="mt-4 font-display text-3xl text-ink md:text-4xl">Tell us about the project.</h2>
-      <p className="mt-3 max-w-xl text-sm text-muted-foreground">
-        Share a few details and our studio will respond within one working day to schedule your consultation.
+      <h2 className={variant === "dialog" ? "mt-3 font-display text-2xl text-ink md:text-3xl" : "mt-4 font-display text-3xl text-ink md:text-4xl"}>
+        Tell us about the project.
+      </h2>
+      <p className="mt-2 max-w-xl text-sm text-muted-foreground">
+        Share a few details and our studio will respond within one working day.
       </p>
 
       <div className="mt-10 grid gap-6 md:grid-cols-2">
