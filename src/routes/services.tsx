@@ -1,7 +1,8 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { Reveal, SplitWords } from "@/components/site/Reveal";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
+import { openConsultation } from "@/components/site/consultationStore";
 import residential from "@/assets/home/residential.png";
 import commercial from "@/assets/home/commercial.png";
 import retail from "@/assets/home/retail.png";
@@ -73,7 +74,7 @@ function ServicesPage() {
         </h1>
       </section>
 
-      <section className="mx-auto mt-24 max-w-[1600px] px-6 pb-32 md:px-10 md:pb-48">
+      <section className="mx-auto mt-24 max-w-[1600px] px-6 pb-16 md:px-10 md:pb-24">
         <Reveal className="mb-16 border-b border-ink/15 pb-8">
           <p className="text-xs uppercase tracking-[0.4em] text-accent">Services We Offer</p>
           <h2 className="mt-4 font-display text-[clamp(2.25rem,5vw,4.5rem)] leading-[0.95] text-ink">
@@ -292,9 +293,12 @@ function ServicesPage() {
           <p className="max-w-lg font-display text-2xl text-ink md:text-3xl">
             Have a brief in mind? Let&apos;s see if we&apos;re the right studio for it.
           </p>
-          <Link to="/contact" search={{ scrollTo: undefined }} className="inline-flex items-center gap-3 rounded-full bg-ink px-7 py-4 text-xs uppercase tracking-[0.3em] text-cream hover:bg-accent hover:text-ink transition">
+          <button
+            onClick={openConsultation}
+            className="inline-flex items-center gap-3 rounded-full bg-ink px-7 py-4 text-xs uppercase tracking-[0.3em] text-cream hover:bg-accent hover:text-ink transition"
+          >
             Book a consultation →
-          </Link>
+          </button>
         </Reveal>
       </section>
     </div>
