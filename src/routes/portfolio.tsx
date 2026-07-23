@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Reveal, SplitWords } from "@/components/site/Reveal";
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import r1 from "@/assets/residential/1.jpeg";
 import r2 from "@/assets/residential/2.jpeg";
 import r3 from "@/assets/residential/3.jpeg";
@@ -16,6 +16,8 @@ import r11 from "@/assets/residential/11.jpeg";
 import r13 from "@/assets/residential/13.jpeg";
 import r14 from "@/assets/residential/14.jpeg";
 import r15 from "@/assets/residential/15.jpeg";
+import r16 from "@/assets/residential/16.jpeg";
+import r17 from "@/assets/residential/17.jpeg";
 import c1 from "@/assets/commercial/1.jpeg";
 import c2 from "@/assets/commercial/2.jpeg";
 import c3 from "@/assets/commercial/3.jpeg";
@@ -29,8 +31,21 @@ import c10 from "@/assets/commercial/10.jpeg";
 import c11 from "@/assets/commercial/11.jpeg";
 import c12 from "@/assets/commercial/12.jpeg";
 import c13 from "@/assets/commercial/13.jpeg";
+import c14 from "@/assets/commercial/14.jpeg";
+import c15 from "@/assets/commercial/15.jpeg";
+import c16 from "@/assets/commercial/16.jpeg";
+import c17 from "@/assets/commercial/17.jpeg";
+import c18 from "@/assets/commercial/18.jpeg";
+import c19 from "@/assets/commercial/19.jpeg";
+import c20 from "@/assets/commercial/20.jpeg";
+import c21 from "@/assets/commercial/21.jpeg";
 
 export const Route = createFileRoute("/portfolio")({
+  validateSearch: (search: Record<string, unknown>) => {
+    return {
+      category: typeof search.category === "string" ? search.category : undefined,
+    };
+  },
   head: () => ({
     meta: [
       { title: "Portfolio — Aalayas Selected Works" },
@@ -42,8 +57,8 @@ export const Route = createFileRoute("/portfolio")({
   component: PortfolioPage,
 });
 
-type Cat = "All" | "Residential" | "Commercial" | "Retail" | "Turnkey" | "Healthcare";
-const categories: Cat[] = ["All", "Residential", "Commercial", "Retail", "Turnkey", "Healthcare"];
+type Cat = "All" | "Residential" | "Commercial";
+const categories: Cat[] = ["All", "Residential", "Commercial"];
 
 type Work = {
   img: string;
@@ -68,6 +83,8 @@ const works: readonly Work[] = [
   { img: r13, title: "Residential Project 13", cat: "Residential", loc: "Mumbai", year: "2024" },
   { img: r14, title: "Residential Project 14", cat: "Residential", loc: "Mumbai", year: "2024" },
   { img: r15, title: "Residential Project 15", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: r16, title: "Residential Project 16", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: r17, title: "Residential Project 17", cat: "Residential", loc: "Mumbai", year: "2024" },
   { img: c1, title: "Commercial Project 1", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: c2, title: "Commercial Project 2", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: c3, title: "Commercial Project 3", cat: "Commercial", loc: "Mumbai", year: "2024" },
@@ -81,11 +98,27 @@ const works: readonly Work[] = [
   { img: c11, title: "Commercial Project 11", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: c12, title: "Commercial Project 12", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: c13, title: "Commercial Project 13", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c14, title: "Commercial Project 14", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c15, title: "Commercial Project 15", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c16, title: "Commercial Project 16", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c17, title: "Commercial Project 17", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c18, title: "Commercial Project 18", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c19, title: "Commercial Project 19", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c20, title: "Commercial Project 20", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c21, title: "Commercial Project 21", cat: "Commercial", loc: "Mumbai", year: "2024" },
 ];
 
 function PortfolioPage() {
+  const search = Route.useSearch();
   const [active, setActive] = useState<Cat>("All");
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (search.category && (search.category === "Residential" || search.category === "Commercial")) {
+      setActive(search.category as Cat);
+    }
+  }, [search.category]);
+
   const list = works.filter((w) => active === "All" || w.cat === active);
   const currentIndex = selectedImage ? list.findIndex((w) => w.img === selectedImage) : -1;
 

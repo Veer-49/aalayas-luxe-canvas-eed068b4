@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { Link } from "@tanstack/react-router";
 
 export type Project = {
   img: string;
   title: string;
   tag: string;
-  loc: string;
-  area: string;
+  category: string;
 };
 
 export function ProjectsSlider({ projects }: { projects: Project[] }) {
@@ -111,35 +111,37 @@ export function ProjectsSlider({ projects }: { projects: Project[] }) {
         style={{ scrollbarWidth: "none" }}
       >
         {projects.map((p, i) => (
-          <motion.article
+          <Link
             key={p.title}
-            data-card
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.8, delay: (i % 3) * 0.06, ease: [0.22, 1, 0.36, 1] }}
-            className="group relative h-[70vh] min-h-[420px] w-[85vw] shrink-0 snap-center overflow-hidden rounded-2xl bg-muted md:h-[560px] md:w-[42vw] lg:w-[32vw]"
+            to="/portfolio"
+            search={{ category: p.category }}
           >
-            <img
-              src={p.img}
-              alt={p.title}
-              loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/10 to-transparent opacity-80 transition group-hover:opacity-95" />
-            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6 md:p-8">
-              <div>
-                <p className="text-[10px] uppercase tracking-[0.35em] text-accent">{p.tag}</p>
-                <h3 className="mt-2 font-display text-3xl text-bone md:text-4xl">{p.title}</h3>
-                <p className="mt-2 text-xs uppercase tracking-[0.3em] text-bone/70">
-                  {p.loc} · {p.area}
-                </p>
+            <motion.article
+              data-card
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.8, delay: (i % 3) * 0.06, ease: [0.22, 1, 0.36, 1] }}
+              className="group relative h-[70vh] min-h-[420px] w-[85vw] shrink-0 snap-center overflow-hidden rounded-2xl bg-muted md:h-[560px] md:w-[42vw] lg:w-[32vw]"
+            >
+              <img
+                src={p.img}
+                alt={p.title}
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/10 to-transparent opacity-80 transition group-hover:opacity-95" />
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6 md:p-8">
+                <div>
+                  <p className="text-[10px] uppercase tracking-[0.35em] text-accent">{p.tag}</p>
+                  <h3 className="mt-2 font-display text-3xl text-bone md:text-4xl">{p.title}</h3>
+                </div>
+                <span className="glass inline-flex h-12 w-12 items-center justify-center rounded-full text-ink transition group-hover:bg-accent group-hover:text-ink">
+                  →
+                </span>
               </div>
-              <span className="glass inline-flex h-12 w-12 items-center justify-center rounded-full text-ink transition group-hover:bg-accent group-hover:text-ink">
-                →
-              </span>
-            </div>
-          </motion.article>
+            </motion.article>
+          </Link>
         ))}
       </div>
     </div>

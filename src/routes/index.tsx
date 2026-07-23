@@ -3,12 +3,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
 import hero from "@/assets/hero-interior.jpg";
 import heroVideo from "@/assets/hero-video.mp4";
-import p1 from "@/assets/project-1.jpg";
-import p2 from "@/assets/project-2.jpg";
-import p3 from "@/assets/project-3.jpg";
-import p4 from "@/assets/project-4.jpg";
-import p5 from "@/assets/project-5.jpg";
-import p6 from "@/assets/project-6.jpg";
 import cta from "@/assets/cta-bg.jpg";
 import studio from "@/assets/studio.jpg";
 import aboutHome from "@/assets/home/about.png";
@@ -16,6 +10,12 @@ import residential from "@/assets/home/residential.png";
 import commercial from "@/assets/home/commercial.png";
 import retail from "@/assets/home/retail.png";
 import healthcare from "@/assets/home/healthcare.png";
+import r2 from "@/assets/residential/2.jpeg";
+import r4 from "@/assets/residential/4.jpeg";
+import r7 from "@/assets/residential/7.jpeg";
+import c7 from "@/assets/commercial/7.jpeg";
+import c11 from "@/assets/commercial/11.jpeg";
+import c17 from "@/assets/commercial/17.jpeg";
 import { Reveal, SplitWords } from "@/components/site/Reveal";
 import { Counter } from "@/components/site/Counter";
 import { ProcessHorizontal } from "@/components/site/ProcessHorizontal";
@@ -41,12 +41,12 @@ const services = [
 ];
 
 const projects = [
-  { img: p1, title: "Villa Auran", tag: "Residential · Villa", loc: "Alibaug", area: "9,800 sqft", span: "md:col-span-7 md:row-span-2" },
-  { img: p3, title: "Maison Noir", tag: "Hospitality · Hotel", loc: "Udaipur", area: "22,000 sqft", span: "md:col-span-5 md:row-span-2" },
-  { img: p2, title: "Ivory Kitchen", tag: "Residential · Kitchen", loc: "Mumbai", area: "1,400 sqft", span: "md:col-span-4" },
-  { img: p6, title: "Atlas Headquarters", tag: "Commercial · Office", loc: "Bengaluru", area: "38,000 sqft", span: "md:col-span-8" },
-  { img: p5, title: "Chanterelle", tag: "Hospitality · Restaurant", loc: "New Delhi", area: "6,200 sqft", span: "md:col-span-6" },
-  { img: p4, title: "The Sky Suite", tag: "Residential · Bedroom", loc: "Mumbai", area: "1,800 sqft", span: "md:col-span-6" },
+  { img: r2, title: "Residential Project", tag: "Residential", category: "Residential" },
+  { img: c7, title: "Commercial Project", tag: "Commercial", category: "Commercial" },
+  { img: r4, title: "Residential Project", tag: "Residential", category: "Residential" },
+  { img: c11, title: "Commercial Project", tag: "Commercial", category: "Commercial" },
+  { img: r7, title: "Residential Project", tag: "Residential", category: "Residential" },
+  { img: c17, title: "Commercial Project", tag: "Commercial", category: "Commercial" },
 ];
 
 
@@ -130,6 +130,7 @@ function Home() {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 to="/portfolio"
+                search={{ category: undefined }}
                 className="group inline-flex items-center gap-3 rounded-full bg-accent px-7 py-4 text-xs uppercase tracking-[0.3em] text-ink transition hover:bg-bone"
               >
                 Explore our portfolio
@@ -236,7 +237,7 @@ function Home() {
             <Reveal>
               <p className="text-xs uppercase tracking-[0.4em] text-accent">Featured Services</p>
               <h2 className="mt-6 font-display text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.95]">
-                Four disciplines,<br /><em className="not-italic text-accent">one signature.</em>
+                Designed with purpose,<br /><em className="not-italic text-accent">Crafted to inspire.</em>
               </h2>
             </Reveal>
             <Reveal delay={0.1}>
@@ -289,7 +290,7 @@ function Home() {
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <Link to="/portfolio" className="group inline-flex items-center gap-3 border-b border-ink/30 pb-1 text-xs uppercase tracking-[0.3em] text-ink hover:border-accent hover:text-accent">
+            <Link to="/portfolio" search={{ category: undefined }} className="group inline-flex items-center gap-3 border-b border-ink/30 pb-1 text-xs uppercase tracking-[0.3em] text-ink hover:border-accent hover:text-accent">
               View portfolio <span className="transition group-hover:translate-x-1">→</span>
             </Link>
           </Reveal>
