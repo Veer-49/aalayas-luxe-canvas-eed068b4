@@ -1,6 +1,6 @@
 export function FixedContactButtons() {
   return (
-    <div className="fixed right-6 top-1/2 -translate-y-1/2 z-50 flex flex-col gap-3">
+    <div className="fixed right-4 top-1/2 -translate-y-1/2 z-50 flex flex-col gap-3 md:right-6">
       <a
         href="https://wa.me/918108746640"
         target="_blank"

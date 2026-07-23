@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Reveal, SplitWords } from "@/components/site/Reveal";
+import { Counter } from "@/components/site/Counter";
 import about from "@/assets/about.png";
 import p1 from "@/assets/project-1.jpg";
 
@@ -83,6 +84,23 @@ function AboutPage() {
             </div>
           </Reveal>
         </div>
+      </section>
+
+      {/* STATS */}
+      <section className="mx-auto mt-32 max-w-[1600px] px-6 md:px-10">
+        <Reveal className="grid gap-8 text-center md:grid-cols-4 md:text-left">
+          {[
+            ["189+", "Projects Completed"],
+            ["100%", "Client Satisfaction"],
+            ["16+", "Years Experience"],
+            ["100%", "Turnkey Solutions"],
+          ].map(([k, v]) => (
+            <div key={k}>
+              <p className="font-display text-4xl text-ink">{k}</p>
+              <p className="mt-2 text-xs uppercase tracking-[0.3em] text-muted-foreground">{v}</p>
+            </div>
+          ))}
+        </Reveal>
       </section>
 
       <section className="mx-auto mt-40 max-w-[1600px] px-6 md:px-10">

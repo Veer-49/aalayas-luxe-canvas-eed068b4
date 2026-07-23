@@ -213,7 +213,7 @@ function Home() {
                 </div>
               ))}
             </Reveal>
-            <Reveal delay={0.15} className="mt-10 grid gap-8 md:grid-cols-4">
+            <Reveal delay={0.15} className="mt-10 grid gap-8 text-center md:grid-cols-4 md:text-left">
               {[
                 ["189+", "Projects Completed"],
                 ["100%", "Client Satisfaction"],
@@ -305,10 +305,10 @@ function Home() {
 
       {/* STATS */}
       <section className="mx-auto max-w-[1600px] px-6 py-32 md:px-10 md:py-48">
-        <div className="grid gap-16 md:grid-cols-4">
+        <div className="grid gap-16 text-center md:grid-cols-4 md:text-left">
           {[
-            { n: 150, s: "+", l: "Projects delivered" },
-            { n: 12, s: "+", l: "Years of practice" },
+            { n: 189, s: "+", l: "Projects delivered" },
+            { n: 16, s: "+", l: "Years of practice" },
             { n: 98, s: "%", l: "Repeat & referral clients" },
             { n: 40, s: "+", l: "Designers & artisans" },
           ].map((it, i) => (
@@ -316,7 +316,7 @@ function Home() {
               <p className="font-display text-[clamp(4rem,10vw,8rem)] leading-none text-ink">
                 <Counter to={it.n} suffix={it.s} />
               </p>
-              <div className="mt-4 h-px w-12 bg-accent" />
+              <div className="mt-4 h-px w-12 bg-accent mx-auto md:mx-0" />
               <p className="mt-4 text-xs uppercase tracking-[0.35em] text-muted-foreground">{it.l}</p>
             </Reveal>
           ))}

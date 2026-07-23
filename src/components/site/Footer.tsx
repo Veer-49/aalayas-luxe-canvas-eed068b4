@@ -13,6 +13,7 @@ export function Footer() {
             </h2>
             <Link
               to="/contact"
+              search={{ scrollTo: undefined }}
               className="group mt-10 inline-flex items-center gap-4 border-b border-bone/40 pb-2 text-xs uppercase tracking-[0.35em] text-bone transition hover:border-accent hover:text-accent"
             >
               Start a project
@@ -25,15 +26,14 @@ export function Footer() {
               <ul className="mt-5 space-y-2 font-display text-xl">
                 <li><Link to="/about" className="hover:text-accent">Studio</Link></li>
                 <li><Link to="/services" className="hover:text-accent">Services</Link></li>
-                <li><Link to="/portfolio" className="hover:text-accent">Portfolio</Link></li>
+                <li><Link to="/portfolio" search={{ category: undefined }} className="hover:text-accent">Portfolio</Link></li>
                 <li><Link to="/why-us" className="hover:text-accent">Why Aalayas</Link></li>
               </ul>
             </div>
             <div>
               <p className="text-[10px] uppercase tracking-[0.35em] text-bone/50">Studio</p>
               <ul className="mt-5 space-y-2 text-sm text-bone/80">
-                <li>Borivali West</li>
-                <li>Mumbai</li>
+                <li>Vishnu Apartment, A 101, LT Rd, Babhai Naka, Borivali West, Mumbai, Maharashtra 400092</li>
                 <li>Mon — Sat · 10:00 — 19:00</li>
               </ul>
             </div>

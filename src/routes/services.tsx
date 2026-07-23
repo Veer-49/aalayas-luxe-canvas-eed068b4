@@ -1,7 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Reveal, SplitWords } from "@/components/site/Reveal";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
+import residential from "@/assets/home/residential.png";
+import commercial from "@/assets/home/commercial.png";
+import retail from "@/assets/home/retail.png";
+import healthcare from "@/assets/home/healthcare.png";
+import trunkey from "@/assets/home/trunkey.png";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -15,31 +20,48 @@ export const Route = createFileRoute("/services")({
   component: ServicesPage,
 });
 
-const serviceCategories = [
+const services = [
   {
+    id: "01",
     title: "Residential Interiors",
-    services: ["Apartments", "Villas", "Bedrooms", "Living Rooms", "Modular Kitchens"]
+    description: "We design homes that reflect your lifestyle while balancing aesthetics, comfort, and functionality. From contemporary apartments to luxurious villas, every space is thoughtfully planned and meticulously crafted to create a home that feels timeless.",
+    services: ["Apartments", "Villas", "Bedrooms", "Living Rooms", "Modular Kitchens", "Dining Areas", "Home Offices", "Space Planning"],
+    image: residential
   },
   {
+    id: "02",
     title: "Commercial Interiors",
-    services: ["Offices", "Corporate Spaces", "Co-working Spaces"]
+    description: "We create inspiring workplaces that enhance productivity, strengthen brand identity, and deliver exceptional user experiences. Every commercial space is designed to combine efficiency, flexibility, and sophisticated aesthetics.",
+    services: ["Corporate Offices", "Co-working Spaces", "Executive Cabins", "Conference Rooms", "Reception Areas", "Workstations", "Collaborative Spaces"],
+    image: commercial
   },
   {
+    id: "03",
     title: "Retail Interiors",
-    services: ["Shops", "Showrooms", "Brand Experience Stores"]
+    description: "Our retail designs transform stores into engaging customer experiences. By combining strategic layouts, premium finishes, and brand-focused interiors, we create environments that attract customers and encourage meaningful interactions.",
+    services: ["Retail Stores", "Luxury Showrooms", "Brand Experience Centres", "Display Spaces", "Product Showcase Areas", "Customer Lounges"],
+    image: retail
   },
   {
+    id: "04",
     title: "Healthcare Interiors",
-    services: ["Clinics", "Diagnostic Centres", "Hospitals", "MRI Facilities"]
+    description: "We design healthcare environments that prioritize patient comfort, operational efficiency, and regulatory standards. Every space is carefully planned to create a calm, hygienic, and functional experience for patients, staff, and visitors.",
+    services: ["Clinics", "Diagnostic Centres", "Hospitals", "MRI & Imaging Facilities", "Consultation Rooms", "Waiting Areas", "Reception Spaces"],
+    image: healthcare
   },
   {
+    id: "05",
     title: "Turnkey Execution",
-    services: ["Civil Work", "Carpentry", "Electrical", "Plumbing", "False Ceiling", "Painting", "Custom Furniture"]
+    description: "From concept to completion, our turnkey execution service manages every aspect of your interior project under one roof. We coordinate planning, procurement, construction, and final installation to ensure exceptional quality, timely delivery, and a seamless client experience.",
+    services: ["Civil Work", "Carpentry", "Electrical Work", "Plumbing", "False Ceiling", "Painting & Finishes", "Custom Furniture", "Site Supervision", "Project Management", "Final Styling & Handover"],
+    image: trunkey
   }
 ];
 
 function ServicesPage() {
-  const [open, setOpen] = useState<string | null>(null);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
+
   return (
     <div>
       <section className="mx-auto max-w-[1600px] px-6 pt-40 md:px-10 md:pt-56">
@@ -62,102 +84,215 @@ function ServicesPage() {
           </p>
         </Reveal>
 
-        <div
-          className="grid grid-cols-1 gap-4 md:h-[620px] md:grid-cols-5"
-          style={{ perspective: "2000px" }}
-        >
-          {serviceCategories.map((category, i) => {
-            const dark = i % 2 === 1;
-            const num = String(i + 1).padStart(2, "0");
-            const isHover = open === category.title;
+        {/* Desktop - Horizontal Expandable Cards */}
+        <div className="hidden md:flex h-[600px] gap-2">
+          {services.map((service, index) => {
+            const isHovered = hoveredIndex === index;
+            const flexWidth = isHovered ? 3 : 1;
+            
             return (
               <motion.div
-                key={category.title}
+                key={service.id}
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.7, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                onHoverStart={() => setOpen(category.title)}
-                onHoverEnd={() => setOpen(null)}
-                onClick={() => setOpen(isHover ? null : category.title)}
-                animate={{ flex: isHover ? 1.8 : 1 }}
-                className="group relative min-h-[280px] cursor-default md:min-h-0"
-                style={{ transformStyle: "preserve-3d" }}
+                transition={{ duration: 0.7, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                animate={{ flex: flexWidth }}
+                onHoverStart={() => setHoveredIndex(index)}
+                onHoverEnd={() => setHoveredIndex(null)}
+                className="relative h-full cursor-pointer overflow-hidden rounded-3xl border border-ink/20 bg-ink"
+                style={{ willChange: "flex" }}
               >
-                <div
-                  className={`absolute inset-0 flex flex-col overflow-hidden border p-8 shadow-xl transition-all duration-700 ease-out md:p-10 ${
-                    dark
-                      ? "bg-ink border-accent/30 group-hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.6)]"
-                      : "bg-white border-accent/20 group-hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.25)]"
-                  } group-hover:[transform:rotateY(-8deg)_translateZ(30px)]`}
-                  style={{ transformOrigin: "left center" }}
-                >
-                  {/* subtle grain / gold wash on hover */}
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-accent/10 via-transparent to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
+                {/* Background Image */}
+                <motion.img
+                  src={service.image}
+                  alt={service.title}
+                  initial={{ opacity: 0.4, scale: 1 }}
+                  animate={{ 
+                    opacity: isHovered ? 1 : 0.4,
+                    scale: isHovered ? 1.08 : 1
+                  }}
+                  transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
+                  className="absolute inset-0 h-full w-full object-cover"
+                  loading="lazy"
+                />
+                
+                {/* Dark Overlay */}
+                <motion.div 
+                  className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/50 to-ink/30"
+                  animate={{ opacity: isHovered ? 0.7 : 0.9 }}
+                  transition={{ duration: 0.8 }}
+                />
 
-                  <div className="relative mb-auto">
-                    <span
-                      className={`mb-2 block font-display text-lg italic ${
-                        dark ? "text-accent" : "text-accent"
-                      }`}
+                {/* Content */}
+                <div className="relative h-full p-8 flex flex-col">
+                  {/* Header - Always Visible */}
+                  <div className="mb-auto">
+                    <motion.span 
+                      className="block font-display text-2xl italic text-accent mb-2"
+                      animate={{ y: isHovered ? -8 : 0 }}
+                      transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
                     >
-                      {num}
-                    </span>
-                    <h3
-                      className={`font-display text-3xl leading-tight md:text-4xl ${
-                        dark ? "text-bone" : "text-ink"
-                      }`}
+                      {service.id}
+                    </motion.span>
+                    <motion.h3 
+                      className="font-display text-3xl text-bone leading-tight"
+                      animate={{ y: isHovered ? -8 : 0 }}
+                      transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
                     >
-                      {category.title}
-                    </h3>
+                      {service.title}
+                    </motion.h3>
                   </div>
 
-                  <div className="relative mt-6 opacity-0 transition-opacity duration-500 delay-100 group-hover:opacity-100">
-                    <ul className="space-y-2.5">
-                      {category.services.map((service) => (
-                        <li
-                          key={service}
-                          className={`flex items-center gap-3 text-sm font-light tracking-wide ${
-                            dark ? "text-bone/70" : "text-ink/70"
-                          }`}
-                        >
-                          <span className="h-1 w-1 rounded-full bg-accent" />
-                          {service}
-                        </li>
-                      ))}
-                    </ul>
-                    <div
-                      className={`mt-8 h-px w-full origin-left scale-x-0 bg-accent/40 transition-transform duration-700 group-hover:scale-x-100`}
-                    />
-                  </div>
-
-                  <div className="relative mt-6 flex items-center justify-between">
-                    <span
-                      className={`text-[10px] uppercase tracking-[0.35em] ${
-                        dark ? "text-bone/40" : "text-ink/40"
-                      }`}
-                    >
-                      Discipline
-                    </span>
-                    <span
-                      className={`inline-flex h-9 w-9 items-center justify-center rounded-full border transition group-hover:bg-accent group-hover:text-ink ${
-                        dark ? "border-bone/30 text-bone" : "border-ink/25 text-ink"
-                      }`}
-                    >
+                  {/* Arrow - Always Visible */}
+                  <motion.div
+                    className="mb-auto"
+                    animate={{ 
+                      rotate: isHovered ? 45 : 0,
+                      x: isHovered ? 8 : 0
+                    }}
+                    transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
+                  >
+                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-bone/30 text-bone text-xl">
                       ↗
                     </span>
-                  </div>
+                  </motion.div>
+
+                  {/* Expanded Content - Only on Hover */}
+                  <AnimatePresence>
+                    {isHovered && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 20 }}
+                        transition={{ duration: 0.5, delay: 0.1 }}
+                        className="mt-8"
+                      >
+                        <motion.p 
+                          className="text-bone/80 text-base leading-relaxed mb-6"
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.5, delay: 0.15 }}
+                        >
+                          {service.description}
+                        </motion.p>
+                        
+                        <motion.div 
+                          className="mb-6"
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.5, delay: 0.2 }}
+                        >
+                          <p className="text-xs uppercase tracking-[0.35em] text-accent mb-3">Services Include</p>
+                          <ul className="space-y-2">
+                            {service.services.map((s, i) => (
+                              <motion.li
+                                key={s}
+                                initial={{ opacity: 0, x: -10 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ duration: 0.4, delay: 0.25 + i * 0.05 }}
+                                className="flex items-center gap-3 text-sm text-bone/70"
+                              >
+                                <span className="h-1 w-1 rounded-full bg-accent" />
+                                {s}
+                              </motion.li>
+                            ))}
+                          </ul>
+                        </motion.div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               </motion.div>
             );
           })}
         </div>
 
+        {/* Mobile - Vertical Accordion */}
+        <div className="md:hidden space-y-4">
+          {services.map((service, index) => (
+            <motion.div
+              key={service.id}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.7, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              onClick={() => setHoveredIndex(hoveredIndex === index ? null : index)}
+              className="relative cursor-pointer overflow-hidden rounded-3xl border border-ink/20 bg-ink"
+            >
+              {/* Background Image */}
+              <motion.img
+                src={service.image}
+                alt={service.title}
+                initial={{ opacity: 0.4, scale: 1 }}
+                animate={{ 
+                  opacity: hoveredIndex === index ? 1 : 0.4,
+                  scale: hoveredIndex === index ? 1.08 : 1
+                }}
+                transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
+                className="absolute inset-0 h-full w-full object-cover"
+                loading="lazy"
+              />
+              
+              {/* Dark Overlay */}
+              <motion.div 
+                className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/50 to-ink/30"
+                animate={{ opacity: hoveredIndex === index ? 0.7 : 0.9 }}
+                transition={{ duration: 0.8 }}
+              />
+
+              {/* Content */}
+              <div className="relative p-6">
+                <div className="flex items-start justify-between mb-4">
+                  <div>
+                    <span className="block font-display text-xl italic text-accent mb-2">{service.id}</span>
+                    <h3 className="font-display text-2xl text-bone leading-tight">{service.title}</h3>
+                  </div>
+                  <motion.span
+                    animate={{ rotate: hoveredIndex === index ? 45 : 0 }}
+                    transition={{ duration: 0.3 }}
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-bone/30 text-bone"
+                  >
+                    ↗
+                  </motion.span>
+                </div>
+
+                <AnimatePresence>
+                  {hoveredIndex === index && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.5 }}
+                    >
+                      <p className="text-bone/80 text-sm leading-relaxed mb-4 mt-4">
+                        {service.description}
+                      </p>
+                      
+                      <div className="mb-4">
+                        <p className="text-xs uppercase tracking-[0.35em] text-accent mb-3">Services Include</p>
+                        <ul className="space-y-2">
+                          {service.services.map((s) => (
+                            <li key={s} className="flex items-center gap-3 text-sm text-bone/70">
+                              <span className="h-1 w-1 rounded-full bg-accent" />
+                              {s}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
         <Reveal className="mt-24 flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
           <p className="max-w-lg font-display text-2xl text-ink md:text-3xl">
             Have a brief in mind? Let&apos;s see if we&apos;re the right studio for it.
           </p>
-          <Link to="/contact" className="inline-flex items-center gap-3 rounded-full bg-ink px-7 py-4 text-xs uppercase tracking-[0.3em] text-cream hover:bg-accent hover:text-ink transition">
+          <Link to="/contact" search={{ scrollTo: undefined }} className="inline-flex items-center gap-3 rounded-full bg-ink px-7 py-4 text-xs uppercase tracking-[0.3em] text-cream hover:bg-accent hover:text-ink transition">
             Book a consultation →
           </Link>
         </Reveal>

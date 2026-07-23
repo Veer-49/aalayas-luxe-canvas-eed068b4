@@ -48,7 +48,7 @@ function ContactPage() {
         <div className="md:col-span-5 space-y-12">
           <Reveal>
             <p className="text-[10px] uppercase tracking-[0.4em] text-accent">Studio</p>
-            <p className="mt-4 font-display text-3xl text-ink leading-tight">Borivali West,<br />Mumbai</p>
+            <p className="mt-4 font-display text-3xl text-ink leading-tight">Vishnu Apartment, A 101, LT Rd, Babhai Naka,<br />Borivali West, Mumbai, Maharashtra 400092</p>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="text-[10px] uppercase tracking-[0.4em] text-accent">Direct</p>
