@@ -39,6 +39,7 @@ import c18 from "@/assets/commercial/18.jpeg";
 import c19 from "@/assets/commercial/19.jpeg";
 import c20 from "@/assets/commercial/20.jpeg";
 import c21 from "@/assets/commercial/21.jpeg";
+import c22 from "@/assets/commercial/22.jpeg";
 
 export const Route = createFileRoute("/portfolio")({
   validateSearch: (search: Record<string, unknown>) => {
@@ -73,7 +74,7 @@ const works: readonly Work[] = [
   { img: r1, title: "Residential Project 1", cat: "Residential", loc: "Mumbai", year: "2024" },
   { img: c14, title: "Commercial Project 14", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: r2, title: "Residential Project 2", cat: "Residential", loc: "Mumbai", year: "2024" },
-  { img: c11, title: "Commercial Project 11", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c22, title: "Commercial Project 22", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: r3, title: "Residential Project 3", cat: "Residential", loc: "Mumbai", year: "2024" },
   { img: c6, title: "Commercial Project 6", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: r4, title: "Residential Project 4", cat: "Residential", loc: "Mumbai", year: "2024" },
@@ -95,12 +96,13 @@ const works: readonly Work[] = [
   { img: r13, title: "Residential Project 13", cat: "Residential", loc: "Mumbai", year: "2024" },
   { img: c10, title: "Commercial Project 10", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: r14, title: "Residential Project 14", cat: "Residential", loc: "Mumbai", year: "2024" },
-  { img: c12, title: "Commercial Project 12", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c11, title: "Commercial Project 11", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: r15, title: "Residential Project 15", cat: "Residential", loc: "Mumbai", year: "2024" },
-  { img: c15, title: "Commercial Project 15", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c12, title: "Commercial Project 12", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: r16, title: "Residential Project 16", cat: "Residential", loc: "Mumbai", year: "2024" },
-  { img: c16, title: "Commercial Project 16", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c15, title: "Commercial Project 15", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: r17, title: "Residential Project 17", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: c16, title: "Commercial Project 16", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: c17, title: "Commercial Project 17", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: c18, title: "Commercial Project 18", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: c19, title: "Commercial Project 19", cat: "Commercial", loc: "Mumbai", year: "2024" },
