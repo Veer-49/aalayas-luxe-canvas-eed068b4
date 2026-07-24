@@ -2,7 +2,7 @@ export function FixedContactButtons() {
   return (
     <div className="fixed right-4 top-1/2 -translate-y-1/2 z-50 flex flex-col gap-3 md:right-6">
       <a
-        href="https://wa.me/918108746640"
+        href="https://wa.me/919920057794?text=Hi%2C%20I%27m%20interested%20in%20learning%20more%20about%20your%20interior%20design%20services."
         target="_blank"
         rel="noopener noreferrer"
         className="group flex h-14 w-14 items-center justify-center rounded-full border border-ink/25 bg-cream text-ink transition hover:border-accent hover:bg-accent hover:text-ink hover:shadow-lg"

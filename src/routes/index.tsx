@@ -267,7 +267,7 @@ function Home() {
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/20 opacity-100 transition-opacity duration-700 group-hover:opacity-80" />
                 <div className="relative flex items-start justify-between">
                   <span className="text-xs uppercase tracking-[0.4em] text-accent">{s.n}</span>
-                  <span className="text-xl transition group-hover:rotate-45 group-hover:text-accent">↗</span>
+                  <Link to="/services" className="text-xl transition group-hover:rotate-45 group-hover:text-accent">↗</Link>
                 </div>
                 <div className="relative mt-24">
                   <h3 className="font-display text-4xl text-bone md:text-6xl">{s.title}</h3>
