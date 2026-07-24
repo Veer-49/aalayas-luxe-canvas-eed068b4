@@ -24,6 +24,7 @@ export function Footer() {
             <div>
               <p className="text-[10px] uppercase tracking-[0.35em] text-bone/50">Navigate</p>
               <ul className="mt-5 space-y-2 font-display text-xl">
+                <li><Link to="/" className="hover:text-accent">Home</Link></li>
                 <li><Link to="/about" className="hover:text-accent">Studio</Link></li>
                 <li><Link to="/services" className="hover:text-accent">Services</Link></li>
                 <li><Link to="/portfolio" search={{ category: undefined }} className="hover:text-accent">Portfolio</Link></li>
