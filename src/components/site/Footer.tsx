@@ -20,7 +20,7 @@ export function Footer() {
               <span className="transition group-hover:translate-x-1">→</span>
             </Link>
           </div>
-          <div className="grid gap-10 md:col-span-7 md:grid-cols-3">
+          <div className="grid gap-10 md:col-span-7 md:grid-cols-4">
             <div>
               <p className="text-[10px] uppercase tracking-[0.35em] text-bone/50">Navigate</p>
               <ul className="mt-5 space-y-2 font-display text-xl">
@@ -28,6 +28,14 @@ export function Footer() {
                 <li><Link to="/services" className="hover:text-accent">Services</Link></li>
                 <li><Link to="/portfolio" search={{ category: undefined }} className="hover:text-accent">Portfolio</Link></li>
                 <li><Link to="/why-us" className="hover:text-accent">Why Aalayas</Link></li>
+              </ul>
+            </div>
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.35em] text-bone/50">Quick Links</p>
+              <ul className="mt-5 space-y-2 font-display text-xl">
+                <li><Link to="/terms" className="hover:text-accent">Terms & Conditions</Link></li>
+                <li><Link to="/privacy" className="hover:text-accent">Privacy Policy</Link></li>
+                <li><Link to="/faq" className="hover:text-accent">FAQ</Link></li>
               </ul>
             </div>
             <div>
