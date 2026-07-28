@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import hero from "@/assets/hero-interior.jpg";
 import hero1 from "@/assets/home/1.png";
 import hero2 from "@/assets/home/2.png";
+import hero3 from "@/assets/home/3.png";
 import cta from "@/assets/cta-bg.jpg";
 import studio from "@/assets/studio.jpg";
 import aboutHome from "@/assets/home/about.png";
@@ -60,7 +61,7 @@ const testimonials = [
   { q: "Earlier this year, Aalaya and Veda's came together with different visions and dreams to create a masterpiece that stands as Veda's Studio today. Manali had to work within a given time frame and budget and despite all the constraints, her team and her executed my vision of Veda's perfectly. I thank Aalaya Designs for making me and my Veda's family very happy with our new studio.", a: "Vedanta Yadav", r: "Studio Owner" },
 ];
 
-const heroImages = [hero1, hero2];
+const heroImages = [hero1, hero2, hero3];
 
 function Home() {
   const [currentHeroIndex, setCurrentHeroIndex] = useState(0);
