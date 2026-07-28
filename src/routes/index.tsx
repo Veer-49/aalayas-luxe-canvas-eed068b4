@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
 import hero from "@/assets/hero-interior.jpg";
-import heroVideo from "@/assets/hero-video.mp4";
+import hero1 from "@/assets/home/1.png";
+import hero2 from "@/assets/home/2.png";
 import cta from "@/assets/cta-bg.jpg";
 import studio from "@/assets/studio.jpg";
 import aboutHome from "@/assets/home/about.png";
@@ -59,7 +60,17 @@ const testimonials = [
   { q: "Earlier this year, Aalaya and Veda's came together with different visions and dreams to create a masterpiece that stands as Veda's Studio today. Manali had to work within a given time frame and budget and despite all the constraints, her team and her executed my vision of Veda's perfectly. I thank Aalaya Designs for making me and my Veda's family very happy with our new studio.", a: "Vedanta Yadav", r: "Studio Owner" },
 ];
 
+const heroImages = [hero1, hero2];
+
 function Home() {
+  const [currentHeroIndex, setCurrentHeroIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentHeroIndex((prev) => (prev + 1) % heroImages.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
   const [testimonialIndex, setTestimonialIndex] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
 
@@ -88,16 +99,18 @@ function Home() {
     <div className="relative">
       {/* HERO */}
       <section className="relative min-h-[100svh] w-full overflow-hidden bg-ink">
-        <video
-          src={heroVideo}
-          poster={hero}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
+        <AnimatePresence mode="wait">
+          <motion.img
+            key={currentHeroIndex}
+            src={heroImages[currentHeroIndex]}
+            alt="Hero"
+            initial={{ opacity: 0, scale: 1.05 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.95 }}
+            transition={{ duration: 1, ease: "easeInOut" }}
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        </AnimatePresence>
         {/* Dark cinematic overlay for text legibility */}
         <div className="absolute inset-0 bg-gradient-to-b from-ink/50 via-ink/30 to-ink/80" />
         <div className="absolute inset-0 bg-gradient-to-r from-ink/60 via-transparent to-transparent" />
