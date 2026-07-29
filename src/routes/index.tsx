@@ -27,10 +27,21 @@ import { ProjectsSlider } from "@/components/site/ProjectsSlider";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Aalayas — Luxury Interior Design Studio" },
-      { name: "description", content: "Aalayas designs residences, villas, offices and hospitality interiors. Where vision meets timeless design." },
-      { property: "og:title", content: "Aalayas — Luxury Interior Design Studio" },
-      { property: "og:description", content: "Aalayas designs residences, villas, offices and hospitality interiors. Where vision meets timeless design." },
+      { title: "Aalayas — Luxury Interior Design Studio Mumbai | Residential & Commercial Interiors" },
+      { name: "description", content: "Aalayas Design Studio Mumbai - Premium interior design services for residences, villas, offices, retail, and healthcare spaces. 16+ years experience in turnkey interior solutions with 100% client satisfaction." },
+      { name: "keywords", content: "interior design Mumbai, luxury interiors, residential interior design, commercial interiors, turnkey interior solutions, villa design, office interior design, retail interiors, healthcare interior design, Aalayas Design Studio, interior designer Mumbai" },
+      { name: "author", content: "Aalaya Designs & Interiors" },
+      { name: "robots", content: "index, follow" },
+      { property: "og:title", content: "Aalayas — Luxury Interior Design Studio Mumbai" },
+      { property: "og:description", content: "Premium interior design services for residences, villas, offices, retail, and healthcare spaces in Mumbai. 16+ years of excellence." },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://aalayainteriors.com" },
+      { property: "og:site_name", content: "Aalayas Design Studio" },
+      { property: "og:image", content: "/og-home.jpg" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Aalayas — Luxury Interior Design Studio Mumbai" },
+      { name: "twitter:description", content: "Premium interior design services for residences, villas, offices, retail, and healthcare spaces in Mumbai." },
+      { name: "twitter:image", content: "/og-home.jpg" },
     ],
   }),
   component: Home,
@@ -101,7 +112,7 @@ function Home() {
     <div className="relative">
       {/* HERO */}
       <section className="relative min-h-[100svh] w-full overflow-hidden bg-ink">
-        <AnimatePresence mode="pop">
+        <AnimatePresence mode="wait">
           <motion.img
             key={currentHeroIndex}
             src={heroImages[currentHeroIndex]}
