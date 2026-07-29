@@ -112,7 +112,7 @@ function Home() {
     <div className="relative">
       {/* HERO */}
       <section className="relative min-h-[100svh] w-full overflow-hidden bg-ink">
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="popLayout">
           <motion.img
             key={currentHeroIndex}
             src={heroImages[currentHeroIndex]}
