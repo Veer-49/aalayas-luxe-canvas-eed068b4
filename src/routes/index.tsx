@@ -5,6 +5,7 @@ import hero from "@/assets/hero-interior.jpg";
 import hero1 from "@/assets/home/1.png";
 import hero2 from "@/assets/home/2.png";
 import hero3 from "@/assets/home/3.png";
+import hero4 from "@/assets/home/4.png";
 import cta from "@/assets/cta-bg.jpg";
 import studio from "@/assets/studio.jpg";
 import aboutHome from "@/assets/home/about.png";
@@ -61,7 +62,7 @@ const testimonials = [
   { q: "Earlier this year, Aalaya and Veda's came together with different visions and dreams to create a masterpiece that stands as Veda's Studio today. Manali had to work within a given time frame and budget and despite all the constraints, her team and her executed my vision of Veda's perfectly. I thank Aalaya Designs for making me and my Veda's family very happy with our new studio.", a: "Vedanta Yadav", r: "Studio Owner" },
 ];
 
-const heroImages = [hero1, hero2, hero3];
+const heroImages = [hero1, hero2, hero3, hero4];
 
 function Home() {
   const [currentHeroIndex, setCurrentHeroIndex] = useState(0);
@@ -100,15 +101,15 @@ function Home() {
     <div className="relative">
       {/* HERO */}
       <section className="relative min-h-[100svh] w-full overflow-hidden bg-ink">
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="pop">
           <motion.img
             key={currentHeroIndex}
             src={heroImages[currentHeroIndex]}
             alt="Hero"
-            initial={{ opacity: 0, scale: 1.05 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            transition={{ duration: 1, ease: "easeInOut" }}
+            initial={{ x: "100%", opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            exit={{ x: "-100%", opacity: 0 }}
+            transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
             className="absolute inset-0 h-full w-full object-cover"
           />
         </AnimatePresence>
