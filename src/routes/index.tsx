@@ -394,6 +394,17 @@ function Home() {
               />
             ))}
           </div>
+          <Reveal className="mt-12 flex justify-center">
+            <a
+              href="https://www.google.com/search?sca_esv=2c719d755bc25006&sxsrf=APpeQnsJJjXSXixc7UU5CUKSpTX-3eDu4w:1785406445097&si=APenkKm7iecQ4G6P-TsbSMFKIQtv3EFIqRAFw-i8uEbk55Z-_yG7dhZHpaVHZ7duJPl8dIjsxxPNgBP8jg8OSvPdwBTusQsA2yQs2gni5osgaSk-cR-JhufGhAt1xoe_kMkIGi-K1qknNHOmdzvz_DjR63s5rVjTCA%3D%3D&q=Aalaya+Designs+and+interiors+Reviews&sa=X&ved=2ahUKEwiA5cGnlfqVAxURIkQIHTyEC_kQ0bkNegQIMBAH&biw=1366&bih=633&dpr=1"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-3 rounded-full border border-bone/30 px-8 py-4 text-sm uppercase tracking-[0.3em] text-bone transition hover:border-accent hover:bg-accent hover:text-ink"
+            >
+              View all reviews
+              <span className="text-lg">↗</span>
+            </a>
+          </Reveal>
         </div>
       </section>
 
