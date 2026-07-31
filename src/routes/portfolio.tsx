@@ -65,20 +65,20 @@ export const Route = createFileRoute("/portfolio")({
   },
   head: () => ({
     meta: [
-      { title: "Portfolio — Aalayas Interior Design Mumbai | Residential & Commercial Projects" },
-      { name: "description", content: "Explore Aalayas portfolio of 189+ completed interior design projects in Mumbai. Browse residential apartments, villas, commercial offices, retail spaces, and healthcare interiors." },
-      { name: "keywords", content: "interior design portfolio Mumbai, residential interior projects, commercial interior projects, villa design portfolio, office interior portfolio, retail interior portfolio, Aalayas projects" },
+      { title: "Portfolio — Aalaya Interior Design Mumbai | Residential & Commercial Projects" },
+      { name: "description", content: "Explore Aalaya portfolio of 189+ completed interior design projects in Mumbai. Browse residential apartments, villas, commercial offices, retail spaces, and healthcare interiors." },
+      { name: "keywords", content: "interior design portfolio Mumbai, residential interior projects, commercial interior projects, villa design portfolio, office interior portfolio, retail interior portfolio, Aalaya projects" },
       { name: "author", content: "Aalaya Designs & Interiors" },
       { name: "robots", content: "index, follow" },
-      { property: "og:title", content: "Portfolio — Aalayas Interior Design Mumbai" },
-      { property: "og:description", content: "A curated archive of 189+ Aalayas interior design projects including residential, commercial, retail, and healthcare spaces." },
+      { property: "og:title", content: "Portfolio — Aalaya Interior Design Mumbai" },
+      { property: "og:description", content: "A curated archive of 189+ Aalaya interior design projects including residential, commercial, retail, and healthcare spaces." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://aalayas.com/portfolio" },
-      { property: "og:site_name", content: "Aalayas Design Studio" },
+      { property: "og:site_name", content: "Aalaya Design Studio" },
       { property: "og:image", content: "/og-portfolio.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Portfolio — Aalayas Interior Design Mumbai" },
-      { name: "twitter:description", content: "A curated archive of 189+ Aalayas interior design projects including residential, commercial, retail, and healthcare spaces." },
+      { name: "twitter:title", content: "Portfolio — Aalaya Interior Design Mumbai" },
+      { name: "twitter:description", content: "A curated archive of 189+ Aalaya interior design projects including residential, commercial, retail, and healthcare spaces." },
       { name: "twitter:image", content: "/og-portfolio.jpg" },
     ],
   }),
@@ -181,13 +181,15 @@ function PortfolioPage() {
 
   return (
     <div>
-      <section className="mx-auto max-w-[1600px] px-6 pt-40 md:px-10 md:pt-56">
+      <section className="mx-auto max-w-[1600px] px-6 pt-24 md:px-10 md:pt-32 border-b border-accent/30 pb-16">
         <p className="text-xs uppercase tracking-[0.4em] text-accent">Selected Works</p>
         <h1 className="mt-8 max-w-[18ch] font-display text-[clamp(3rem,9vw,9rem)] leading-[0.92] text-ink">
           <SplitWords text="An archive" /> <em className="not-italic text-accent"><SplitWords text="of rooms." /></em>
         </h1>
+      </section>
 
-        <div className="mt-16 flex flex-wrap items-center gap-2">
+      <section className="mx-auto mt-16 max-w-[1600px] px-6 md:px-10">
+        <div className="flex flex-wrap items-center gap-2">
           {categories.map((c) => (
             <button
               key={c}
@@ -204,7 +206,7 @@ function PortfolioPage() {
         </div>
       </section>
 
-      <section className="mx-auto mt-16 max-w-[1600px] px-6 pb-40 md:px-10">
+      <section className="mx-auto mt-16 max-w-[1600px] px-6 pb-24 md:px-10">
         <div className="grid gap-6 md:grid-cols-3 lg:grid-cols-4">
           {list.map((w, i) => (
             <motion.article

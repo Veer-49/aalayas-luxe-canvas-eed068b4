@@ -16,17 +16,17 @@ export const Route = createFileRoute("/about")({
 
     meta: [
 
-      { title: "About Aalayas — Interior Design Studio Mumbai | Our Story & Team" },
+      { title: "About Aalaya — Interior Design Studio Mumbai | Our Story & Team" },
 
-      { name: "description", content: "Meet Aalayas Design Studio Mumbai - 16+ years of interior design excellence. Learn about our story, philosophy, values, and the team behind 189+ successful projects." },
+      { name: "description", content: "Meet Aalaya Design Studio Mumbai - 16+ years of interior design excellence. Learn about our story, philosophy, values, and the team behind 189+ successful projects." },
 
-      { name: "keywords", content: "about Aalayas interior design, interior design studio Mumbai, Aalayas team, interior design philosophy, interior design company Mumbai, design studio story" },
+      { name: "keywords", content: "about Aalaya interior design, interior design studio Mumbai, Aalaya team, interior design philosophy, interior design company Mumbai, design studio story" },
 
       { name: "author", content: "Aalaya Designs & Interiors" },
 
       { name: "robots", content: "index, follow" },
 
-      { property: "og:title", content: "About Aalayas — Interior Design Studio Mumbai" },
+      { property: "og:title", content: "About Aalaya — Interior Design Studio Mumbai" },
 
       { property: "og:description", content: "16+ years of interior design excellence. Learn about our story, philosophy, values, and the team behind 189+ successful projects." },
 
@@ -34,13 +34,13 @@ export const Route = createFileRoute("/about")({
 
       { property: "og:url", content: "https://aalayas.com/about" },
 
-      { property: "og:site_name", content: "Aalayas Design Studio" },
+      { property: "og:site_name", content: "Aalaya Design Studio" },
 
       { property: "og:image", content: "/og-about.jpg" },
 
       { name: "twitter:card", content: "summary_large_image" },
 
-      { name: "twitter:title", content: "About Aalayas — Interior Design Studio Mumbai" },
+      { name: "twitter:title", content: "About Aalaya — Interior Design Studio Mumbai" },
 
       { name: "twitter:description", content: "16+ years of interior design excellence. Learn about our story, philosophy, values, and team." },
 
@@ -118,9 +118,9 @@ function AboutPage() {
 
     <div>
 
-      <section className="relative overflow-hidden pt-40 md:pt-56">
+      <section className="relative overflow-hidden pt-24 md:pt-32 border-b border-accent/30">
 
-        <div className="mx-auto max-w-[1600px] px-6 md:px-10">
+        <div className="mx-auto max-w-[1600px] px-6 md:px-10 pb-16">
 
           <p className="text-xs uppercase tracking-[0.4em] text-accent">The Studio</p>
 
@@ -144,11 +144,11 @@ function AboutPage() {
 
 
 
-      <section className="mx-auto mt-32 grid max-w-[1600px] gap-16 px-6 md:grid-cols-12 md:px-10">
+      <section className="mx-auto mt-16 grid max-w-[1600px] gap-16 px-6 md:grid-cols-12 md:px-10">
 
         <Reveal className="md:col-span-6">
 
-          <img src={about} alt="Aalayas studio" loading="lazy" width={1600} height={1000} className="h-full w-full rounded-3xl object-cover" />
+          <img src={about} alt="Aalaya studio" loading="lazy" width={1600} height={1000} className="h-full w-full rounded-3xl object-cover" />
 
         </Reveal>
 
@@ -216,7 +216,7 @@ function AboutPage() {
 
       {/* STATS */}
 
-      <section className="mx-auto mt-32 max-w-[1600px] px-6 md:px-10">
+      <section className="mx-auto mt-16 max-w-[1600px] px-6 md:px-10">
 
         <Reveal className="grid gap-8 text-center md:grid-cols-4 md:text-left">
 
@@ -248,7 +248,7 @@ function AboutPage() {
 
 
 
-      <section className="mx-auto mt-40 max-w-[1600px] px-6 md:px-10">
+      <section className="mx-auto mt-16 max-w-[1600px] px-6 md:px-10">
 
         <Reveal>
 
@@ -276,7 +276,7 @@ function AboutPage() {
 
 
 
-      <section className="mx-auto mt-40 max-w-[1600px] px-6 md:px-10">
+      <section className="mx-auto mt-16 max-w-[1600px] px-6 md:px-10">
 
         <div className="grid gap-16 md:grid-cols-12">
 

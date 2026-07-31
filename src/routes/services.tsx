@@ -16,19 +16,19 @@ import c26 from "@/assets/commercial/26.jpeg";
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Services — Aalayas Interior Design Mumbai | Residential, Commercial & Turnkey" },
-      { name: "description", content: "Complete interior design services by Aalayas Mumbai - residential interiors, commercial offices, retail spaces, healthcare facilities, and end-to-end turnkey execution solutions." },
+      { title: "Services — Aalaya Interior Design Mumbai | Residential, Commercial & Turnkey" },
+      { name: "description", content: "Complete interior design services by Aalaya Mumbai - residential interiors, commercial offices, retail spaces, healthcare facilities, and end-to-end turnkey execution solutions." },
       { name: "keywords", content: "interior design services Mumbai, residential interior design, commercial interior design, retail interior design, healthcare interior design, turnkey interior solutions, office interior design, villa interior design" },
       { name: "author", content: "Aalaya Designs & Interiors" },
       { name: "robots", content: "index, follow" },
-      { property: "og:title", content: "Services — Aalayas Interior Design Mumbai" },
+      { property: "og:title", content: "Services — Aalaya Interior Design Mumbai" },
       { property: "og:description", content: "From concept to keys — residential, commercial, retail, healthcare and turnkey interior design services." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://aalayas.com/services" },
-      { property: "og:site_name", content: "Aalayas Design Studio" },
+      { property: "og:site_name", content: "Aalaya Design Studio" },
       { property: "og:image", content: "/og-services.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Services — Aalayas Interior Design Mumbai" },
+      { name: "twitter:title", content: "Services — Aalaya Interior Design Mumbai" },
       { name: "twitter:description", content: "From concept to keys — residential, commercial, retail, healthcare and turnkey interior design services." },
       { name: "twitter:image", content: "/og-services.jpg" },
     ],
@@ -80,7 +80,7 @@ function ServicesPage() {
 
   return (
     <div>
-      <section className="mx-auto max-w-[1600px] px-6 pt-40 md:px-10 md:pt-56">
+      <section className="mx-auto max-w-[1600px] px-6 pt-24 md:px-10 md:pt-32 border-b border-accent/30 pb-16">
         <p className="text-xs uppercase tracking-[0.4em] text-accent">Services</p>
         <h1 className="mt-8 max-w-[16ch] font-display text-[clamp(3rem,9vw,9rem)] leading-[0.92] text-ink">
           <SplitWords text="Every Space." />
@@ -89,7 +89,7 @@ function ServicesPage() {
         </h1>
       </section>
 
-      <section className="mx-auto mt-24 max-w-[1600px] px-6 pb-16 md:px-10 md:pb-24">
+      <section className="mx-auto mt-16 max-w-[1600px] px-6 pb-16 md:px-10 md:pb-24">
         <Reveal className="mb-16 border-b border-ink/15 pb-8">
           <p className="text-xs uppercase tracking-[0.4em] text-accent">Services We Offer</p>
           <h2 className="mt-4 font-display text-[clamp(2.25rem,5vw,4.5rem)] leading-[0.95] text-ink">

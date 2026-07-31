@@ -22,7 +22,7 @@ function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <p className="text-xs uppercase tracking-[0.4em] text-accent">Aalayas</p>
+        <p className="text-xs uppercase tracking-[0.4em] text-accent">Aalaya</p>
         <h1 className="mt-6 font-display text-7xl text-ink">404</h1>
         <p className="mt-4 text-sm text-muted-foreground">
           This space is still being designed. Let's take you home.
@@ -66,16 +66,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Aalayas — Luxury Interior Design Studio" },
-      { name: "description", content: "Aalayas designs residences, villas, offices and hospitality interiors. Where vision meets timeless design." },
-      { name: "author", content: "Aalayas" },
+      { title: "Aalaya — Luxury Interior Design Studio" },
+      { name: "description", content: "Aalaya designs residences, villas, offices and hospitality interiors. Where vision meets timeless design." },
+      { name: "author", content: "Aalaya" },
       { name: "theme-color", content: "#F5F1EB" },
-      { property: "og:title", content: "Aalayas — Luxury Interior Design Studio" },
-      { property: "og:description", content: "Aalayas designs residences, villas, offices and hospitality interiors. Where vision meets timeless design." },
+      { property: "og:title", content: "Aalaya — Luxury Interior Design Studio" },
+      { property: "og:description", content: "Aalaya designs residences, villas, offices and hospitality interiors. Where vision meets timeless design." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Aalayas — Luxury Interior Design Studio" },
-      { name: "twitter:description", content: "Aalayas designs residences, villas, offices and hospitality interiors. Where vision meets timeless design." },
+      { name: "twitter:title", content: "Aalaya — Luxury Interior Design Studio" },
+      { name: "twitter:description", content: "Aalaya designs residences, villas, offices and hospitality interiors. Where vision meets timeless design." },
       { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/725b9e8e-8cfa-4d98-8ad3-161bc1d4a6d9/id-preview-03d1ecd6--e0129841-b465-48fb-a715-3261bd645227.lovable.app-1784186346425.png" },
       { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/725b9e8e-8cfa-4d98-8ad3-161bc1d4a6d9/id-preview-03d1ecd6--e0129841-b465-48fb-a715-3261bd645227.lovable.app-1784186346425.png" },
     ],

@@ -11,20 +11,20 @@ export const Route = createFileRoute("/contact")({
   },
   head: () => ({
     meta: [
-      { title: "Contact Aalayas — Interior Design Studio Mumbai | Book Consultation" },
-      { name: "description", content: "Contact Aalayas Design Studio Mumbai for premium interior design services. Book a consultation, visit our Borivali West studio, or call +91 99200 57794. Turnkey interior solutions." },
-      { name: "keywords", content: "contact interior designer Mumbai, book interior design consultation, Aalayas contact, interior design studio Mumbai address, interior design consultation Mumbai" },
+      { title: "Contact Aalaya — Interior Design Studio Mumbai | Book Consultation" },
+      { name: "description", content: "Contact Aalaya Design Studio Mumbai for premium interior design services. Book a consultation, visit our Borivali West studio, or call +91 99200 57794. Turnkey interior solutions." },
+      { name: "keywords", content: "contact interior designer Mumbai, book interior design consultation, Aalaya contact, interior design studio Mumbai address, interior design consultation Mumbai" },
       { name: "author", content: "Aalaya Designs & Interiors" },
       { name: "robots", content: "index, follow" },
-      { property: "og:title", content: "Contact Aalayas — Interior Design Studio Mumbai" },
-      { property: "og:description", content: "Book a consultation with Aalayas Design Studio. Visit our Borivali West studio or call +91 99200 57794." },
+      { property: "og:title", content: "Contact Aalaya — Interior Design Studio Mumbai" },
+      { property: "og:description", content: "Book a consultation with Aalaya Design Studio. Visit our Borivali West studio or call +91 99200 57794." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://aalayas.com/contact" },
-      { property: "og:site_name", content: "Aalayas Design Studio" },
+      { property: "og:site_name", content: "Aalaya Design Studio" },
       { property: "og:image", content: "/og-contact.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Contact Aalayas — Interior Design Studio Mumbai" },
-      { name: "twitter:description", content: "Book a consultation with Aalayas Design Studio. Visit our Borivali West studio or call +91 99200 57794." },
+      { name: "twitter:title", content: "Contact Aalaya — Interior Design Studio Mumbai" },
+      { name: "twitter:description", content: "Book a consultation with Aalaya Design Studio. Visit our Borivali West studio or call +91 99200 57794." },
       { name: "twitter:image", content: "/og-contact.jpg" },
     ],
   }),
@@ -47,7 +47,7 @@ function ContactPage() {
 
   return (
     <div>
-      <section className="mx-auto max-w-[1600px] px-6 pt-40 md:px-10 md:pt-56">
+      <section className="mx-auto max-w-[1600px] px-6 pt-24 md:px-10 md:pt-32 border-b border-accent/30 pb-16">
         <p className="text-xs uppercase tracking-[0.4em] text-accent">Contact</p>
         <h1 className="mt-8 max-w-[18ch] font-display text-[clamp(3rem,9vw,9rem)] leading-[0.92] text-ink">
           <SplitWords text="Let&apos;s design" /><br />
@@ -55,7 +55,7 @@ function ContactPage() {
         </h1>
       </section>
 
-      <section className="mx-auto mt-24 grid max-w-[1600px] gap-16 px-6 pb-40 md:grid-cols-12 md:px-10">
+      <section className="mx-auto mt-16 grid max-w-[1600px] gap-16 px-6 pb-24 md:grid-cols-12 md:px-10">
         <div className="md:col-span-5 space-y-12">
           <Reveal>
             <p className="text-[10px] uppercase tracking-[0.4em] text-accent">Studio</p>

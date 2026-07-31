@@ -72,13 +72,13 @@ export function Footer() {
 
         <div className="relative overflow-hidden py-10">
           <div className="flex whitespace-nowrap animate-marquee text-[clamp(4rem,14vw,14rem)] font-display leading-none text-bone/90">
-            <span className="pr-16">Aalayas — Designing Spaces. Creating Experiences.</span>
-            <span className="pr-16">Aalayas — Designing Spaces. Creating Experiences.</span>
+            <span className="pr-16">Aalaya — Designing Spaces. Creating Experiences.</span>
+            <span className="pr-16">Aalaya — Designing Spaces. Creating Experiences.</span>
           </div>
         </div>
 
         <div className="flex flex-col items-start justify-between gap-4 border-t border-white/10 py-8 text-xs uppercase tracking-[0.3em] text-bone/50 md:flex-row md:items-center">
-          <p>© {new Date().getFullYear()} Aalayas Design Studio</p>
+          <p>© {new Date().getFullYear()} Aalaya Design Studio</p>
           <p>Crafted with intent, in India</p>
         </div>
       </div>

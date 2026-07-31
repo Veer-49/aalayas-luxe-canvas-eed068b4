@@ -88,6 +88,14 @@ export function Nav() {
                 {l.label}
               </Link>
             ))}
+            <button
+              type="button"
+              onClick={openConsultation}
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-xs uppercase tracking-[0.28em] text-cream transition hover:bg-accent hover:text-ink"
+            >
+              Get free consultation
+              <span aria-hidden>→</span>
+            </button>
           </div>
         </div>
       )}

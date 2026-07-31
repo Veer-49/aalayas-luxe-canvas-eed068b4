@@ -7,20 +7,20 @@ import { Counter } from "@/components/site/Counter";
 export const Route = createFileRoute("/why-us")({
   head: () => ({
     meta: [
-      { title: "Why Choose Aalayas — Interior Design Studio Mumbai | Our Difference" },
-      { name: "description", content: "Discover why clients choose Aalayas for interior design in Mumbai. Customized designs, premium quality execution, transparent communication, timely delivery, turnkey solutions, and experienced team." },
-      { name: "keywords", content: "why choose Aalayas, interior design advantages, best interior designer Mumbai, interior design quality, turnkey solutions benefits, interior design expertise" },
+      { title: "Why Choose Aalaya — Interior Design Studio Mumbai | Our Difference" },
+      { name: "description", content: "Discover why clients choose Aalaya for interior design in Mumbai. Customized designs, premium quality execution, transparent communication, timely delivery, turnkey solutions, and experienced team." },
+      { name: "keywords", content: "why choose Aalaya, interior design advantages, best interior designer Mumbai, interior design quality, turnkey solutions benefits, interior design expertise" },
       { name: "author", content: "Aalaya Designs & Interiors" },
       { name: "robots", content: "index, follow" },
-      { property: "og:title", content: "Why Choose Aalayas — Interior Design Studio Mumbai" },
-      { property: "og:description", content: "Six pillars that shape every Aalayas project — customized designs, premium quality execution, transparent communication, timely delivery, turnkey solutions, and experienced team." },
+      { property: "og:title", content: "Why Choose Aalaya — Interior Design Studio Mumbai" },
+      { property: "og:description", content: "Six pillars that shape every Aalaya project — customized designs, premium quality execution, transparent communication, timely delivery, turnkey solutions, and experienced team." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://aalayas.com/why-us" },
-      { property: "og:site_name", content: "Aalayas Design Studio" },
+      { property: "og:site_name", content: "Aalaya Design Studio" },
       { property: "og:image", content: "/og-why-us.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Why Choose Aalayas — Interior Design Studio Mumbai" },
-      { name: "twitter:description", content: "Six pillars that shape every Aalayas project — customized designs, premium quality execution, transparent communication, and more." },
+      { name: "twitter:title", content: "Why Choose Aalaya — Interior Design Studio Mumbai" },
+      { name: "twitter:description", content: "Six pillars that shape every Aalaya project — customized designs, premium quality execution, transparent communication, and more." },
       { name: "twitter:image", content: "/og-why-us.jpg" },
     ],
   }),
@@ -38,7 +38,7 @@ const pillars: Pillar[] = [
   {
     title: "Customized Designs",
     subtitle: "Designed Around Your Vision",
-    description: "Every client is unique, and every space deserves a personalized approach. At Aalayas Interiors, we create bespoke interior solutions that reflect your lifestyle, preferences, and functional needs. From space planning and material selection to furniture and lighting, every detail is thoughtfully curated to ensure your space feels elegant, practical, and truly yours.",
+    description: "Every client is unique, and every space deserves a personalized approach. At Aalaya Interiors, we create bespoke interior solutions that reflect your lifestyle, preferences, and functional needs. From space planning and material selection to furniture and lighting, every detail is thoughtfully curated to ensure your space feels elegant, practical, and truly yours.",
     highlights: ["Personalized design concepts", "Functional space planning", "Premium material selection", "Tailored to your lifestyle"],
   },
   {
@@ -83,32 +83,27 @@ function WhyUsPage() {
   return (
     <div>
       {/* HERO */}
-      <section className="mx-auto max-w-[1600px] px-6 pt-40 md:px-10 md:pt-56">
-        <div className="grid gap-12 md:grid-cols-12">
-          <div className="md:col-span-7">
-            <p className="text-xs uppercase tracking-[0.4em] text-accent">Why Aalaya</p>
-            <h1 className="mt-8 font-display text-[clamp(2.5rem,6vw,5rem)] leading-[0.9] text-ink">
-              <span className="whitespace-nowrap">Where Excellence</span>
-              <br />
-              <em className="not-italic text-accent whitespace-nowrap">Becomes Standard.</em>
-            </h1>
-            <Reveal delay={0.2}>
-              <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
-                Every space we create is guided by a clear set of principles that define how we design, collaborate, and deliver. They're not just values—they're the standards behind every successful project.
-              </p>
-            </Reveal>
+      <section className="relative overflow-hidden pt-24 md:pt-32 border-b border-accent/30">
+        <div className="mx-auto max-w-[1600px] px-6 md:px-10 pb-16">
+          <div className="grid gap-12 md:grid-cols-12">
+            <div className="md:col-span-7">
+              <p className="text-xs uppercase tracking-[0.4em] text-accent">Why Aalaya</p>
+              <h1 className="mt-8 font-display text-[clamp(2.5rem,6vw,5rem)] leading-[0.9] text-ink">
+                <span className="whitespace-nowrap">Where Excellence</span>
+                <br />
+                <em className="not-italic text-accent whitespace-nowrap">Becomes Standard.</em>
+              </h1>
+            </div>
           </div>
         </div>
       </section>
 
       {/* PILLARS — Expandable Accordion */}
-      <section className="mx-auto mt-32 max-w-[1600px] px-6 md:mt-48 md:px-10">
+      <section className="mx-auto mt-16 max-w-[1600px] px-6 md:px-10">
         <Reveal className="mb-20">
           <p className="text-xs uppercase tracking-[0.4em] text-accent">Our Approach</p>
           <h2 className="mt-6 font-display text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.95] text-ink">
-            Six pillars of
-            <br />
-            <em className="not-italic text-accent">excellence.</em>
+            Six pillars of <em className="not-italic text-accent">excellence.</em>
           </h2>
         </Reveal>
 
@@ -200,7 +195,7 @@ function WhyUsPage() {
       </section>
 
       {/* STATS */}
-      <section className="mx-auto mt-40 grid max-w-[1600px] gap-16 px-6 pb-40 md:grid-cols-4 md:px-10">
+      <section className="mx-auto mt-16 grid max-w-[1600px] gap-16 px-6 pb-24 md:grid-cols-4 md:px-10">
         {[
           { n: 189, s: "+", l: "Projects Completed" },
           { n: 100, s: "%", l: "Client Satisfaction" },

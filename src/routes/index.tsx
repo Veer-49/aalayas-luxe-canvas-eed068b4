@@ -32,19 +32,19 @@ import { ProjectsSlider } from "@/components/site/ProjectsSlider";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Aalayas — Luxury Interior Design Studio Mumbai | Residential & Commercial Interiors" },
-      { name: "description", content: "Aalayas Design Studio Mumbai - Premium interior design services for residences, villas, offices, retail, and healthcare spaces. 16+ years experience in turnkey interior solutions with 100% client satisfaction." },
-      { name: "keywords", content: "interior design Mumbai, luxury interiors, residential interior design, commercial interiors, turnkey interior solutions, villa design, office interior design, retail interiors, healthcare interior design, Aalayas Design Studio, interior designer Mumbai" },
+      { title: "Aalaya — Luxury Interior Design Studio Mumbai | Residential & Commercial Interiors" },
+      { name: "description", content: "Aalaya Design Studio Mumbai - Premium interior design services for residences, villas, offices, retail, and healthcare spaces. 16+ years experience in turnkey interior solutions with 100% client satisfaction." },
+      { name: "keywords", content: "interior design Mumbai, luxury interiors, residential interior design, commercial interiors, turnkey interior solutions, villa design, office interior design, retail interiors, healthcare interior design, Aalaya Design Studio, interior designer Mumbai" },
       { name: "author", content: "Aalaya Designs & Interiors" },
       { name: "robots", content: "index, follow" },
-      { property: "og:title", content: "Aalayas — Luxury Interior Design Studio Mumbai" },
+      { property: "og:title", content: "Aalaya — Luxury Interior Design Studio Mumbai" },
       { property: "og:description", content: "Premium interior design services for residences, villas, offices, retail, and healthcare spaces in Mumbai. 16+ years of excellence." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://aalayainteriors.com" },
-      { property: "og:site_name", content: "Aalayas Design Studio" },
+      { property: "og:site_name", content: "Aalaya Design Studio" },
       { property: "og:image", content: "/og-home.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Aalayas — Luxury Interior Design Studio Mumbai" },
+      { name: "twitter:title", content: "Aalaya — Luxury Interior Design Studio Mumbai" },
       { name: "twitter:description", content: "Premium interior design services for residences, villas, offices, retail, and healthcare spaces in Mumbai." },
       { name: "twitter:image", content: "/og-home.jpg" },
     ],
@@ -134,14 +134,14 @@ function Home() {
         <div className="absolute inset-0 bg-gradient-to-r from-ink/60 via-transparent to-transparent" />
         <div className="absolute inset-0 grain opacity-40" />
 
-        <div className="relative mx-auto flex min-h-[100svh] max-w-[1600px] flex-col justify-end px-6 pb-16 pt-40 md:px-10 md:pb-24">
+        <div className="relative mx-auto flex min-h-[100svh] max-w-[1800px] flex-col justify-end px-6 pb-40 pt-40 md:px-10 md:pb-48">
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.8 }}
             className="text-[10px] uppercase tracking-[0.5em] text-accent"
           >
-            Aalayas Interiors — Est. 2010 · Mumbai
+            Aalaya Interiors — Est. 2010 · Mumbai
           </motion.p>
 
           <h1 className="mt-8 max-w-[18ch] font-display text-[clamp(2.75rem,9vw,9.5rem)] leading-[0.95] text-bone text-balance">
@@ -207,7 +207,7 @@ function Home() {
       </section>
 
       {/* INTRO */}
-      <section className="mx-auto max-w-[1600px] px-6 py-32 md:px-10 md:py-48">
+      <section className="mx-auto max-w-[1600px] px-6 py-16 md:px-10 md:py-24">
         <div className="grid gap-16 md:grid-cols-12">
           <Reveal className="md:col-span-4">
             <p className="text-xs uppercase tracking-[0.4em] text-accent">The Studio</p>
@@ -263,7 +263,7 @@ function Home() {
 
       {/* SERVICES */}
       <section className="relative bg-ink text-bone">
-        <div className="mx-auto max-w-[1600px] px-6 py-32 md:px-10 md:py-48">
+        <div className="mx-auto max-w-[1600px] px-6 py-16 md:px-10 md:py-24">
           <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
             <Reveal>
               <p className="text-xs uppercase tracking-[0.4em] text-accent">Featured Services</p>
@@ -312,7 +312,7 @@ function Home() {
       </section>
 
       {/* FEATURED PROJECTS */}
-      <section className="mx-auto max-w-[1600px] px-6 py-32 md:px-10 md:py-48">
+      <section className="mx-auto max-w-[1600px] px-6 py-16 md:px-10 md:py-24">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <Reveal>
             <p className="text-xs uppercase tracking-[0.4em] text-accent">Selected Work</p>
@@ -335,7 +335,7 @@ function Home() {
       <ProcessHorizontal />
 
       {/* STATS */}
-      <section className="mx-auto max-w-[1600px] px-6 py-32 md:px-10 md:py-48">
+      <section className="mx-auto max-w-[1600px] px-6 py-16 md:px-10 md:py-24">
         <div className="grid gap-16 text-center md:grid-cols-4 md:text-left">
           {[
             { n: 189, s: "+", l: "Projects delivered" },
@@ -355,7 +355,7 @@ function Home() {
       </section>
 
       {/* TESTIMONIALS */}
-      <section className="bg-ink py-32 text-bone md:py-48">
+      <section className="bg-ink py-16 text-bone md:py-24">
         <div className="mx-auto max-w-[1600px] px-6 md:px-10">
           <Reveal>
             <p className="text-xs uppercase tracking-[0.4em] text-accent">Client voice</p>
@@ -417,7 +417,7 @@ function Home() {
       <section className="relative overflow-hidden">
         <img src={cta} alt="Marble staircase with gold chandelier" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-ink/40" />
-        <div className="relative mx-auto flex max-w-[1600px] flex-col items-start gap-10 px-6 py-40 md:px-10 md:py-56">
+        <div className="relative mx-auto flex max-w-[1600px] flex-col items-start gap-10 px-6 py-16 md:px-10 md:py-24">
           <Reveal>
             <p className="text-xs uppercase tracking-[0.4em] text-accent">Ready when you are</p>
           </Reveal>
