@@ -28,7 +28,8 @@ export function Footer() {
                 <li><Link to="/about" className="hover:text-accent">Studio</Link></li>
                 <li><Link to="/services" className="hover:text-accent">Services</Link></li>
                 <li><Link to="/portfolio" search={{ category: undefined }} className="hover:text-accent">Portfolio</Link></li>
-                <li><Link to="/why-us" className="hover:text-accent">Why Aalayas</Link></li>
+                <li><Link to="/why-us" className="hover:text-accent">Why Aalaya</Link></li>
+                <li><Link to="/contact" search={{ scrollTo: undefined }} className="hover:text-accent">Contact</Link></li>
               </ul>
             </div>
             <div>

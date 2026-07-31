@@ -8,7 +8,7 @@ const links = [
   { to: "/about", label: "Studio" },
   { to: "/services", label: "Services" },
   { to: "/portfolio", label: "Portfolio" },
-  { to: "/why-us", label: "Why Aalayas" },
+  { to: "/why-us", label: "Why Aalaya" },
   { to: "/contact", label: "Contact" },
 ] as const;
 

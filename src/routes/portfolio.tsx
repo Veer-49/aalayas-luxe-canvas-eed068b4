@@ -18,6 +18,17 @@ import r14 from "@/assets/residential/14.jpeg";
 import r15 from "@/assets/residential/15.jpeg";
 import r16 from "@/assets/residential/16.jpeg";
 import r17 from "@/assets/residential/17.jpeg";
+import r18 from "@/assets/residential/18.jpeg";
+import r19 from "@/assets/residential/19.jpeg";
+import r20 from "@/assets/residential/20.jpeg";
+import r21 from "@/assets/residential/21.jpeg";
+import r22 from "@/assets/residential/22.jpeg";
+import r23 from "@/assets/residential/23.jpeg";
+import r24 from "@/assets/residential/24.jpeg";
+import r25 from "@/assets/residential/25.jpeg";
+import r26 from "@/assets/residential/26.jpeg";
+import r27 from "@/assets/residential/27.jpeg";
+import r28 from "@/assets/residential/28.jpeg";
 import c1 from "@/assets/commercial/1.jpeg";
 import c2 from "@/assets/commercial/2.jpeg";
 import c3 from "@/assets/commercial/3.jpeg";
@@ -40,6 +51,11 @@ import c19 from "@/assets/commercial/19.jpeg";
 import c20 from "@/assets/commercial/20.jpeg";
 import c21 from "@/assets/commercial/21.jpeg";
 import c22 from "@/assets/commercial/22.jpeg";
+import c23 from "@/assets/commercial/23.jpeg";
+import c24 from "@/assets/commercial/24.jpeg";
+import c25 from "@/assets/commercial/25.jpeg";
+import c26 from "@/assets/commercial/26.jpeg";
+import c27 from "@/assets/commercial/27.jpeg";
 
 export const Route = createFileRoute("/portfolio")({
   validateSearch: (search: Record<string, unknown>) => {
@@ -119,6 +135,22 @@ const works: readonly Work[] = [
   { img: c19, title: "Commercial Project 19", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: c20, title: "Commercial Project 20", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: c21, title: "Commercial Project 21", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: r18, title: "Residential Project 18", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: c23, title: "Commercial Project 23", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: r19, title: "Residential Project 19", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: c24, title: "Commercial Project 24", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: r20, title: "Residential Project 20", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: c25, title: "Commercial Project 25", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: r21, title: "Residential Project 21", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: c26, title: "Commercial Project 26", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: r22, title: "Residential Project 22", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: c27, title: "Commercial Project 27", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: r23, title: "Residential Project 23", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: r24, title: "Residential Project 24", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: r25, title: "Residential Project 25", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: r26, title: "Residential Project 26", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: r27, title: "Residential Project 27", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: r28, title: "Residential Project 28", cat: "Residential", loc: "Mumbai", year: "2024" },
 ];
 
 function PortfolioPage() {

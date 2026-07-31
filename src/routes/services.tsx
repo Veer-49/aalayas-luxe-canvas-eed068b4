@@ -7,7 +7,11 @@ import residential from "@/assets/home/residential.png";
 import commercial from "@/assets/home/commercial.png";
 import retail from "@/assets/home/retail.png";
 import healthcare from "@/assets/home/healthcare.png";
-import trunkey from "@/assets/home/trunkey.png";
+import execution from "@/assets/home/execution.png";
+import r28 from "@/assets/residential/28.jpeg";
+import c15 from "@/assets/commercial/15.jpeg";
+import c25 from "@/assets/commercial/25.jpeg";
+import c26 from "@/assets/commercial/26.jpeg";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -38,35 +42,35 @@ const services = [
     title: "Residential Interiors",
     description: "We design homes that reflect your lifestyle while balancing aesthetics, comfort, and functionality. From contemporary apartments to luxurious villas, every space is thoughtfully planned and meticulously crafted to create a home that feels timeless.",
     services: ["Apartments", "Villas", "Bedrooms", "Living Rooms", "Modular Kitchens", "Dining Areas", "Home Offices", "Space Planning"],
-    image: residential
+    image: r28
   },
   {
     id: "02",
     title: "Commercial Interiors",
     description: "We create inspiring workplaces that enhance productivity, strengthen brand identity, and deliver exceptional user experiences. Every commercial space is designed to combine efficiency, flexibility, and sophisticated aesthetics.",
     services: ["Corporate Offices", "Co-working Spaces", "Executive Cabins", "Conference Rooms", "Reception Areas", "Workstations", "Collaborative Spaces"],
-    image: commercial
+    image: c25
   },
   {
     id: "03",
     title: "Retail Interiors",
     description: "Our retail designs transform stores into engaging customer experiences. By combining strategic layouts, premium finishes, and brand-focused interiors, we create environments that attract customers and encourage meaningful interactions.",
     services: ["Retail Stores", "Luxury Showrooms", "Brand Experience Centres", "Display Spaces", "Product Showcase Areas", "Customer Lounges"],
-    image: retail
+    image: c15
   },
   {
     id: "04",
     title: "Healthcare Interiors",
     description: "We design healthcare environments that prioritize patient comfort, operational efficiency, and regulatory standards. Every space is carefully planned to create a calm, hygienic, and functional experience for patients, staff, and visitors.",
     services: ["Clinics", "Diagnostic Centres", "Hospitals", "MRI & Imaging Facilities", "Consultation Rooms", "Waiting Areas", "Reception Spaces"],
-    image: healthcare
+    image: c26
   },
   {
     id: "05",
     title: "Turnkey Execution",
     description: "From concept to completion, our turnkey execution service manages every aspect of your interior project under one roof. We coordinate planning, procurement, construction, and final installation to ensure exceptional quality, timely delivery, and a seamless client experience.",
     services: ["Civil Work", "Carpentry", "Electrical Work", "Plumbing", "False Ceiling", "Painting & Finishes", "Custom Furniture", "Site Supervision", "Project Management", "Final Styling & Handover"],
-    image: trunkey
+    image: execution
   }
 ];
 

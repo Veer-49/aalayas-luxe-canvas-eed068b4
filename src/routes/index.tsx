@@ -8,7 +8,8 @@ import hero3 from "@/assets/home/3.png";
 import hero4 from "@/assets/home/4.png";
 import cta from "@/assets/cta-bg.jpg";
 import studio from "@/assets/studio.jpg";
-import aboutHome from "@/assets/home/about.png";
+import aboutHome from "@/assets/home/1.png";
+import aboutSmall from "@/assets/home/3.png";
 import residential from "@/assets/home/residential.png";
 import commercial from "@/assets/home/commercial.png";
 import retail from "@/assets/home/retail.png";
@@ -16,9 +17,13 @@ import healthcare from "@/assets/home/healthcare.png";
 import r2 from "@/assets/residential/2.jpeg";
 import r4 from "@/assets/residential/4.jpeg";
 import r7 from "@/assets/residential/7.jpeg";
+import r28 from "@/assets/residential/28.jpeg";
 import c7 from "@/assets/commercial/7.jpeg";
 import c11 from "@/assets/commercial/11.jpeg";
+import c15 from "@/assets/commercial/15.jpeg";
 import c17 from "@/assets/commercial/17.jpeg";
+import c25 from "@/assets/commercial/25.jpeg";
+import c26 from "@/assets/commercial/26.jpeg";
 import { Reveal, SplitWords } from "@/components/site/Reveal";
 import { Counter } from "@/components/site/Counter";
 import { ProcessHorizontal } from "@/components/site/ProcessHorizontal";
@@ -48,10 +53,10 @@ export const Route = createFileRoute("/")({
 });
 
 const services = [
-  { n: "01", title: "Residential", desc: "Sanctuaries composed for the way you live — apartments, villas, penthouses.", img: residential },
-  { n: "02", title: "Commercial", desc: "Workspaces, retail and hospitality shaped for brand and behaviour.", img: commercial },
-  { n: "03", title: "Retail", desc: "Immersive brand experiences — boutiques, showrooms, and flagship stores.", img: retail },
-  { n: "04", title: "Healthcare", desc: "Structural refinement, façade language, spatial choreography.", img: healthcare },
+  { n: "01", title: "Residential", desc: "Sanctuaries composed for the way you live — apartments, villas, penthouses.", img: r28 },
+  { n: "02", title: "Commercial", desc: "Workspaces, retail and hospitality shaped for brand and behaviour.", img: c25 },
+  { n: "03", title: "Retail", desc: "Immersive brand experiences — boutiques, showrooms, and flagship stores.", img: c15 },
+  { n: "04", title: "Healthcare", desc: "Structural refinement, façade language, spatial choreography.", img: c26 },
 ];
 
 const projects = [
@@ -209,7 +214,7 @@ function Home() {
             <div className="mt-4 h-px w-16 bg-ink/30" />
             <div className="mt-6 relative">
               <img src={aboutHome} alt="Project" className="relative z-10 w-full h-72 rounded-lg object-cover" />
-              <img src={studio} alt="Studio" className="absolute -bottom-4 -right-4 z-20 w-3/5 rounded-lg object-cover shadow-xl" />
+              <img src={aboutSmall} alt="Studio" className="absolute -bottom-4 -right-4 z-20 w-3/5 rounded-lg object-cover shadow-xl" />
             </div>
           </Reveal>
           <div className="md:col-span-8">
@@ -218,7 +223,7 @@ function Home() {
                 About Aalaya Designs & Interiors
               </h2>
               <p className="mt-6 text-base leading-relaxed text-ink/80 md:text-lg">
-                We are a Mumbai-based interior design and turnkey execution firm with 16 years of expertise, specializing in creating exceptional spaces that inspire.
+                Aalaya Designs & Interiors, led by Manali Kamath and Vijay Gohil, is a Mumbai-based interior design and turnkey execution firm with 16 years of expertise, specializing in creating exceptional spaces that inspire.
               </p>
               <p className="mt-4 text-base leading-relaxed text-ink/80 md:text-lg">
                 With a commitment to excellence and a deep understanding of design principles, we transform visions into reality. From concept to handover, we manage every detail with precision and creativity, ensuring your space reflects your unique identity and aspirations.
