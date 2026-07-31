@@ -12,7 +12,7 @@ export const Route = createFileRoute("/terms")({
       { property: "og:title", content: "Terms & Conditions — Aalaya Interior Design Mumbai" },
       { property: "og:description", content: "Our terms and conditions for interior design services including payments, warranties, and project policies." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://aalayas.com/terms" },
+      { property: "og:url", content: "https://aalaya.com/terms" },
       { property: "og:site_name", content: "Aalaya Design Studio" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:title", content: "Terms & Conditions — Aalaya Interior Design Mumbai" },

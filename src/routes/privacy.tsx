@@ -12,7 +12,7 @@ export const Route = createFileRoute("/privacy")({
       { property: "og:title", content: "Privacy Policy — Aalaya Interior Design Mumbai" },
       { property: "og:description", content: "Our privacy policy and data protection practices for interior design services." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://aalayas.com/privacy" },
+      { property: "og:url", content: "https://aalaya.com/privacy" },
       { property: "og:site_name", content: "Aalaya Design Studio" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:title", content: "Privacy Policy — Aalaya Interior Design Mumbai" },

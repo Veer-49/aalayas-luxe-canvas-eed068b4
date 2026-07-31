@@ -15,7 +15,7 @@ export const Route = createFileRoute("/faq")({
       { property: "og:title", content: "FAQ — Aalaya Interior Design Mumbai" },
       { property: "og:description", content: "Find answers to common questions about our interior design services, process, and pricing." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://aalayas.com/faq" },
+      { property: "og:url", content: "https://aalaya.com/faq" },
       { property: "og:site_name", content: "Aalaya Design Studio" },
       { property: "og:image", content: "/og-faq.jpg" },
       { name: "twitter:card", content: "summary_large_image" },

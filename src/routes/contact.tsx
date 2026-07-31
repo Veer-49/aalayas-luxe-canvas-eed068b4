@@ -19,7 +19,7 @@ export const Route = createFileRoute("/contact")({
       { property: "og:title", content: "Contact Aalaya — Interior Design Studio Mumbai" },
       { property: "og:description", content: "Book a consultation with Aalaya Design Studio. Visit our Borivali West studio or call +91 99200 57794." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://aalayas.com/contact" },
+      { property: "og:url", content: "https://aalaya.com/contact" },
       { property: "og:site_name", content: "Aalaya Design Studio" },
       { property: "og:image", content: "/og-contact.jpg" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -32,7 +32,7 @@ export const Route = createFileRoute("/about")({
 
       { property: "og:type", content: "website" },
 
-      { property: "og:url", content: "https://aalayas.com/about" },
+      { property: "og:url", content: "https://aalaya.com/about" },
 
       { property: "og:site_name", content: "Aalaya Design Studio" },
 

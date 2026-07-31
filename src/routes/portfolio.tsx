@@ -73,7 +73,7 @@ export const Route = createFileRoute("/portfolio")({
       { property: "og:title", content: "Portfolio — Aalaya Interior Design Mumbai" },
       { property: "og:description", content: "A curated archive of 189+ Aalaya interior design projects including residential, commercial, retail, and healthcare spaces." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://aalayas.com/portfolio" },
+      { property: "og:url", content: "https://aalaya.com/portfolio" },
       { property: "og:site_name", content: "Aalaya Design Studio" },
       { property: "og:image", content: "/og-portfolio.jpg" },
       { name: "twitter:card", content: "summary_large_image" },

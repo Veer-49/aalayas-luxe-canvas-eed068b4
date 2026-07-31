@@ -7,7 +7,7 @@ const EMAILJS_SERVICE_ID = "service_4350cep";
 const EMAILJS_PUBLIC_KEY = "vKOZOWtPD8KNYvH4G";
 const EMAILJS_TEMPLATE_CONTACT = "template_6x2eqpp"; // studio notification
 const EMAILJS_TEMPLATE_AUTOREPLY = "template_937j3uv"; // reply to user
-const STUDIO_EMAIL = "aAalayainteriors@gmail.com";
+const STUDIO_EMAIL = "aalayainteriors@gmail.com";
 
 export type ConsultationFormProps = {
   variant?: "page" | "dialog";
@@ -58,6 +58,7 @@ export function ConsultationForm({ variant = "page", onSubmitted }: Consultation
       budget: budget || "—",
       message: message || "—",
       time: new Date().toLocaleString(),
+      year: new Date().getFullYear().toString(),
     };
 
     setStatus("sending");

@@ -71,8 +71,10 @@
     .detail-row {
       display: flex;
       justify-content: space-between;
-      padding: 10px 0;
+      padding: 12px 0;
       border-bottom: 1px solid #e0ddd5;
+      gap: 30px;
+      align-items: flex-start;
     }
     .detail-row:last-child {
       border-bottom: none;
@@ -87,6 +89,9 @@
       font-size: 14px;
       color: #1a1a1a;
       font-weight: 500;
+      text-align: right;
+      word-break: break-word;
+      flex-shrink: 0;
     }
     .cta-button {
       display: inline-block;
@@ -136,7 +141,7 @@
 <body>
   <div class="container">
     <div class="header">
-      <h1>AALAYAS INTERIORS</h1>
+      <h1>AALAYA INTERIORS</h1>
       <p>Where Vision Meets Timeless Design</p>
     </div>
     
@@ -178,19 +183,19 @@
       </div>
       
       <div style="text-align: center;">
-        <a href="https://aalayasinteriors.com/portfolio" class="cta-button">View Our Portfolio</a>
+        <a href="https://aalayainteriors.com/portfolio" class="cta-button">View Our Portfolio</a>
       </div>
 
       <div class="contact-info">
         <p><strong>Need immediate assistance?</strong></p>
         <p>Email us at <a href="mailto:aalayainteriors@gmail.com">aalayainteriors@gmail.com</a></p>
-        <p>Call us at <a href="tel:+919876543210">+91 98765 43210</a></p>
+        <p>Call us at <a href="tel:+919920057794">+91 99200 57794</a></p>
       </div>
     </div>
 
     <div class="footer">
-      <p>&copy; 2024 Aalaya Interiors. All rights reserved.</p>
-      <p><a href="https://aalayasinteriors.com">aalayasinteriors.com</a> | Mumbai, India</p>
+      <p>&copy; {{year}} Aalaya Interiors. All rights reserved.</p>
+      <p><a href="https://aalayainteriors.com">aalayainteriors.com</a> | Mumbai, India</p>
     </div>
   </div>
 </body>

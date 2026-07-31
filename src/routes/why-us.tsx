@@ -15,7 +15,7 @@ export const Route = createFileRoute("/why-us")({
       { property: "og:title", content: "Why Choose Aalaya — Interior Design Studio Mumbai" },
       { property: "og:description", content: "Six pillars that shape every Aalaya project — customized designs, premium quality execution, transparent communication, timely delivery, turnkey solutions, and experienced team." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://aalayas.com/why-us" },
+      { property: "og:url", content: "https://aalaya.com/why-us" },
       { property: "og:site_name", content: "Aalaya Design Studio" },
       { property: "og:image", content: "/og-why-us.jpg" },
       { name: "twitter:card", content: "summary_large_image" },

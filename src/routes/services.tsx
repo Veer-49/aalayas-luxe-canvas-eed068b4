@@ -24,7 +24,7 @@ export const Route = createFileRoute("/services")({
       { property: "og:title", content: "Services — Aalaya Interior Design Mumbai" },
       { property: "og:description", content: "From concept to keys — residential, commercial, retail, healthcare and turnkey interior design services." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://aalayas.com/services" },
+      { property: "og:url", content: "https://aalaya.com/services" },
       { property: "og:site_name", content: "Aalaya Design Studio" },
       { property: "og:image", content: "/og-services.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
