@@ -44,7 +44,7 @@ export function Footer() {
               <p className="text-[10px] uppercase tracking-[0.35em] text-bone/50">Studio</p>
               <ul className="mt-5 space-y-2 text-sm text-bone/80">
                 <li>Vishnu Apartment, A 101, LT Rd, Babhai Naka, Borivali West, Mumbai, Maharashtra 400092</li>
-                <li>Mon — Sat · 10:00 — 19:00</li>
+                <li>Mon — Sat · 11:00 — 18:00</li>
               </ul>
             </div>
             <div>

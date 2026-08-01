@@ -71,7 +71,7 @@ function ContactPage() {
           </Reveal>
           <Reveal delay={0.15}>
             <p className="text-[10px] uppercase tracking-[0.4em] text-accent">Studio hours</p>
-            <p className="mt-4 text-lg text-ink">Monday — Saturday · 10:00 — 19:00</p>
+            <p className="mt-4 text-lg text-ink">Monday — Saturday · 11:00 — 18:00</p>
             <p className="mt-1 text-sm text-muted-foreground">Sunday by appointment.</p>
           </Reveal>
           <Reveal delay={0.2}>

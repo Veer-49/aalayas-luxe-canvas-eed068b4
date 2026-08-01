@@ -12,6 +12,7 @@ import r28 from "@/assets/residential/28.jpeg";
 import c15 from "@/assets/commercial/15.jpeg";
 import c25 from "@/assets/commercial/25.jpeg";
 import c26 from "@/assets/commercial/26.jpeg";
+import c6 from "@/assets/commercial/6.jpeg";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -70,7 +71,7 @@ const services = [
     title: "Turnkey Execution",
     description: "From concept to completion, our turnkey execution service manages every aspect of your interior project under one roof. We coordinate planning, procurement, construction, and final installation to ensure exceptional quality, timely delivery, and a seamless client experience.",
     services: ["Civil Work", "Carpentry", "Electrical Work", "Plumbing", "False Ceiling", "Painting & Finishes", "Custom Furniture", "Site Supervision", "Project Management", "Final Styling & Handover"],
-    image: execution
+    image: c6
   }
 ];
 
