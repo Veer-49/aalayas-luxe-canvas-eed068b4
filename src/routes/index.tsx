@@ -14,9 +14,12 @@ import residential from "@/assets/home/residential.png";
 import commercial from "@/assets/home/commercial.png";
 import retail from "@/assets/home/retail.png";
 import healthcare from "@/assets/home/healthcare.png";
+import r1 from "@/assets/residential/1.jpeg";
 import r2 from "@/assets/residential/2.jpeg";
+import r3 from "@/assets/residential/3.jpeg";
 import r4 from "@/assets/residential/4.jpeg";
-import r7 from "@/assets/residential/7.jpeg";
+import r10 from "@/assets/residential/10.jpeg";
+import r11 from "@/assets/residential/11.jpeg";
 import r28 from "@/assets/residential/28.jpeg";
 import c7 from "@/assets/commercial/7.jpeg";
 import c11 from "@/assets/commercial/11.jpeg";
@@ -60,12 +63,17 @@ const services = [
 ];
 
 const projects = [
-  { img: r2, title: "Residential Project", tag: "Residential", category: "Residential" },
+  { img: r1, title: "Residential Project", tag: "Residential", category: "Residential" },
   { img: c7, title: "Commercial Project", tag: "Commercial", category: "Commercial" },
-  { img: r4, title: "Residential Project", tag: "Residential", category: "Residential" },
+  { img: r2, title: "Residential Project", tag: "Residential", category: "Residential" },
   { img: c11, title: "Commercial Project", tag: "Commercial", category: "Commercial" },
-  { img: r7, title: "Residential Project", tag: "Residential", category: "Residential" },
+  { img: r3, title: "Residential Project", tag: "Residential", category: "Residential" },
   { img: c17, title: "Commercial Project", tag: "Commercial", category: "Commercial" },
+  { img: r4, title: "Residential Project", tag: "Residential", category: "Residential" },
+  { img: c25, title: "Commercial Project", tag: "Commercial", category: "Commercial" },
+  { img: r10, title: "Residential Project", tag: "Residential", category: "Residential" },
+  { img: c26, title: "Commercial Project", tag: "Commercial", category: "Commercial" },
+  { img: r11, title: "Residential Project", tag: "Residential", category: "Residential" },
 ];
 
 
@@ -413,8 +421,8 @@ function Home() {
       </section>
 
       {/* CTA */}
-      <section className="relative overflow-hidden">
-        <img src={cta} alt="Marble staircase with gold chandelier" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+      <section className="relative overflow-hidden min-h-[60vh]">
+        <img src={r1} alt="Interior design project" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-ink/40" />
         <div className="relative mx-auto flex max-w-[1600px] flex-col items-start gap-10 px-6 py-16 md:px-10 md:py-24">
           <Reveal>

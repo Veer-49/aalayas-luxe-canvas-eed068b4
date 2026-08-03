@@ -6,10 +6,6 @@ import r1 from "@/assets/residential/1.jpeg";
 import r2 from "@/assets/residential/2.jpeg";
 import r3 from "@/assets/residential/3.jpeg";
 import r4 from "@/assets/residential/4.jpeg";
-import r5 from "@/assets/residential/5.jpeg";
-import r7 from "@/assets/residential/7.jpeg";
-import r8 from "@/assets/residential/8.jpeg";
-import r9 from "@/assets/residential/9.jpeg";
 import r10 from "@/assets/residential/10.jpeg";
 import r11 from "@/assets/residential/11.jpeg";
 import r14 from "@/assets/residential/14.jpeg";
@@ -96,41 +92,36 @@ const works: readonly Work[] = [
   { img: c5, title: "Commercial Project 5", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: r4, title: "Residential Project 4", cat: "Residential", loc: "Mumbai", year: "2024" },
   { img: c6, title: "Commercial Project 6", cat: "Commercial", loc: "Mumbai", year: "2024" },
-  { img: r5, title: "Residential Project 5", cat: "Residential", loc: "Mumbai", year: "2024" },
-  { img: c7, title: "Commercial Project 7", cat: "Commercial", loc: "Mumbai", year: "2024" },
-  { img: r7, title: "Residential Project 7", cat: "Residential", loc: "Mumbai", year: "2024" },
-  { img: c8, title: "Commercial Project 8", cat: "Commercial", loc: "Mumbai", year: "2024" },
-  { img: r8, title: "Residential Project 8", cat: "Residential", loc: "Mumbai", year: "2024" },
-  { img: c9, title: "Commercial Project 9", cat: "Commercial", loc: "Mumbai", year: "2024" },
-  { img: r9, title: "Residential Project 9", cat: "Residential", loc: "Mumbai", year: "2024" },
-  { img: c10, title: "Commercial Project 10", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: r10, title: "Residential Project 10", cat: "Residential", loc: "Mumbai", year: "2024" },
-  { img: c11, title: "Commercial Project 11", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c7, title: "Commercial Project 7", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: r11, title: "Residential Project 11", cat: "Residential", loc: "Mumbai", year: "2024" },
-  { img: c12, title: "Commercial Project 12", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c8, title: "Commercial Project 8", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: r14, title: "Residential Project 14", cat: "Residential", loc: "Mumbai", year: "2024" },
-  { img: c13, title: "Commercial Project 13", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c9, title: "Commercial Project 9", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: r15, title: "Residential Project 15", cat: "Residential", loc: "Mumbai", year: "2024" },
-  { img: c14, title: "Commercial Project 14", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c10, title: "Commercial Project 10", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: r17, title: "Residential Project 17", cat: "Residential", loc: "Mumbai", year: "2024" },
-  { img: c15, title: "Commercial Project 15", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c11, title: "Commercial Project 11", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: r19, title: "Residential Project 19", cat: "Residential", loc: "Mumbai", year: "2024" },
-  { img: c16, title: "Commercial Project 16", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c12, title: "Commercial Project 12", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: r20, title: "Residential Project 20", cat: "Residential", loc: "Mumbai", year: "2024" },
-  { img: c17, title: "Commercial Project 17", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c13, title: "Commercial Project 13", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: r21, title: "Residential Project 21", cat: "Residential", loc: "Mumbai", year: "2024" },
-  { img: c18, title: "Commercial Project 18", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c14, title: "Commercial Project 14", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: r23, title: "Residential Project 23", cat: "Residential", loc: "Mumbai", year: "2024" },
-  { img: c19, title: "Commercial Project 19", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c15, title: "Commercial Project 15", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: r24, title: "Residential Project 24", cat: "Residential", loc: "Mumbai", year: "2024" },
-  { img: c20, title: "Commercial Project 20", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c16, title: "Commercial Project 16", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: r25, title: "Residential Project 25", cat: "Residential", loc: "Mumbai", year: "2024" },
-  { img: c21, title: "Commercial Project 21", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c17, title: "Commercial Project 17", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: r26, title: "Residential Project 26", cat: "Residential", loc: "Mumbai", year: "2024" },
-  { img: c22, title: "Commercial Project 22", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c18, title: "Commercial Project 18", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: r27, title: "Residential Project 27", cat: "Residential", loc: "Mumbai", year: "2024" },
-  { img: c25, title: "Commercial Project 25", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c20, title: "Commercial Project 20", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: r28, title: "Residential Project 28", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: c21, title: "Commercial Project 21", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c22, title: "Commercial Project 22", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c25, title: "Commercial Project 25", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: c26, title: "Commercial Project 26", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: c27, title: "Commercial Project 27", cat: "Commercial", loc: "Mumbai", year: "2024" },
 ];
