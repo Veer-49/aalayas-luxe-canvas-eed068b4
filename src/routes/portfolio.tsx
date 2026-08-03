@@ -1,36 +1,29 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Reveal, SplitWords } from "@/components/site/Reveal";
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useTransform, PanInfo } from "framer-motion";
 import { useState, useEffect } from "react";
 import r1 from "@/assets/residential/1.jpeg";
 import r2 from "@/assets/residential/2.jpeg";
 import r3 from "@/assets/residential/3.jpeg";
 import r4 from "@/assets/residential/4.jpeg";
 import r5 from "@/assets/residential/5.jpeg";
-import r6 from "@/assets/residential/6.jpeg";
 import r7 from "@/assets/residential/7.jpeg";
 import r8 from "@/assets/residential/8.jpeg";
 import r9 from "@/assets/residential/9.jpeg";
 import r10 from "@/assets/residential/10.jpeg";
 import r11 from "@/assets/residential/11.jpeg";
-import r13 from "@/assets/residential/13.jpeg";
 import r14 from "@/assets/residential/14.jpeg";
 import r15 from "@/assets/residential/15.jpeg";
-import r16 from "@/assets/residential/16.jpeg";
 import r17 from "@/assets/residential/17.jpeg";
-import r18 from "@/assets/residential/18.jpeg";
 import r19 from "@/assets/residential/19.jpeg";
 import r20 from "@/assets/residential/20.jpeg";
 import r21 from "@/assets/residential/21.jpeg";
-import r22 from "@/assets/residential/22.jpeg";
 import r23 from "@/assets/residential/23.jpeg";
 import r24 from "@/assets/residential/24.jpeg";
 import r25 from "@/assets/residential/25.jpeg";
 import r26 from "@/assets/residential/26.jpeg";
 import r27 from "@/assets/residential/27.jpeg";
 import r28 from "@/assets/residential/28.jpeg";
-import c1 from "@/assets/commercial/1.jpeg";
-import c2 from "@/assets/commercial/2.jpeg";
 import c3 from "@/assets/commercial/3.jpeg";
 import c4 from "@/assets/commercial/4.jpeg";
 import c5 from "@/assets/commercial/5.jpeg";
@@ -51,8 +44,6 @@ import c19 from "@/assets/commercial/19.jpeg";
 import c20 from "@/assets/commercial/20.jpeg";
 import c21 from "@/assets/commercial/21.jpeg";
 import c22 from "@/assets/commercial/22.jpeg";
-import c23 from "@/assets/commercial/23.jpeg";
-import c24 from "@/assets/commercial/24.jpeg";
 import c25 from "@/assets/commercial/25.jpeg";
 import c26 from "@/assets/commercial/26.jpeg";
 import c27 from "@/assets/commercial/27.jpeg";
@@ -97,60 +88,51 @@ type Work = {
 };
 
 const works: readonly Work[] = [
-  { img: c13, title: "Commercial Project 13", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: r1, title: "Residential Project 1", cat: "Residential", loc: "Mumbai", year: "2024" },
-  { img: c14, title: "Commercial Project 14", cat: "Commercial", loc: "Mumbai", year: "2024" },
-  { img: r2, title: "Residential Project 2", cat: "Residential", loc: "Mumbai", year: "2024" },
-  { img: c22, title: "Commercial Project 22", cat: "Commercial", loc: "Mumbai", year: "2024" },
-  { img: r3, title: "Residential Project 3", cat: "Residential", loc: "Mumbai", year: "2024" },
-  { img: c6, title: "Commercial Project 6", cat: "Commercial", loc: "Mumbai", year: "2024" },
-  { img: r4, title: "Residential Project 4", cat: "Residential", loc: "Mumbai", year: "2024" },
-  { img: c2, title: "Commercial Project 2", cat: "Commercial", loc: "Mumbai", year: "2024" },
-  { img: r5, title: "Residential Project 5", cat: "Residential", loc: "Mumbai", year: "2024" },
-  { img: c8, title: "Commercial Project 8", cat: "Commercial", loc: "Mumbai", year: "2024" },
-  { img: r6, title: "Residential Project 6", cat: "Residential", loc: "Mumbai", year: "2024" },
-  { img: c5, title: "Commercial Project 5", cat: "Commercial", loc: "Mumbai", year: "2024" },
-  { img: r7, title: "Residential Project 7", cat: "Residential", loc: "Mumbai", year: "2024" },
-  { img: c1, title: "Commercial Project 1", cat: "Commercial", loc: "Mumbai", year: "2024" },
-  { img: r8, title: "Residential Project 8", cat: "Residential", loc: "Mumbai", year: "2024" },
   { img: c3, title: "Commercial Project 3", cat: "Commercial", loc: "Mumbai", year: "2024" },
-  { img: r9, title: "Residential Project 9", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: r2, title: "Residential Project 2", cat: "Residential", loc: "Mumbai", year: "2024" },
   { img: c4, title: "Commercial Project 4", cat: "Commercial", loc: "Mumbai", year: "2024" },
-  { img: r10, title: "Residential Project 10", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: r3, title: "Residential Project 3", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: c5, title: "Commercial Project 5", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: r4, title: "Residential Project 4", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: c6, title: "Commercial Project 6", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: r5, title: "Residential Project 5", cat: "Residential", loc: "Mumbai", year: "2024" },
   { img: c7, title: "Commercial Project 7", cat: "Commercial", loc: "Mumbai", year: "2024" },
-  { img: r11, title: "Residential Project 11", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: r7, title: "Residential Project 7", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: c8, title: "Commercial Project 8", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: r8, title: "Residential Project 8", cat: "Residential", loc: "Mumbai", year: "2024" },
   { img: c9, title: "Commercial Project 9", cat: "Commercial", loc: "Mumbai", year: "2024" },
-  { img: r13, title: "Residential Project 13", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: r9, title: "Residential Project 9", cat: "Residential", loc: "Mumbai", year: "2024" },
   { img: c10, title: "Commercial Project 10", cat: "Commercial", loc: "Mumbai", year: "2024" },
-  { img: r14, title: "Residential Project 14", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: r10, title: "Residential Project 10", cat: "Residential", loc: "Mumbai", year: "2024" },
   { img: c11, title: "Commercial Project 11", cat: "Commercial", loc: "Mumbai", year: "2024" },
-  { img: r15, title: "Residential Project 15", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: r11, title: "Residential Project 11", cat: "Residential", loc: "Mumbai", year: "2024" },
   { img: c12, title: "Commercial Project 12", cat: "Commercial", loc: "Mumbai", year: "2024" },
-  { img: r16, title: "Residential Project 16", cat: "Residential", loc: "Mumbai", year: "2024" },
-  { img: c15, title: "Commercial Project 15", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: r14, title: "Residential Project 14", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: c13, title: "Commercial Project 13", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: r15, title: "Residential Project 15", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: c14, title: "Commercial Project 14", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: r17, title: "Residential Project 17", cat: "Residential", loc: "Mumbai", year: "2024" },
-  { img: c16, title: "Commercial Project 16", cat: "Commercial", loc: "Mumbai", year: "2024" },
-  { img: c17, title: "Commercial Project 17", cat: "Commercial", loc: "Mumbai", year: "2024" },
-  { img: c18, title: "Commercial Project 18", cat: "Commercial", loc: "Mumbai", year: "2024" },
-  { img: c19, title: "Commercial Project 19", cat: "Commercial", loc: "Mumbai", year: "2024" },
-  { img: c20, title: "Commercial Project 20", cat: "Commercial", loc: "Mumbai", year: "2024" },
-  { img: c21, title: "Commercial Project 21", cat: "Commercial", loc: "Mumbai", year: "2024" },
-  { img: r18, title: "Residential Project 18", cat: "Residential", loc: "Mumbai", year: "2024" },
-  { img: c23, title: "Commercial Project 23", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c15, title: "Commercial Project 15", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: r19, title: "Residential Project 19", cat: "Residential", loc: "Mumbai", year: "2024" },
-  { img: c24, title: "Commercial Project 24", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c16, title: "Commercial Project 16", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: r20, title: "Residential Project 20", cat: "Residential", loc: "Mumbai", year: "2024" },
-  { img: c25, title: "Commercial Project 25", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c17, title: "Commercial Project 17", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: r21, title: "Residential Project 21", cat: "Residential", loc: "Mumbai", year: "2024" },
-  { img: c26, title: "Commercial Project 26", cat: "Commercial", loc: "Mumbai", year: "2024" },
-  { img: r22, title: "Residential Project 22", cat: "Residential", loc: "Mumbai", year: "2024" },
-  { img: c27, title: "Commercial Project 27", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c18, title: "Commercial Project 18", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: r23, title: "Residential Project 23", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: c19, title: "Commercial Project 19", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: r24, title: "Residential Project 24", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: c20, title: "Commercial Project 20", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: r25, title: "Residential Project 25", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: c21, title: "Commercial Project 21", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: r26, title: "Residential Project 26", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: c22, title: "Commercial Project 22", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: r27, title: "Residential Project 27", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: c25, title: "Commercial Project 25", cat: "Commercial", loc: "Mumbai", year: "2024" },
   { img: r28, title: "Residential Project 28", cat: "Residential", loc: "Mumbai", year: "2024" },
+  { img: c26, title: "Commercial Project 26", cat: "Commercial", loc: "Mumbai", year: "2024" },
+  { img: c27, title: "Commercial Project 27", cat: "Commercial", loc: "Mumbai", year: "2024" },
 ];
 
 function PortfolioPage() {
@@ -177,6 +159,24 @@ function PortfolioPage() {
     if (currentIndex < list.length - 1) {
       setSelectedImage(list[currentIndex + 1].img);
     }
+  };
+
+  // Handle keyboard navigation
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (!selectedImage) return;
+      if (e.key === "ArrowLeft") goToPrevious();
+      if (e.key === "ArrowRight") goToNext();
+      if (e.key === "Escape") setSelectedImage(null);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedImage, currentIndex]);
+
+  const x = useMotionValue(0);
+  const handleDragEnd = (event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+    if (info.offset.x > 100) goToPrevious();
+    if (info.offset.x < -100) goToNext();
   };
 
   return (
@@ -219,9 +219,15 @@ function PortfolioPage() {
               className="group relative overflow-hidden rounded-3xl bg-muted"
             >
               <div className="aspect-[4/5] relative">
-                <img src={w.img} alt={w.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1400ms] group-hover:scale-[1.06]" />
                 <button
                   onClick={() => setSelectedImage(w.img)}
+                  className="absolute inset-0 w-full h-full"
+                  aria-label="View full size"
+                >
+                  <img src={w.img} alt={w.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1400ms] group-hover:scale-[1.06]" />
+                </button>
+                <button
+                  onClick={(e) => { e.stopPropagation(); setSelectedImage(w.img); }}
                   className="absolute right-2 top-2 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-ink opacity-0 transition group-hover:opacity-100 hover:bg-white"
                   aria-label="View full size"
                 >
@@ -270,8 +276,13 @@ function PortfolioPage() {
             animate={{ scale: 1 }}
             src={selectedImage}
             alt="Full size"
-            className="max-h-[90vh] max-w-[90vw] object-contain"
+            className="max-h-[90vh] max-w-[90vw] object-contain cursor-grab active:cursor-grabbing"
             onClick={(e) => e.stopPropagation()}
+            drag="x"
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.2}
+            style={{ x }}
+            onDragEnd={handleDragEnd}
           />
 
           {currentIndex < list.length - 1 && (

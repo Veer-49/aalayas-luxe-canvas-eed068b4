@@ -48,8 +48,8 @@
   /* Aalaya palette */
   --bone: oklch(0.955 0.012 82);       /* #F5F1EB */
   --cream: oklch(0.99 0.004 90);        /* off-white */
-  --ink: oklch(0.19 0.005 60);          /* #171717 */
-  --text: oklch(0.28 0.006 60);         /* #2B2B2B */
+  --ink: #0B143D;                       /* #0B143D */
+  --text: #0B143D;                      /* #0B143D */
   --gold: oklch(0.75 0.09 74);          /* #C8A97E */
   --gold-warm: oklch(0.68 0.12 60);
 

@@ -144,7 +144,7 @@ function Home() {
             Aalaya Interiors — Est. 2010 · Mumbai
           </motion.p>
 
-          <h1 className="mt-8 max-w-[18ch] font-display text-[clamp(2.75rem,9vw,9.5rem)] leading-[0.95] text-bone text-balance">
+          <h1 className="mt-8 max-w-[18ch] font-display text-[clamp(2.75rem,9vw,9.5rem)] leading-[1.20] text-bone">
             <SplitWords text="Designing spaces" />
             <br />
             <em className="not-italic text-accent">
@@ -212,9 +212,8 @@ function Home() {
           <Reveal className="md:col-span-4">
             <p className="text-xs uppercase tracking-[0.4em] text-accent">The Studio</p>
             <div className="mt-4 h-px w-16 bg-ink/30" />
-            <div className="mt-6 relative">
-              <img src={aboutHome} alt="Project" className="relative z-10 w-full h-72 rounded-lg object-cover" />
-              <img src={aboutSmall} alt="Studio" className="absolute -bottom-4 -right-4 z-20 w-3/5 rounded-lg object-cover shadow-xl" />
+            <div className="mt-6">
+              <img src={aboutSmall} alt="Studio" className="w-full h-72 rounded-lg object-cover shadow-xl" />
             </div>
           </Reveal>
           <div className="md:col-span-8">
