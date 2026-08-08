@@ -16,7 +16,7 @@ function ContactPage() {
     <div>
       <section className="mx-auto max-w-[1600px] px-6 pt-24 md:px-10 md:pt-32 border-b border-accent/30 pb-16">
         <p className="text-xs uppercase tracking-[0.4em] text-accent">Contact</p>
-        <h1 className="mt-8 max-w-[18ch] font-display text-[clamp(3rem,9vw,9rem)] leading-[0.92] text-ink">
+        <h1 className="mt-8 max-w-[18ch] font-display text-[clamp(3rem,9vw,9rem)] leading-[1.25] text-ink">
           <SplitWords text="Let&apos;s design" /><br />
           <em className="not-italic text-accent"><SplitWords text="something enduring." /></em>
         </h1>
