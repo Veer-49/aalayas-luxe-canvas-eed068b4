@@ -1,26 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { Reveal } from "@/components/site/Reveal";
-
-export const Route = createFileRoute("/terms")({
-  head: () => ({
-    meta: [
-      { title: "Terms & Conditions — Aalaya Interior Design Mumbai | Service Policies" },
-      { name: "description", content: "Terms and conditions for Aalaya Designs & Interiors Mumbai interior design services. Read our policies on services, payments, warranties, project timelines, and more." },
-      { name: "keywords", content: "terms and conditions, interior design terms, service agreement, payment terms, interior design policies, Aalaya terms, project terms Mumbai" },
-      { name: "author", content: "Aalaya Designs & Interiors" },
-      { name: "robots", content: "index, follow" },
-      { property: "og:title", content: "Terms & Conditions — Aalaya Interior Design Mumbai" },
-      { property: "og:description", content: "Our terms and conditions for interior design services including payments, warranties, and project policies." },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://aalaya.com/terms" },
-      { property: "og:site_name", content: "Aalaya Design Studio" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:title", content: "Terms & Conditions — Aalaya Interior Design Mumbai" },
-      { name: "twitter:description", content: "Our terms and conditions for interior design services." },
-    ],
-  }),
-  component: TermsPage,
-});
 
 function TermsPage() {
   return (
@@ -195,3 +173,5 @@ function TermsPage() {
     </div>
   );
 }
+
+export default TermsPage;

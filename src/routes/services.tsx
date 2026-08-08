@@ -1,4 +1,3 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { Reveal, SplitWords } from "@/components/site/Reveal";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
@@ -13,29 +12,6 @@ import c15 from "@/assets/commercial/15.jpeg";
 import c25 from "@/assets/commercial/25.jpeg";
 import c26 from "@/assets/commercial/26.jpeg";
 import c6 from "@/assets/commercial/6.jpeg";
-
-export const Route = createFileRoute("/services")({
-  head: () => ({
-    meta: [
-      { title: "Services — Aalaya Interior Design Mumbai | Residential, Commercial & Turnkey" },
-      { name: "description", content: "Complete interior design services by Aalaya Mumbai - residential interiors, commercial offices, retail spaces, healthcare facilities, and end-to-end turnkey execution solutions." },
-      { name: "keywords", content: "interior design services Mumbai, residential interior design, commercial interior design, retail interior design, healthcare interior design, turnkey interior solutions, office interior design, villa interior design" },
-      { name: "author", content: "Aalaya Designs & Interiors" },
-      { name: "robots", content: "index, follow" },
-      { property: "og:title", content: "Services — Aalaya Interior Design Mumbai" },
-      { property: "og:description", content: "From concept to keys — residential, commercial, retail, healthcare and turnkey interior design services." },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://aalaya.com/services" },
-      { property: "og:site_name", content: "Aalaya Design Studio" },
-      { property: "og:image", content: "/og-services.jpg" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Services — Aalaya Interior Design Mumbai" },
-      { name: "twitter:description", content: "From concept to keys — residential, commercial, retail, healthcare and turnkey interior design services." },
-      { name: "twitter:image", content: "/og-services.jpg" },
-    ],
-  }),
-  component: ServicesPage,
-});
 
 const services = [
   {
@@ -320,3 +296,5 @@ function ServicesPage() {
     </div>
   );
 }
+
+export default ServicesPage;

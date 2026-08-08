@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
 import hero from "@/assets/hero-interior.jpg";
@@ -31,29 +31,6 @@ import { Reveal, SplitWords } from "@/components/site/Reveal";
 import { Counter } from "@/components/site/Counter";
 import { ProcessHorizontal } from "@/components/site/ProcessHorizontal";
 import { ProjectsSlider } from "@/components/site/ProjectsSlider";
-
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Aalaya — Luxury Interior Design Studio Mumbai | Residential & Commercial Interiors" },
-      { name: "description", content: "Aalaya Design Studio Mumbai - Premium interior design services for residences, villas, offices, retail, and healthcare spaces. 16+ years experience in turnkey interior solutions with 100% client satisfaction." },
-      { name: "keywords", content: "interior design Mumbai, luxury interiors, residential interior design, commercial interiors, turnkey interior solutions, villa design, office interior design, retail interiors, healthcare interior design, Aalaya Design Studio, interior designer Mumbai" },
-      { name: "author", content: "Aalaya Designs & Interiors" },
-      { name: "robots", content: "index, follow" },
-      { property: "og:title", content: "Aalaya — Luxury Interior Design Studio Mumbai" },
-      { property: "og:description", content: "Premium interior design services for residences, villas, offices, retail, and healthcare spaces in Mumbai. 16+ years of excellence." },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://aalayainteriors.com" },
-      { property: "og:site_name", content: "Aalaya Design Studio" },
-      { property: "og:image", content: "/og-home.jpg" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Aalaya — Luxury Interior Design Studio Mumbai" },
-      { name: "twitter:description", content: "Premium interior design services for residences, villas, offices, retail, and healthcare spaces in Mumbai." },
-      { name: "twitter:image", content: "/og-home.jpg" },
-    ],
-  }),
-  component: Home,
-});
 
 const services = [
   { n: "01", title: "Residential", desc: "Sanctuaries composed for the way you live — apartments, villas, penthouses.", img: r28 },
@@ -169,7 +146,6 @@ function Home() {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 to="/portfolio"
-                search={{ category: undefined }}
                 className="group inline-flex items-center gap-3 rounded-full bg-accent px-7 py-4 text-xs uppercase tracking-[0.3em] text-ink transition hover:bg-bone"
               >
                 Explore our portfolio
@@ -177,7 +153,6 @@ function Home() {
               </Link>
               <Link
                 to="/contact"
-                search={{ scrollTo: "form" }}
                 className="inline-flex items-center gap-3 rounded-full border border-bone/40 px-7 py-4 text-xs uppercase tracking-[0.3em] text-bone transition hover:border-bone hover:bg-bone hover:text-ink"
               >
                 Book a free consultation
@@ -328,7 +303,7 @@ function Home() {
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <Link to="/portfolio" search={{ category: undefined }} className="group inline-flex items-center gap-3 border-b border-ink/30 pb-1 text-xs uppercase tracking-[0.3em] text-ink hover:border-accent hover:text-accent">
+            <Link to="/portfolio" className="group inline-flex items-center gap-3 border-b border-ink/30 pb-1 text-xs uppercase tracking-[0.3em] text-ink hover:border-accent hover:text-accent">
               View portfolio <span className="transition group-hover:translate-x-1">→</span>
             </Link>
           </Reveal>
@@ -436,7 +411,6 @@ function Home() {
           <Reveal delay={0.2}>
             <Link
               to="/contact"
-              search={{ scrollTo: "form" }}
               className="group inline-flex items-center gap-4 rounded-full bg-bone px-8 py-5 text-xs uppercase tracking-[0.3em] text-ink transition hover:bg-accent"
             >
               Start a consultation
@@ -448,3 +422,5 @@ function Home() {
     </div>
   );
 }
+
+export default Home;

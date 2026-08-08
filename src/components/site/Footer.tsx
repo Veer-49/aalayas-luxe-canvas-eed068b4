@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
 
 export function Footer() {
   return (
@@ -13,7 +13,6 @@ export function Footer() {
             </h2>
             <Link
               to="/contact"
-              search={{ scrollTo: undefined }}
               className="group mt-10 inline-flex items-center gap-4 border-b border-bone/40 pb-2 text-xs uppercase tracking-[0.35em] text-bone transition hover:border-accent hover:text-accent"
             >
               Start a project
@@ -27,9 +26,9 @@ export function Footer() {
                 <li><Link to="/" className="hover:text-accent">Home</Link></li>
                 <li><Link to="/about" className="hover:text-accent">Studio</Link></li>
                 <li><Link to="/services" className="hover:text-accent">Services</Link></li>
-                <li><Link to="/portfolio" search={{ category: undefined }} className="hover:text-accent">Portfolio</Link></li>
+                <li><Link to="/portfolio" className="hover:text-accent">Portfolio</Link></li>
                 <li><Link to="/why-us" className="hover:text-accent">Why Aalaya</Link></li>
-                <li><Link to="/contact" search={{ scrollTo: undefined }} className="hover:text-accent">Contact</Link></li>
+                <li><Link to="/contact" className="hover:text-accent">Contact</Link></li>
               </ul>
             </div>
             <div>

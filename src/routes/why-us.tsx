@@ -1,31 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { Reveal, SplitWords } from "@/components/site/Reveal";
 import { Counter } from "@/components/site/Counter";
-
-export const Route = createFileRoute("/why-us")({
-  head: () => ({
-    meta: [
-      { title: "Why Choose Aalaya — Interior Design Studio Mumbai | Our Difference" },
-      { name: "description", content: "Discover why clients choose Aalaya for interior design in Mumbai. Customized designs, premium quality execution, transparent communication, timely delivery, turnkey solutions, and experienced team." },
-      { name: "keywords", content: "why choose Aalaya, interior design advantages, best interior designer Mumbai, interior design quality, turnkey solutions benefits, interior design expertise" },
-      { name: "author", content: "Aalaya Designs & Interiors" },
-      { name: "robots", content: "index, follow" },
-      { property: "og:title", content: "Why Choose Aalaya — Interior Design Studio Mumbai" },
-      { property: "og:description", content: "Six pillars that shape every Aalaya project — customized designs, premium quality execution, transparent communication, timely delivery, turnkey solutions, and experienced team." },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://aalaya.com/why-us" },
-      { property: "og:site_name", content: "Aalaya Design Studio" },
-      { property: "og:image", content: "/og-why-us.jpg" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Why Choose Aalaya — Interior Design Studio Mumbai" },
-      { name: "twitter:description", content: "Six pillars that shape every Aalaya project — customized designs, premium quality execution, transparent communication, and more." },
-      { name: "twitter:image", content: "/og-why-us.jpg" },
-    ],
-  }),
-  component: WhyUsPage,
-});
 
 type Pillar = {
   title: string;
@@ -214,3 +190,5 @@ function WhyUsPage() {
     </div>
   );
 }
+
+export default WhyUsPage;

@@ -1,59 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-
 import { Reveal, SplitWords } from "@/components/site/Reveal";
-
 import { Counter } from "@/components/site/Counter";
-
 import about from "@/assets/home/4.png";
-
 import p1 from "@/assets/project-1.jpg";
-
-
-
-export const Route = createFileRoute("/about")({
-
-  head: () => ({
-
-    meta: [
-
-      { title: "About Aalaya — Interior Design Studio Mumbai | Our Story & Team" },
-
-      { name: "description", content: "Meet Aalaya Design Studio Mumbai - 16+ years of interior design excellence. Learn about our story, philosophy, values, and the team behind 189+ successful projects." },
-
-      { name: "keywords", content: "about Aalaya interior design, interior design studio Mumbai, Aalaya team, interior design philosophy, interior design company Mumbai, design studio story" },
-
-      { name: "author", content: "Aalaya Designs & Interiors" },
-
-      { name: "robots", content: "index, follow" },
-
-      { property: "og:title", content: "About Aalaya — Interior Design Studio Mumbai" },
-
-      { property: "og:description", content: "16+ years of interior design excellence. Learn about our story, philosophy, values, and the team behind 189+ successful projects." },
-
-      { property: "og:type", content: "website" },
-
-      { property: "og:url", content: "https://aalaya.com/about" },
-
-      { property: "og:site_name", content: "Aalaya Design Studio" },
-
-      { property: "og:image", content: "/og-about.jpg" },
-
-      { name: "twitter:card", content: "summary_large_image" },
-
-      { name: "twitter:title", content: "About Aalaya — Interior Design Studio Mumbai" },
-
-      { name: "twitter:description", content: "16+ years of interior design excellence. Learn about our story, philosophy, values, and team." },
-
-      { name: "twitter:image", content: "/og-about.jpg" },
-
-    ],
-
-  }),
-
-  component: AboutPage,
-
-});
-
 
 
 const values = [
@@ -317,3 +265,5 @@ function AboutPage() {
   );
 
 }
+
+export default AboutPage;

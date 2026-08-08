@@ -1,49 +1,16 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { Reveal, SplitWords } from "@/components/site/Reveal";
 import { ConsultationForm } from "@/components/site/ConsultationForm";
 
-export const Route = createFileRoute("/contact")({
-  validateSearch: (search: Record<string, unknown>) => {
-    return {
-      scrollTo: typeof search.scrollTo === "string" ? search.scrollTo : undefined,
-    };
-  },
-  head: () => ({
-    meta: [
-      { title: "Contact Aalaya — Interior Design Studio Mumbai | Book Consultation" },
-      { name: "description", content: "Contact Aalaya Design Studio Mumbai for premium interior design services. Book a consultation, visit our Borivali West studio, or call +91 99200 57794. Turnkey interior solutions." },
-      { name: "keywords", content: "contact interior designer Mumbai, book interior design consultation, Aalaya contact, interior design studio Mumbai address, interior design consultation Mumbai" },
-      { name: "author", content: "Aalaya Designs & Interiors" },
-      { name: "robots", content: "index, follow" },
-      { property: "og:title", content: "Contact Aalaya — Interior Design Studio Mumbai" },
-      { property: "og:description", content: "Book a consultation with Aalaya Design Studio. Visit our Borivali West studio or call +91 99200 57794." },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://aalaya.com/contact" },
-      { property: "og:site_name", content: "Aalaya Design Studio" },
-      { property: "og:image", content: "/og-contact.jpg" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Contact Aalaya — Interior Design Studio Mumbai" },
-      { name: "twitter:description", content: "Book a consultation with Aalaya Design Studio. Visit our Borivali West studio or call +91 99200 57794." },
-      { name: "twitter:image", content: "/og-contact.jpg" },
-    ],
-  }),
-  component: ContactPage,
-});
-
 function ContactPage() {
-  const search = Route.useSearch();
-
   useEffect(() => {
-    if (search.scrollTo === "form") {
-      const element = document.getElementById("consultation-form");
-      if (element) {
-        setTimeout(() => {
-          element.scrollIntoView({ behavior: "smooth", block: "start" });
-        }, 100);
-      }
+    const element = document.getElementById("consultation-form");
+    if (element) {
+      setTimeout(() => {
+        element.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 100);
     }
-  }, [search.scrollTo]);
+  }, []);
 
   return (
     <div>
@@ -97,3 +64,5 @@ function ContactPage() {
     </div>
   );
 }
+
+export default ContactPage;

@@ -1,4 +1,4 @@
-import { Link, useRouterState } from "@tanstack/react-router";
+import { Link, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import logo from "@/assets/aalaya-logo.png";
 import { openConsultation } from "@/components/site/consultationStore";
@@ -15,7 +15,7 @@ const links = [
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const pathname = useRouterState({ select: (s) => s.location.pathname });     
+  const location = useLocation();     
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -24,7 +24,7 @@ export function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => setOpen(false), [location.pathname]);
 
   return (
     <header
@@ -43,12 +43,14 @@ export function Nav() {
 
         <nav className="hidden items-center gap-1 md:flex">
           {links.map((l) => {
-            const active = pathname === l.to;
+            const active = location.pathname === l.to;
             return (
               <Link
                 key={l.to}
                 to={l.to}
-                className="group relative px-4 py-2 text-xs uppercase tracking-[0.28em] text-ink/80 transition hover:text-ink"
+                className={`group relative px-4 py-2 text-xs uppercase tracking-[0.28em] transition ${
+                  scrolled ? "text-ink hover:text-accent" : "text-bone hover:text-accent"
+                }`}
               >
                 <span>{l.label}</span>
                 <span

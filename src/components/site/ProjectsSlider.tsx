@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
 
 export type Project = {
   img: string;
@@ -114,7 +114,6 @@ export function ProjectsSlider({ projects }: { projects: Project[] }) {
           <Link
             key={p.title}
             to="/portfolio"
-            search={{ category: p.category }}
           >
             <motion.article
               data-card

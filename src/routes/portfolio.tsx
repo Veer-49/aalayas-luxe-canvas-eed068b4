@@ -1,4 +1,3 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { Reveal, SplitWords } from "@/components/site/Reveal";
 import { motion, useMotionValue, useTransform, PanInfo } from "framer-motion";
 import { useState, useEffect } from "react";
@@ -43,34 +42,6 @@ import c22 from "@/assets/commercial/22.jpeg";
 import c25 from "@/assets/commercial/25.jpeg";
 import c26 from "@/assets/commercial/26.jpeg";
 import c27 from "@/assets/commercial/27.jpeg";
-
-export const Route = createFileRoute("/portfolio")({
-  validateSearch: (search: Record<string, unknown>) => {
-    return {
-      category: typeof search.category === "string" ? search.category : undefined,
-    };
-  },
-  head: () => ({
-    meta: [
-      { title: "Portfolio — Aalaya Interior Design Mumbai | Residential & Commercial Projects" },
-      { name: "description", content: "Explore Aalaya portfolio of 189+ completed interior design projects in Mumbai. Browse residential apartments, villas, commercial offices, retail spaces, and healthcare interiors." },
-      { name: "keywords", content: "interior design portfolio Mumbai, residential interior projects, commercial interior projects, villa design portfolio, office interior portfolio, retail interior portfolio, Aalaya projects" },
-      { name: "author", content: "Aalaya Designs & Interiors" },
-      { name: "robots", content: "index, follow" },
-      { property: "og:title", content: "Portfolio — Aalaya Interior Design Mumbai" },
-      { property: "og:description", content: "A curated archive of 189+ Aalaya interior design projects including residential, commercial, retail, and healthcare spaces." },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://aalaya.com/portfolio" },
-      { property: "og:site_name", content: "Aalaya Design Studio" },
-      { property: "og:image", content: "/og-portfolio.jpg" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Portfolio — Aalaya Interior Design Mumbai" },
-      { name: "twitter:description", content: "A curated archive of 189+ Aalaya interior design projects including residential, commercial, retail, and healthcare spaces." },
-      { name: "twitter:image", content: "/og-portfolio.jpg" },
-    ],
-  }),
-  component: PortfolioPage,
-});
 
 type Cat = "All" | "Residential" | "Commercial";
 const categories: Cat[] = ["All", "Residential", "Commercial"];
@@ -127,15 +98,8 @@ const works: readonly Work[] = [
 ];
 
 function PortfolioPage() {
-  const search = Route.useSearch();
   const [active, setActive] = useState<Cat>("All");
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (search.category && (search.category === "Residential" || search.category === "Commercial")) {
-      setActive(search.category as Cat);
-    }
-  }, [search.category]);
 
   const list = works.filter((w) => active === "All" || w.cat === active);
   const currentIndex = selectedImage ? list.findIndex((w) => w.img === selectedImage) : -1;
@@ -292,3 +256,5 @@ function PortfolioPage() {
     </div>
   );
 }
+
+export default PortfolioPage;

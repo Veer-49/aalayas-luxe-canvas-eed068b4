@@ -1,31 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { Reveal } from "@/components/site/Reveal";
 import { useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
 import helpImage from "@/assets/help.png";
-
-export const Route = createFileRoute("/faq")({
-  head: () => ({
-    meta: [
-      { title: "FAQ — Aalaya Interior Design Mumbai | Common Questions Answered" },
-      { name: "description", content: "Frequently asked questions about Aalaya interior design services, process, pricing, turnkey solutions, and more. Get answers to common queries about residential and commercial interiors." },
-      { name: "keywords", content: "interior design FAQ, interior design questions, turnkey interior solutions FAQ, interior design process Mumbai, interior design pricing, Aalaya FAQ" },
-      { name: "author", content: "Aalaya Designs & Interiors" },
-      { name: "robots", content: "index, follow" },
-      { property: "og:title", content: "FAQ — Aalaya Interior Design Mumbai" },
-      { property: "og:description", content: "Find answers to common questions about our interior design services, process, and pricing." },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://aalaya.com/faq" },
-      { property: "og:site_name", content: "Aalaya Design Studio" },
-      { property: "og:image", content: "/og-faq.jpg" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "FAQ — Aalaya Interior Design Mumbai" },
-      { name: "twitter:description", content: "Find answers to common questions about our interior design services, process, and pricing." },
-      { name: "twitter:image", content: "/og-faq.jpg" },
-    ],
-  }),
-  component: FAQPage,
-});
 
 const faqs = [
   {
@@ -152,7 +128,6 @@ function FAQPage() {
                     </p>
                     <Link
                       to="/contact"
-                      search={{ scrollTo: undefined }}
                       className="inline-flex items-center gap-3 border border-ink/20 px-6 py-3 text-xs uppercase tracking-[0.3em] text-ink transition hover:bg-ink hover:text-cream"
                     >
                       Get in touch
@@ -168,3 +143,5 @@ function FAQPage() {
     </div>
   );
 }
+
+export default FAQPage;

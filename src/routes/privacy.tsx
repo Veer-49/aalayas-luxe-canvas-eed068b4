@@ -1,26 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { Reveal } from "@/components/site/Reveal";
-
-export const Route = createFileRoute("/privacy")({
-  head: () => ({
-    meta: [
-      { title: "Privacy Policy — Aalaya Interior Design Mumbai | Data Protection" },
-      { name: "description", content: "Privacy policy for Aalaya Designs & Interiors Mumbai. Learn how we collect, use, and protect your personal information when you use our interior design services or website." },
-      { name: "keywords", content: "privacy policy, data protection, personal information, interior design privacy, Aalaya privacy policy, data security Mumbai" },
-      { name: "author", content: "Aalaya Designs & Interiors" },
-      { name: "robots", content: "index, follow" },
-      { property: "og:title", content: "Privacy Policy — Aalaya Interior Design Mumbai" },
-      { property: "og:description", content: "Our privacy policy and data protection practices for interior design services." },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://aalaya.com/privacy" },
-      { property: "og:site_name", content: "Aalaya Design Studio" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:title", content: "Privacy Policy — Aalaya Interior Design Mumbai" },
-      { name: "twitter:description", content: "Our privacy policy and data protection practices." },
-    ],
-  }),
-  component: PrivacyPage,
-});
 
 function PrivacyPage() {
   return (
@@ -197,3 +175,5 @@ function PrivacyPage() {
     </div>
   );
 }
+
+export default PrivacyPage;
