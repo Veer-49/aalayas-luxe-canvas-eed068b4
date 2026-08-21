@@ -1,11 +1,11 @@
 export function FixedContactButtons() {
   return (
-    <div className="fixed right-4 top-1/2 -translate-y-1/2 z-50 flex flex-col gap-3 md:right-6">
+    <div className="fixed right-4 bottom-4 z-50 flex flex-row gap-3 md:right-6 md:bottom-6">
       <a
-        href="https://wa.me/919920057794?text=Hi%2C%20I%27m%20interested%20in%20learning%20more%20about%20your%20interior%20design%20services."
+        href="https://wa.me/918828032205?text=Hi%2C%20I%27m%20interested%20in%20learning%20more%20about%20your%20interior%20design%20services."
         target="_blank"
         rel="noopener noreferrer"
-        className="group flex h-14 w-14 items-center justify-center rounded-full border border-ink/25 bg-cream text-ink transition hover:border-accent hover:bg-accent hover:text-ink hover:shadow-lg"
+        className="group flex h-14 w-14 items-center justify-center rounded-full border border-ink/25 bg-cream text-ink transition hover:border-ink hover:bg-ink hover:text-cream hover:shadow-lg"
         title="WhatsApp"
       >
         <svg className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
@@ -13,8 +13,8 @@ export function FixedContactButtons() {
         </svg>
       </a>
       <a
-        href="tel:+919920057794"
-        className="group flex h-14 w-14 items-center justify-center rounded-full border border-ink/25 bg-cream text-ink transition hover:border-accent hover:bg-accent hover:text-ink hover:shadow-lg"
+        href="tel:+918828032205"
+        className="group flex h-14 w-14 items-center justify-center rounded-full border border-ink/25 bg-cream text-ink transition hover:border-ink hover:bg-ink hover:text-cream hover:shadow-lg"
         title="Call"
       >
         <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">

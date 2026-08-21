@@ -158,7 +158,7 @@ function PrivacyPage() {
                   <p><strong>Address</strong></p>
                   <p>A-1, Vishnu Apartment, L.T. Road, Babhai Naka, Borivali (West), Mumbai – 400092</p>
                   <p className="mt-4"><strong>Phone</strong></p>
-                  <p>+91 99200 57794</p>
+                  <p>+91 88280 32205</p>
                   <p className="mt-4"><strong>Email</strong></p>
                   <p>aalayainteriors@gmail.com</p>
                 </div>

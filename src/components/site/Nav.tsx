@@ -48,9 +48,7 @@ export function Nav() {
               <Link
                 key={l.to}
                 to={l.to}
-                className={`group relative px-4 py-2 text-xs uppercase tracking-[0.28em] transition ${
-                  scrolled ? "text-ink hover:text-accent" : "text-bone hover:text-accent"
-                }`}
+                className={`group relative px-4 py-2 text-xs uppercase tracking-[0.28em] transition text-ink`}
               >
                 <span>{l.label}</span>
                 <span

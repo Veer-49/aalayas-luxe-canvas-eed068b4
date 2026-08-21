@@ -32,8 +32,8 @@ function ContactPage() {
             <p className="text-[10px] uppercase tracking-[0.4em] text-accent">Direct</p>
             <ul className="mt-4 space-y-2 font-display text-2xl text-ink">
               <li><a className="hover:text-accent" href="mailto:aalayainteriors@gmail.com">aalayainteriors@gmail.com</a></li>
-              <li><a className="hover:text-accent" href="tel:+919920057794">+91 99200 57794</a></li>
-              <li><a className="hover:text-accent" href="https://wa.me/918108746640">WhatsApp</a></li>
+              <li><a className="hover:text-accent" href="tel:+918828032205">+91 88280 32205</a></li>
+              <li><a className="hover:text-accent" href="https://wa.me/918828032205">WhatsApp</a></li>
             </ul>
           </Reveal>
           <Reveal delay={0.15}>

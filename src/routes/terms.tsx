@@ -163,7 +163,7 @@ function TermsPage() {
                   <p className="font-display text-lg text-ink">Aalaya Designs & Interiors</p>
                   <p>A-1, Vishnu Apartment, L.T. Road, Babhai Naka, Borivali (West), Mumbai – 400092</p>
                   <p>Email: aalayainteriors@gmail.com</p>
-                  <p>Phone: +91 99200 57794</p>
+                  <p>Phone: +91 88280 32205</p>
                 </div>
               </section>
             </div>
