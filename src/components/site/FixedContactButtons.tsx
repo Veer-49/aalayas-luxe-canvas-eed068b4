@@ -19,20 +19,22 @@ export function FixedContactButtons() {
       <div className="relative">
         <button
           onClick={() => setIsCallDropdownOpen(!isCallDropdownOpen)}
-          className="group relative flex h-14 w-14 items-center justify-center rounded-full border border-ink/25 bg-cream text-ink transition hover:border-ink hover:bg-ink hover:text-cream hover:shadow-lg"
+          className="group flex h-14 w-14 items-center justify-center rounded-full border border-ink/25 bg-cream text-ink transition hover:border-ink hover:bg-ink hover:text-cream hover:shadow-lg"
           title="Call"
         >
-          <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
-          </svg>
-          <svg
-            className={`absolute bottom-2 right-2 h-3 w-3 transition-transform ${isCallDropdownOpen ? 'rotate-180' : ''}`}
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7"/>
-          </svg>
+          <div className="flex items-center gap-0.5">
+            <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+            <svg
+              className={`h-3 w-3 transition-transform ${isCallDropdownOpen ? 'rotate-180' : ''}`}
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7"/>
+            </svg>
+          </div>
         </button>
         {isCallDropdownOpen && (
           <div className="absolute bottom-full right-0 mb-3 w-56 overflow-hidden rounded-xl border border-ink/20 bg-cream shadow-2xl">
