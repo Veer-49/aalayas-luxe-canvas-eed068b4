@@ -50,6 +50,7 @@ export function Footer() {
               <p className="text-[10px] uppercase tracking-[0.35em] text-bone/50">Contact</p>
               <ul className="mt-5 space-y-2 text-sm text-bone/80">
                 <li><a className="hover:text-accent" href="mailto:aalayainteriors@gmail.com">aalayainteriors@gmail.com</a></li>
+                <li><a className="hover:text-accent" href="tel:+919920057794">+91 99200 57794</a></li>
                 <li><a className="hover:text-accent" href="tel:+918828032205">+91 88280 32205</a></li>
                 <li><a className="hover:text-accent" href="https://wa.me/918828032205">WhatsApp</a></li>
               </ul>
